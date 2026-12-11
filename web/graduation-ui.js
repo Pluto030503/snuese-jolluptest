@@ -184,7 +184,7 @@
  }
  function profile(state,H){entryYearContext=Number(state.profile.year);const a=audit(state),p=state.profile,program=a.programs.find(p=>p.id===programEditId)||{};
  return H.heading('나의 정보')+`<section class="panel"><div class="panel-head"><h2>기본 정보</h2></div><form id="profile-form" class="panel-body"><div class="form-grid">${field('name','이름',p.name,'required maxlength="24" autocomplete="off"')}${select('year','입학연도',yearOptions(2020),p.year)}${currentTermDisplay()}${termPicker('graduation','졸업 예정 학기',p.graduation)}${field('newTeps','입학 당시 New TEPS 점수',p.newTeps??'','type="number" min="0" max="600" placeholder="점수를 알고 있다면 입력해 주세요"')}</div><div class="form-actions simple-form-actions"><p>기록은 암호화되어 저장돼요.</p><button class="primary-button" type="submit">저장</button></div></form></section>`+
- `<section class="panel audit-settings"><div class="panel-head"><h2>나의 다전공</h2></div><div class="panel-body">${a.programs.map(p=>`<article class="audit-program"><div><strong>${esc(p.name)}</strong><p>${esc(programTypes[p.type]||p.type)}${p.approvalTerm?' · '+esc(termText(p.approvalTerm)):''}${p.curriculumYear?' · '+esc(p.curriculumYear)+'년 기준':''}</p></div><div class="inline-buttons">${p.requirementsPdf?`<button type="button" class="text-button" data-program-pdf="${esc(p.id)}">PDF</button><button type="button" class="text-button" data-program-pdf-data="${esc(p.id)}">읽은 데이터</button>`:''}<button class="text-button" data-edit-program="${esc(p.id)}">수정</button><button class="text-button" data-remove-program="${esc(p.id)}">삭제</button></div></article>`).join('')||'<p class="empty-copy">다전공을 하고 있다면 추가해 주세요.</p>'}${a.programs.some(p=>['double','combined'].includes(p.type))?select('overlapPolicy','중복인정 기준',[['review','적용 기준 선택'],['new2026','2026학년도 기준 · 최대 3과목'],['legacy','종전 기준 · 경과조치 대상자']],a.overlapPolicy,'id="program-overlap-policy"'):''}<details class="audit-details" id="program-editor" ${programEditId?'open':''}><summary>${programEditId?'다전공 수정':'다전공 추가'}</summary><form id="audit-program-form"><div class="program-mode-bar"><label class="audit-checkbox"><input id="program-manual-entry" name="manualEntry" type="checkbox" ${program.manualEntry?'checked':''} aria-controls="program-pdf-box">직접 작성</label></div><div class="program-details-row program-type-row">${select('type','이수 유형',Object.entries(programTypes),program.type||'double')}<div id="program-standard-options">${programRuleOptions(program,p.year,'standard')}</div></div>${programPickers(program)}<div class="program-details-row program-approval-row">${termPicker('approval','선발 학기',program.approvalTerm||'',true,approvalYears(p.year))}</div><div id="program-rule-options" class="program-rule-options">${programRuleOptions(program,p.year,'extras')}</div><div id="program-pdf-box" class="program-pdf-box" ${program.manualEntry?'':'hidden'}><label class="field">다전공 졸업요건 PDF<input id="program-requirements-pdf" type="file" accept=".pdf,application/pdf"><small>20MB 이하 · PDF는 암호화되어 보관돼요.</small></label><p id="program-pdf-status" role="status" aria-live="polite">${program.requirementsPdf?esc(program.requirementsPdf.name)+' · 저장된 파일이 있어요.':'PDF를 올리면 내용을 읽어 이수요건 후보로 정리해요.'}</p>${program.requirementsPdf?`<button type="button" class="text-button" data-program-pdf="${esc(program.id)}">저장된 PDF 열기</button>`:''}</div><div class="inline-buttons simple-form-actions"><button class="primary-button" type="submit">저장</button>${programEditId?'<button class="secondary-button" type="button" id="clear-program-form">취소</button>':''}</div></form></details></div></section>`+
+ `<section class="panel audit-settings"><div class="panel-head"><h2>나의 다전공</h2></div><div class="panel-body">${a.programs.map(p=>`<article class="audit-program"><div><strong>${esc(p.name)}</strong><p>${esc(programTypes[p.type]||p.type)}${p.approvalTerm?' · '+esc(termText(p.approvalTerm)):''}${p.curriculumYear?' · '+esc(p.curriculumYear)+'년 기준':''}</p></div><div class="inline-buttons">${p.requirementsPdf?`<button type="button" class="text-button" data-program-pdf-data="${esc(p.id)}">읽은 데이터</button>`:''}<button class="text-button" data-edit-program="${esc(p.id)}">수정</button><button class="text-button" data-remove-program="${esc(p.id)}">삭제</button></div></article>`).join('')||'<p class="empty-copy">다전공을 하고 있다면 추가해 주세요.</p>'}${a.programs.some(p=>['double','combined'].includes(p.type))?select('overlapPolicy','중복인정 기준',[['review','적용 기준 선택'],['new2026','2026학년도 기준 · 최대 3과목'],['legacy','종전 기준 · 경과조치 대상자']],a.overlapPolicy,'id="program-overlap-policy"'):''}<details class="audit-details" id="program-editor" ${programEditId?'open':''}><summary>${programEditId?'다전공 수정':'다전공 추가'}</summary><form id="audit-program-form"><div class="program-mode-bar"><label class="audit-checkbox"><input id="program-manual-entry" name="manualEntry" type="checkbox" ${program.manualEntry?'checked':''} aria-controls="program-pdf-box">직접 작성</label></div><div class="program-details-row program-type-row">${select('type','이수 유형',Object.entries(programTypes),program.type||'double')}<div id="program-standard-options">${programRuleOptions(program,p.year,'standard')}</div></div>${programPickers(program)}<div class="program-details-row program-approval-row">${termPicker('approval','선발 학기',program.approvalTerm||'',true,approvalYears(p.year))}</div><div id="program-rule-options" class="program-rule-options">${programRuleOptions(program,p.year,'extras')}</div><div id="program-pdf-box" class="program-pdf-box" ${program.manualEntry?'':'hidden'}><label class="field">다전공 졸업요건 PDF<input id="program-requirements-pdf" type="file" accept=".pdf,application/pdf"><small>20MB 이하 · 분석 후 원본은 보관하지 않아요.</small></label><p id="program-pdf-status" role="status" aria-live="polite">${program.requirementsPdf?esc(program.requirementsPdf.name)+' · 분석 결과가 있어요.':'PDF를 올리면 내용을 읽어 이수요건 후보로 정리해요.'}</p>${program.requirementsPdf?`<button type="button" class="text-button" data-program-pdf-data="${esc(program.id)}">읽은 데이터</button>`:''}</div><div class="inline-buttons simple-form-actions"><button class="primary-button" type="submit">저장</button>${programEditId?'<button class="secondary-button" type="button" id="clear-program-form">취소</button>':''}</div></form></details></div></section>`+
  `<section class="panel audit-settings"><div class="panel-head"><h2>교직 검사와 교육</h2></div><form id="audit-events-form" class="panel-body">${eventDefinitions(state).map(({key,title,count})=>`<div class="event-term-group"><h3>${title}${key==='genderEducationTerms'?` <span class="event-count">${count}회 이수</span>`:''}</h3>${key==='genderEducationTerms'?'<p class="audit-explanation">인권·성평등교육과 성인지교육 특강을 모두 마친 학기를 기록해 주세요. 연 1회씩 인정돼요.</p>':''}<div class="form-grid">${Array.from({length:Math.max(count,a.events[key]?.length||0)},(_,i)=>termPicker(`${key}${i}`,`${title} ${i+1}차`,a.events[key]?.[i]||'',true)).join('')}</div></div>`).join('')}<button class="primary-button" type="submit">저장</button></form></section>`+
  `<section class="panel audit-settings graduation-procedures"><div class="panel-head"><h2>졸업 절차 확인</h2></div><div class="panel-body"><p class="graduation-procedures-guide">완료한 항목은 오른쪽에 체크해 주세요. 체크하면 바로 저장돼요.</p><div class="graduation-procedure-list">${E.graduationProcedures.map(([id,label])=>`<label class="graduation-procedure-row"><span>${esc(label)}</span><input type="checkbox" data-graduation-procedure="${id}" ${E.procedureCompleted(a.confirmations[id])?'checked':''}></label>`).join('')}</div></div></section>`;
  }
@@ -251,23 +251,22 @@
    document.getElementById('program-pdf-box').hidden=!manual;
   });
   on('program-requirements-pdf','change',async event=>{
-   const file=event.target.files[0],sequence=++pdfSequence,status=document.getElementById('program-pdf-status'),form=event.target.form;
+   let file=event.target.files[0];const sequence=++pdfSequence,status=document.getElementById('program-pdf-status'),form=event.target.form;
    pendingPdf=null;if(!file){pdfBusy=false;status.textContent='PDF를 골라 주세요.';return;}
    pdfBusy=true;status.textContent=`${file.name} · 내용을 읽고 있어요.`;
    try{
     const analysis=await root.ProgramPdf.extract(file,(page,total)=>{if(sequence===pdfSequence&&status.isConnected)status.textContent=`${file.name} · ${page} / ${total}쪽 읽는 중`;});
     if(sequence!==pdfSequence||!form.isConnected)return;
-    pendingPdf={file,analysis};
+    pendingPdf={source:{name:file.name,size:file.size},analysis};
     status.textContent=analysis.needsOcr?`${file.name} · ${analysis.pageCount}쪽. 이미지로 된 쪽은 추가 인식이 필요해요.`:`${file.name} · ${analysis.pageCount}쪽 읽었어요. 이수요건 후보 ${analysis.requirementCandidates.length}개를 정리했어요.`;
    }catch(error){if(sequence===pdfSequence&&status.isConnected){status.textContent=error.name==='PasswordException'?'암호를 해제한 PDF를 올려 주세요.':error.message||'PDF를 읽지 못했어요. 다른 PDF로 다시 올려 주세요.';event.target.value='';}}
-   finally{if(sequence===pdfSequence)pdfBusy=false;}
+   finally{file=null;event.target.value='';if(sequence===pdfSequence)pdfBusy=false;}
   });
-  document.querySelectorAll('[data-program-pdf],[data-program-pdf-data]').forEach(button=>button.addEventListener('click',async()=>{
+  document.querySelectorAll('[data-program-pdf-data]').forEach(button=>button.addEventListener('click',async()=>{
    try{
-    const id=button.dataset.programPdf||button.dataset.programPdfData,program=a.programs.find(p=>p.id===id),record=await root.ProgramPdf.get(program?.requirementsPdf?.id);
-    if(!record)throw new Error('이 브라우저에 PDF가 없어요. 원본 파일을 다시 첨부해 주세요.');
-    if(button.dataset.programPdfData){download(record.name.replace(/\.pdf$/i,'')+'-읽은데이터.json',record.analysis);return;}
-    const url=URL.createObjectURL(record.file),link=document.createElement('a');link.href=url;link.download=record.name;link.click();setTimeout(()=>URL.revokeObjectURL(url),60000);
+    const id=button.dataset.programPdfData,program=a.programs.find(p=>p.id===id),record=await root.ProgramPdf.get(program?.requirementsPdf);
+    if(!record)throw new Error('분석 결과가 없어요. 파일을 다시 골라 주세요.');
+    download(record.name.replace(/\.pdf$/i,'')+'-읽은데이터.json',record.analysis);
    }catch(error){notify(error.message);}
   }));
   on('audit-program-form','change',event=>{
@@ -303,7 +302,7 @@
    if(resolution?.eligibleForApproval===false)throw new Error(resolution.message);
    if(resolution?.requiresStandardYear&&!P.standards(draft,state.profile).includes(draft.curriculumYear))throw new Error('적용할 졸업기준 연도를 선택해 주세요.');
    let requirementsPdf=previous.requirementsPdf;
-   if(draft.manualEntry&&pendingPdf)requirementsPdf=await root.ProgramPdf.put(pendingPdf.file,pendingPdf.analysis);
+   if(draft.manualEntry&&pendingPdf)requirementsPdf=await root.ProgramPdf.put(pendingPdf.source,pendingPdf.analysis);
    const program=updateProgram(previous,{...draft,id:programEditId||crypto.randomUUID(),requirementsPdf,approved:Boolean(approvalTerm),approvalTerm,milestoneRuleKey:resolution?.variantId,...(draft.manualEntry&&pendingPdf?{rulesVerified:false}:{})});
    state.grades=reconcileProgramCourses(state.grades,previous,program);
    a.programs=programEditId?a.programs.map(p=>p.id===program.id?program:p):[...a.programs,program];programEditId=null;saved('다전공을 저장했어요.');
@@ -313,7 +312,7 @@
   on('clear-program-form','click',()=>{programEditId=null;render();});
   submit('audit-events-form',f=>{const changes={};for(const {key,count} of eventDefinitions(state))changes[key]=Array.from({length:Math.max(count,a.events[key]?.length||0)},(_,i)=>readTerm(f,`${key}${i}`)).filter(Boolean);a.events={...a.events,...changes};saved('저장했어요.');});
   on('transcript-upload','change',async event=>{
-   const file=event.target.files[0];if(!file||transcriptBusy)return;
+   let file=event.target.files[0];if(!file||transcriptBusy)return;
    transcriptBusy=true;event.target.disabled=true;
    const loading=document.getElementById('transcript-loading');
    if(loading){loading.oncancel=event=>event.preventDefault();if(!loading.open)loading.showModal();}
@@ -332,7 +331,7 @@
     show(`${courses.length}과목을 반영했어요.${parsed.pending?' 성적 미확정 '+parsed.pending+'과목은 취득학점과 평점에서 제외돼요.':''}`);
     editId=null;courseEditorTerm=null;transcriptBusy=false;saved('성적을 불러왔어요.');
    }catch(error){show(error.message||'성적증명서를 읽지 못했어요.');}
-   finally{transcriptBusy=false;if(loading?.open)loading.close();document.getElementById('main')?.removeAttribute('aria-busy');if(event.target.isConnected){event.target.disabled=false;event.target.value='';}}
+   finally{file=null;event.target.value='';transcriptBusy=false;if(loading?.open)loading.close();document.getElementById('main')?.removeAttribute('aria-busy');if(event.target.isConnected){event.target.disabled=false;event.target.value='';}}
   });
   document.querySelectorAll('[data-course-inline]').forEach(control=>control.addEventListener('change',()=>{
    const previous=state.grades.find(c=>c.id===control.dataset.courseId);if(!previous)return;

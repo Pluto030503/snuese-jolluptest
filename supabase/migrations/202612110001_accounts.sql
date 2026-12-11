@@ -43,12 +43,5 @@ $$;
 revoke all on function public.consume_signup_quota(text) from public,anon,authenticated;
 grant execute on function public.consume_signup_quota(text) to service_role;
 
-insert into storage.buckets(id,name,public,file_size_limit,allowed_mime_types)
-values('account-documents','account-documents',false,41943040,array['application/json'])
-on conflict(id) do nothing;
-create policy "read own encrypted attachments" on storage.objects for select to authenticated using (bucket_id='account-documents' and (storage.foldername(name))[1]=(select auth.uid())::text);
-create policy "create own encrypted attachments" on storage.objects for insert to authenticated with check (
-  bucket_id='account-documents' and (storage.foldername(name))[1]=(select auth.uid())::text
-  and name ~ '^[a-f0-9-]{36}/[a-f0-9-]{36}\.json$'
-);
+-- Original PDFs are never uploaded. Extracted analysis belongs to encrypted_payload.
 commit;

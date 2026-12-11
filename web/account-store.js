@@ -98,17 +98,6 @@
    await this.request('/functions/v1/accounts',{method:'POST',body:{action:'delete'}});
    try{await this.cache.delete(session.lookup);}finally{this.session=null;this.dirty=false;this.conflict=null;}
   }
-  async putDocument(file,analysis){
-   const id=crypto.randomUUID(),record={id,name:file.name,size:file.size,addedAt:new Date().toISOString(),analysis,file:C.base64(new Uint8Array(await file.arrayBuffer()))};
-   const payload=await C.encrypt(record,this.session),path=this.session.user.id+'/'+id+'.json';
-   await this.request('/storage/v1/object/account-documents/'+path,{method:'POST',body:payload});
-   return {id,name:file.name,size:file.size,addedAt:record.addedAt,status:analysis.status,pageCount:analysis.pageCount,candidateCount:analysis.requirementCandidates.length,sha256:analysis.sha256,cloud:true};
-  }
-  async getDocument(id){
-   if(!/^[a-f0-9-]{36}$/.test(id))return null;
-   const payload=await this.request('/storage/v1/object/authenticated/account-documents/'+this.session.user.id+'/'+id+'.json');
-   const record=await C.decrypt(payload,this.session);return {...record,file:new Blob([C.bytes(record.file)],{type:'application/pdf'})};
-  }
  }
  root.CloudAccounts={Client,CipherCache};if(typeof module==='object'&&module.exports)module.exports={Client,CipherCache};
 })(globalThis);

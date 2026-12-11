@@ -35,14 +35,7 @@ Deno.serve(async request=>{
    const {data,error}=await admin.auth.getUser(token);
    if(error||!data.user)return reply(401,'다시 로그인해 주세요.');
    const id=data.user.id;
-   // Remove attachments before deleting their owner; failed deletion never reports success.
-   for(;;){
-    const files=await admin.storage.from('account-documents').list(id,{limit:100});
-    if(files.error)return reply(503,'첨부 자료 삭제를 완료하지 못했어요. 다시 시도해 주세요.');
-    if(!files.data.length)break;
-    const removed=await admin.storage.from('account-documents').remove(files.data.map(file=>id+'/'+file.name));
-    if(removed.error)return reply(503,'첨부 자료 삭제를 완료하지 못했어요. 다시 시도해 주세요.');
-   }
+   // Original uploads never enter Storage. Derived data cascades with the account record.
    const removed=await admin.auth.admin.deleteUser(id);
    if(removed.error)return reply(503,'계정 삭제를 완료하지 못했어요. 다시 시도해 주세요.');
    return reply(200,'계정을 삭제했어요.');

@@ -45,29 +45,40 @@
    }
    const needsOcr=pages.some(p=>p.text.replace(/\s/g,'').length<10);
    return {schemaVersion:1,status:needsOcr?'needs_ocr':'extracted',needsOcr,parser:'pdfjs-'+pdfjs.version,sha256,pageCount:pages.length,pages,requirementCandidates:candidates(pages),rulesVerified:false,processedAt:new Date().toISOString()};
-  }finally{if(task)await task.destroy();}
+  }finally{
+   try{if(task)await task.destroy();}finally{try{bytes.fill(0);}catch{/* PDF.js may already have detached its input buffer. */}}
+  }
  }
  function database(){
   return new Promise((resolve,reject)=>{
-   const request=indexedDB.open('snu-orbit-documents',1);
-   request.onupgradeneeded=()=>request.result.createObjectStore('program-pdfs',{keyPath:'id'});
+   const request=indexedDB.open('snu-orbit-documents',2);
+   request.onupgradeneeded=()=>{
+    const db=request.result;
+    if(!db.objectStoreNames.contains('program-pdfs'))db.createObjectStore('program-pdfs',{keyPath:'id'});
+    else{
+     const cursor=request.transaction.objectStore('program-pdfs').openCursor();
+     cursor.onsuccess=()=>{const row=cursor.result;if(!row)return;const record=row.value;delete record.file;record.originalDeleted=true;row.update(record);row.continue();};
+    }
+   };
    request.onsuccess=()=>resolve(request.result);request.onerror=()=>reject(new Error('PDF를 저장하지 못했어요. 브라우저 저장 공간을 확인해 주세요.'));
   });
  }
  async function put(file,analysis){
-  if(root.AccountService?.session)return root.AccountService.putDocument(file,analysis);
-  const db=await database(),record={id:crypto.randomUUID(),name:file.name,size:file.size,addedAt:new Date().toISOString(),file,analysis};
-  try{await new Promise((resolve,reject)=>{const tx=db.transaction('program-pdfs','readwrite');tx.objectStore('program-pdfs').put(record);tx.oncomplete=resolve;tx.onabort=tx.onerror=()=>reject(new Error('PDF를 저장하지 못했어요. 브라우저 저장 공간을 확인해 주세요.'));});}
-  finally{db.close();}
-  const {file:blob,analysis:details,...metadata}=record;
-  return {...metadata,status:analysis.status,pageCount:analysis.pageCount,candidateCount:analysis.requirementCandidates.length,sha256:analysis.sha256};
+  // Only derived data goes into the account's encrypted snapshot. Never read or retain file bytes here.
+  return {id:crypto.randomUUID(),name:file.name,size:file.size,addedAt:new Date().toISOString(),
+   analysis,status:analysis.status,pageCount:analysis.pageCount,
+   candidateCount:analysis.requirementCandidates.length,sha256:analysis.sha256,originalDeleted:true};
  }
- async function get(id){
-  if(root.AccountService?.session)return root.AccountService.getDocument(id);
+ async function get(reference){
+  if(reference&&typeof reference==='object'&&reference.analysis){const {file,...record}=reference;return record;}
+  const id=typeof reference==='string'?reference:reference?.id;
+  if(!id)return null;
   const db=await database();
   try{return await new Promise((resolve,reject)=>{const request=db.transaction('program-pdfs').objectStore('program-pdfs').get(id);request.onsuccess=()=>resolve(request.result);request.onerror=()=>reject(new Error('첨부 파일을 열지 못했어요.'));});}
   finally{db.close();}
  }
- const api={extract,candidates,validateFile,put,get,maxBytes};root.ProgramPdf=api;
+ async function purgeLegacyFiles(){const db=await database();db.close();}
+ const api={extract,candidates,validateFile,put,get,purgeLegacyFiles,maxBytes};root.ProgramPdf=api;
+ if(typeof indexedDB!=='undefined')purgeLegacyFiles().catch(()=>{});
  if(typeof module==='object'&&module.exports)module.exports=api;
 })(globalThis);
