@@ -35,3 +35,5 @@
 @media(max-width:760px){.semester-grades-table tr{grid-template-columns:minmax(0,.65fr) minmax(0,1.25fr) minmax(0,1.65fr)}.semester-grades-table td:nth-child(2){grid-column:1/-1}.semester-grades-table td:nth-child(5):before{content:'교과구분'}.semester-grades-table td:nth-child(4) select{min-width:0}.semester-grades-table td:nth-child(5) select{font-size:16px}}
 
 @media(max-width:760px){.semester-grades-table input[type=number]{appearance:textfield}.semester-grades-table input[type=number]::-webkit-inner-spin-button,.semester-grades-table input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}}
+
+@media(max-width:760px){.semester-grades-table tr{grid-template-columns:repeat(4,minmax(0,1fr))}.semester-grades-table td:nth-child(3),.semester-grades-table td:nth-child(4){grid-column:span 2}.semester-grades-table td:nth-child(5){grid-column:span 3}.semester-grades-table td:nth-child(6){grid-column:span 1}.semester-grades-table td:nth-child(6):before{content:'영강'}.semester-grades-table td:nth-child(6) select{font-size:17px}}

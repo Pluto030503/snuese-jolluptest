@@ -32,7 +32,7 @@ test('과학논리 대체가 교양 총학점을 추가하지 않음',()=>{const
 test('39/38 각주 충돌 미확인 시 충족 단정 금지',()=>{const x=complete();delete x.confirmations.ge2020Conflict;assert.equal(run(x).eligible,null);});
 test('2024 이후 영어진행강좌 요건의 미표기를 폐지로 단정하지 않음',()=>{const x=complete(2024);delete x.confirmations.englishTaughtPolicy;assert.equal(run(x).eligible,null);});
 test('미래 학번에 자동 외삽 금지',()=>{const x=complete();x.profile.year=2027;assert.equal(run(x).eligible,null);});
-test('불완전 성적 및 샘플은 충족 확정 금지',()=>{const x=complete();x.profile.transcriptComplete=false;assert.equal(run(x).eligible,null);x.profile.transcriptComplete=true;x.profile.sampleData=true;assert.equal(run(x).eligible,null);});
+test('입력 완료 표시는 판정 조건에서 제거하고 샘플 성적은 검토로 남긴다',()=>{const x=complete();const before=run(x);delete x.profile.transcriptComplete;assert.equal(run(x).eligible,before.eligible);assert.ok(!run(x).checks.some(c=>c.id==='transcriptComplete'));x.profile.sampleData=true;assert.equal(run(x).eligible,null);});
 test('재수강·동일과목 중복 합산 방지 및 최종 기록 선택',()=>{const x=complete();const first=x.courses[0];x.courses.push({...first,id:'duplicate',term:'2022-1'});let r=run(x);assert.equal(r.summary.totalCredits,127);assert.equal(r.eligible,null);first.counted=true;r=run(x);assert.equal(r.summary.totalCredits,130);assert.equal(r.eligible,true);});
 test('F는 취득학점에서 제외하되 전공 평점 분모에 포함',()=>{const x=complete();for(const c of x.courses.filter(c=>c.category==='전공'))c.grade='F';const r=run(x);assert.equal(r.summary.majorCredits,0);assert.equal(check(r,'homeGpa').current,0);assert.equal(r.eligible,false);});
 test('S는 교양 취득학점에는 포함, GPA에서는 제외',()=>{const x=complete();x.courses.push(custom('S 교양',3,{category:'교양',grade:'S'}));const r=run(x);assert.equal(r.summary.totalCredits,133);assert.equal(r.summary.overallGpa,4);});

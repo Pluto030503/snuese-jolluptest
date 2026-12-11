@@ -319,11 +319,9 @@
         manual(`program:${p.id}:additional`,`${p.name} 세부요건·논문·인정과목 확인`,p.confirmations?.additional,'자동 모델에 없는 해당 전공의 영역별 학점·졸업과제·인정과목 상한·선후수 등 모든 추가요건을 확인하세요.',pr);
       }
     }
-    const transcriptComplete=profile.transcriptComplete===true;
     if(profile.sampleData===true)add('sampleData','실제 성적 입력 여부','unknown','샘플 데이터는 실제 졸업요건 충족 판정에 사용할 수 없습니다.',{source:{file:R.source.file,page:1}});
-    add('transcriptComplete','전체 성적·인정학점 입력 완료',transcriptComplete?'met':'unknown','일부 과목 또는 샘플 과목만으로 졸업 여부를 확정하지 않습니다.',{source:{file:R.source.file,page:1}});
     const deficits=checks.filter(c=>c.status==='deficit'),unknown=checks.filter(c=>c.status==='unknown');
-    const verdict=!transcriptComplete||unknown.length?'review':deficits.length?'shortfall':'met';
+    const verdict=unknown.length?'review':deficits.length?'shortfall':'met';
     return {version:R.version,cohort:cohort.id,verdict,eligible:verdict==='review'?null:verdict==='met',formalGraduationDecision:false,checks,summary:{totalCredits:sum(effective),earnedCredits:sum(passed),totalTarget:totalTarget.credits,totalTargetComplete:totalTarget.complete,programGpas,programProgress,homeRequired,homeElective,generalCredits:sum(ge),generalTarget:cohort.generalCredits,majorCredits:sum(home),majorTarget:multi?52:60,teachingCredits:sum(teaching),teachingTarget:12+4+cohort.literacyCredits,overallGpa:overall,majorGpa,teachingGpa,deficits:deficits.length,unknown:unknown.length,met:checks.filter(c=>c.status==='met').length,activeCourses:active.length,approvedPrograms:approvedPrograms.length},source:R.source};
   }
   return {evaluate,identify,termIndex,genderEducationCount,graduationCreditTarget,splitProgramCredits,formatGpa,isMajorCreditCourse,graduationProcedures,procedureCompleted,points,catalog:R.catalog,rules:R};

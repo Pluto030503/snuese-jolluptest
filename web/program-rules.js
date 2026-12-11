@@ -152,8 +152,20 @@
   }
   for(const forbidden of r.forbiddenCourses||[])if(rows.some(c=>matches(c,forbidden)))add('forbidden:'+norm(forbidden.name),'인정 제외 과목','deficit',`${forbidden.name}은 이 기준의 전공과목으로 인정되지 않아요.`);
   for(const milestone of r.milestones||[]){const done=p.milestoneRuleKey===r.variantId&&p.completedMilestones?.[milestone.id]===true;add('milestone:'+milestone.id,milestone.label,done?'met':'unknown',done?'완료로 기록했어요.':'완료했다면 나의 정보에서 기록해 주세요.');}
-  add('rules','세부요건 확인','unknown','계산에 반영된 항목 외에 대체과목·인정 범위·졸업 절차 등 추가 확인이 남아 있어요.');
+  const reviewItems=reviewDetails(p);
+  add('rules','세부요건 확인','unknown',reviewItems.join('\n'),{reviewItems});
   return out;
  }
- return {data:DATA,norm,lookup,standards,resolve,hydrate,matches,progress,checks,departmentOwners,linkCourse};
+ function reviewDetails(p){
+  const r=p.autoRule||{},out=[];
+  if(!r.minimumCreditsVerified||r.minimumIsSchoolFloor)out.push('학과별 총 이수학점을 아직 확인하지 못했어요. 현재는 학교 공통 최소학점을 표시해요.');
+  if(!r.groups?.length)out.push('해당 학번·이수 유형의 전공필수 과목 목록을 아직 확인하지 못했어요.');
+  if(!Number.isFinite(r.minimumRequiredCredits))out.push('전공필수 최소 이수학점이 확인되지 않았어요.');
+  if(!Number.isFinite(r.minimumElectiveCredits))out.push('전공선택 최소 이수학점이 확인되지 않았어요.');
+  for(const note of r.notes||[])if(/확인|미확정|미확인/.test(note))out.push(note);
+  if(['needsStandardYear','needsApproval','unsupportedYear','historical','ambiguous'].includes(r.status)&&r.message)out.push(r.message);
+  out.push(r.milestones?.length?'현재 표시된 졸업 절차 외에 추가 조건이나 예외·경과조치가 있는지 전체 대조를 마치지 못했어요.':'졸업논문·시험 등 별도 졸업 절차가 적용되는지 아직 확인하지 못했어요. 이 절차가 반드시 필요하다는 뜻은 아니에요.');
+  return [...new Set(out)];
+ }
+ return {data:DATA,norm,lookup,standards,resolve,hydrate,matches,progress,checks,departmentOwners,linkCourse,reviewDetails};
 });

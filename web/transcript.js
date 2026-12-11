@@ -88,12 +88,17 @@
    if(option.department)next.provider=option.department==='지구과학교육과'?'earth':program?program.id:'other';
   }
   else{const languages=new Set((c.offerings||[]).map(o=>o.language));next.englishTaught=languages.size===1?(languages.has('영어')?true:languages.has('한국어')?false:null):null;}
+  if(c.englishTaughtOverride===true||c.transcriptOverrides?.englishTaught===true)next.englishTaught=c.englishTaught;
   const recommended=option?option.recommended:(c.offerings||[]).length>0&&(c.offerings||[]).every(o=>o.recommended);
   if(next.category==='교양'&&!next.transcriptOverrides?.courseType){
    if(recommended){next.courseType='교양(권장과목)';next.recommendedApproval={status:'confirmed',evidence:'해당 학기 공식 강좌 목록의 권장과목 표시'};}
    else if(next.recommendedApproval?.evidence==='해당 학기 공식 강좌 목록의 권장과목 표시'){delete next.recommendedApproval;next.courseType='교양';}
   }
   return P?P.linkCourse(next,programs):next;
+ }
+ function setEnglishTaught(course,value){
+  return {...course,englishTaught:value==='yes',englishTaughtOverride:true,
+   ...(course.transcriptKey?{transcriptOverrides:{...course.transcriptOverrides,englishTaught:true}}:{})};
  }
  async function enrichOne(c,year,programs=[]){
   const options=find(c,await load(c.term)),meta=areaMetadata(c,year);
@@ -137,6 +142,6 @@
   }
   return {courses:rows,added,updated};
  }
- const api={parse,lines,load,find,search,enrich,enrichOne,refreshProgramCourses,applyOffering,areaMetadata,merge,category,courseType,normalizeType,grades,types,norm};
+ const api={parse,lines,load,find,search,enrich,enrichOne,refreshProgramCourses,setEnglishTaught,applyOffering,areaMetadata,merge,category,courseType,normalizeType,grades,types,norm};
  root.Transcript=api;if(typeof module==='object'&&module.exports)module.exports=api;
 })(globalThis);
