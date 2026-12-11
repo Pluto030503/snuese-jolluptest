@@ -5,6 +5,7 @@ import os
 import sys
 import time
 from datetime import datetime, timezone
+from maintenance_plan import select_references, KST, weekday_bucket
 from pathlib import Path
 from urllib.parse import urldefrag,urlparse
 import requests
@@ -48,35 +49,41 @@ def normalized(raw,content_type):
 def main():
     path=ROOT/'web/data/all-source-checks.json'
     previous=json.loads(path.read_text(encoding='utf-8')) if path.exists() else {}
-    old={r['url']:r for r in previous.get('items',[])};new_only='--new-only' in sys.argv;retry='--retry-unavailable' in sys.argv;rows=[r for r in old.values() if not retry or r.get('status')!='unavailable'] if new_only or retry else []
+    old={r['url']:r for r in previous.get('items',[])}
+    new_only='--new-only' in sys.argv;retry='--retry-unavailable' in sys.argv
+    refs=references();now=datetime.now(KST)
+    selected=select_references(refs,old,now,all_sources='--all' in sys.argv or new_only or retry)
+    if new_only:selected=[r for r in selected if r[0] not in old]
+    if retry:selected=[r for r in selected if old.get(r[0],{}).get('status')=='unavailable']
+    if '--plan-only' in sys.argv:
+        print(json.dumps({'total':len(refs),'selected':len(selected),'weekday':now.weekday(),'weeklyBuckets':[sum(weekday_bucket(u)==d for u,_ in refs) for d in range(7)]}));return
+    rows_by_url={u:{**old.get(u,{}),'url':u,'title':t} for u,t in refs}
+    for row in rows_by_url.values():row.setdefault('status','deferred')
     delay=max(3,float(os.environ.get('SOURCE_REQUEST_GAP','8')))
     deadline=float(os.environ.get('UPDATE_DEADLINE_EPOCH',str(time.time()+45*60)))
-    blocked=set()
+    blocked=set();attempted=0;deferred=0
     with requests.Session() as s:
         s.headers['User-Agent']='SNU-Earth-Graduation-SourceCheck/1.0'
-        # Unvisited/deferred entries go first. This preserves progress across the
-        # one-hour window instead of repeatedly checking only the first hosts.
-        ordered=sorted(references(),key=lambda item:(old.get(item[0],{}).get('checkedAt',''),item[0]))
-        for url,title in ordered:
-            if new_only and url in old:continue
-            if retry and old.get(url,{}).get('status')!='unavailable':continue
+        for url,title in selected:
             prior=old.get(url,{})
             if urlparse(url).hostname in blocked:
-                rows.append({**prior,'url':url,'title':title,'checkedAt':datetime.now(timezone.utc).isoformat(timespec='seconds'),'status':'unavailable','reason':'host_cooldown'});continue
-            if time.time()+20>=deadline:
-                rows.append({**prior,'url':url,'title':title,'status':'deferred'});continue
-            time.sleep(delay);headers={}
+                rows_by_url[url]={**prior,'url':url,'title':title,'checkedAt':datetime.now(timezone.utc).isoformat(timespec='seconds'),'status':'unavailable','reason':'host_cooldown'};continue
+            if time.time()+delay+15>=deadline:
+                rows_by_url[url]={**prior,'url':url,'title':title,'status':'deferred','deferredAt':prior.get('deferredAt') or datetime.now(timezone.utc).isoformat(timespec='seconds')};deferred+=1;continue
+            time.sleep(delay);headers={};attempted+=1
             if prior.get('etag'):headers['If-None-Match']=prior['etag']
             if prior.get('lastModified'):headers['If-Modified-Since']=prior['lastModified']
             row={**prior,'url':url,'title':title,'checkedAt':datetime.now(timezone.utc).isoformat(timespec='seconds')}
+            row.pop('deferredAt',None)
             try:
                 with s.get(url,headers=headers,timeout=(3,10),stream=True) as response:
                     row['httpStatus']=response.status_code
-                    if response.status_code in (403,429,503):blocked.add(urlparse(url).hostname)
+                    if response.status_code in (401,403,429,503):blocked.add(urlparse(url).hostname)
                     if response.status_code==304:row['status']='unchanged'
                     else:
                         response.raise_for_status();chunks=[];size=0
                         for chunk in response.iter_content(65536):
+                            if time.time()>=deadline:raise requests.Timeout('Maintenance deadline reached')
                             size+=len(chunk)
                             if size>32*1024*1024:raise ValueError('Document too large')
                             chunks.append(chunk)
@@ -86,9 +93,12 @@ def main():
             except (requests.RequestException,ValueError) as error:
                 row['status']='unavailable'
                 row['reason']='requires_login' if 'Sign-in required' in str(error) else 'access_restricted' if row.get('httpStatus') in (401,403) else 'rate_limited' if row.get('httpStatus')==429 else 'timeout' if isinstance(error,requests.Timeout) else 'fetch_or_parse_failed'
-            rows.append(row)
-    data=dict(schemaVersion=1,items=rows)
+            rows_by_url[url]=row
+    rows=[rows_by_url[u] for u in sorted(rows_by_url)]
+    run=dict(date=now.date().isoformat(),weekday=now.weekday(),selected=len(selected),attempted=attempted,deferredThisRun=deferred)
+    data=dict(schemaVersion=1,lastRun=run,items=rows)
     path.write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n',encoding='utf-8',newline='\n')
+    print(f'Daily selection: {len(selected)}; attempted: {attempted}; remaining in this selection: {deferred}')
     print(f'Reference checks: {len(rows)}; changed: {sum(r["status"]=="changed" for r in rows)}; unavailable: {sum(r["status"]=="unavailable" for r in rows)}; deferred: {sum(r["status"]=="deferred" for r in rows)}')
     # Deferred work is persisted and prioritized on the following run.
 

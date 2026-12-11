@@ -1,0 +1,24 @@
+name: Check Supabase database activity
+on:
+  schedule:
+    - cron: '47 18 * * *' # 매일 03:47 KST, 학교 자료 수집과 독립 실행
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['scripts/keep_supabase_alive.py', '.github/workflows/keepalive.yml']
+permissions:
+  contents: read
+concurrency:
+  group: supabase-heartbeat
+  cancel-in-progress: false
+jobs:
+  heartbeat:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Execute a constant database health query
+        run: python scripts/keep_supabase_alive.py

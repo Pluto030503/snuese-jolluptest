@@ -34,8 +34,7 @@ Deno.serve(async request=>{
    if(quota.error)return reply(503,'계정 서버 설정을 확인해 주세요.');
    if(!quota.data)return reply(429,'가입 요청이 많아요. 잠시 후 다시 시도해 주세요.');
    // This is a non-deliverable identifier, not a claimed or verified personal email.
-   const dummy=username.includes('vaweniovaerpo');
-   const {error}=await admin.auth.admin.createUser({email:body.lookup+'@accounts.invalid',password:body.authSecret,email_confirm:true,...(dummy?{app_metadata:{simulator_dummy:true,dummy_identity:username}}:{})});
+   const {error}=await admin.auth.admin.createUser({email:body.lookup+'@accounts.invalid',password:body.authSecret,email_confirm:true});
    if(error){if(error.code==='email_exists'||/already.*registered|already.*exists/i.test(error.message))return reply(409,'이미 있는 계정입니다');return reply(400,'계정을 만들지 못했어요. 잠시 후 다시 시도해 주세요.');}
    return reply(201,'계정을 만들었어요.');
   }

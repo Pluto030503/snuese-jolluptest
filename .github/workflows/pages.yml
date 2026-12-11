@@ -2,9 +2,9 @@ name: Deploy graduation planner to GitHub Pages
 on:
   push:
     branches: [main]
-    paths: ['web/**', 'scripts/update_academic_calendar.py', 'scripts/update_program_catalog.py', 'scripts/update_department_faculty.py', 'scripts/update_department_timetable.py', 'scripts/update_course_catalog.py', 'scripts/check_all_sources.py', 'scripts/audit_public_assets.py', 'scripts/prepare_department_timetable.py', 'scripts/program_details.json', 'scripts/check_site_sources.py', 'scripts/update_database_metadata.py', 'scripts/update_notices.py', 'scripts/site_data_sources.json', '.github/workflows/pages.yml']
+    paths: ['web/**', 'scripts/update_academic_calendar.py', 'scripts/update_program_catalog.py', 'scripts/update_department_faculty.py', 'scripts/update_department_timetable.py', 'scripts/update_course_catalog.py', 'scripts/check_all_sources.py', 'scripts/maintenance_plan.py', 'scripts/archived_source_links.json', 'scripts/audit_public_assets.py', 'scripts/prepare_department_timetable.py', 'scripts/program_details.json', 'scripts/check_site_sources.py', 'scripts/update_database_metadata.py', 'scripts/update_notices.py', 'scripts/site_data_sources.json', '.github/workflows/pages.yml']
   schedule:
-    - cron: '0 19 * * 0,3' # 월·목 한국 시간 04:00 (UTC 일·수 19:00)
+    - cron: '0 19 * * *' # 매일 한국 시간 04:00, 원문은 7개 요일 묶음으로 분산
   workflow_dispatch:
 permissions:
   actions: read
@@ -26,13 +26,10 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - uses: actions/setup-node@v4
+      - name: Plan daily maintenance in Seoul time
         if: github.event_name != 'push'
-        with:
-          node-version: '24'
-      - name: Check scheduled maintenance window
-        if: github.event_name == 'schedule'
-        run: python -c "from datetime import datetime,timezone,timedelta; n=datetime.now(timezone(timedelta(hours=9))); assert n.weekday() in (0,3) and n.hour==4 and n.minute<40, 'Scheduled run arrived too late for the maintenance window'"
+        id: plan
+        run: python scripts/maintenance_plan.py
       - name: Install update dependencies
         if: github.event_name != 'push'
         run: |
@@ -43,40 +40,33 @@ jobs:
         continue-on-error: true
         run: python scripts/update_academic_calendar.py
       - name: Refresh official program directory
-        if: github.event_name != 'push'
+        if: github.event_name != 'push' && steps.plan.outputs.programs == 'true'
         id: programs
         continue-on-error: true
         run: python scripts/update_program_catalog.py
       - name: Check original sources for changes
-        if: github.event_name != 'push'
+        if: github.event_name != 'push' && steps.plan.outputs.sources == 'true'
         id: sources
         continue-on-error: true
         run: python scripts/check_site_sources.py
       - name: Refresh department faculty
-        if: github.event_name != 'push'
+        if: github.event_name != 'push' && steps.plan.outputs.faculty == 'true'
         id: faculty
         continue-on-error: true
         run: python scripts/update_department_faculty.py
       - name: Refresh all official course catalogs
-        if: github.event_name != 'push'
+        if: github.event_name != 'push' && steps.plan.outputs.courses == 'true'
         id: timetable
         continue-on-error: true
         run: python scripts/update_course_catalog.py
-      - name: Scheduled synthetic account health check
-        if: github.event_name == 'schedule'
-        id: accountcheck
-        continue-on-error: true
-        env:
-          GITHUB_RUN_NUMBER: ${{ github.run_number }}
-        run: node scripts/scheduled_account_check.cjs
-      - name: Check every recorded public reference sequentially
+      - name: Check today's public reference group sequentially
         if: github.event_name != 'push'
         id: allsources
         continue-on-error: true
         env:
           SOURCE_REQUEST_GAP: '8'
+          UPDATE_DEADLINE_EPOCH: ${{ steps.plan.outputs.deadline }}
         run: |
-          export UPDATE_DEADLINE_EPOCH=$(python -c "from datetime import datetime,timezone,timedelta; n=datetime.now(timezone.utc); print(int((n.replace(hour=19,minute=54,second=0,microsecond=0) if n.hour>=19 else n+timedelta(minutes=45)).timestamp()))")
           python scripts/check_all_sources.py
       - name: Record applied data updates and prune notice history
         run: python scripts/update_notices.py
@@ -129,7 +119,7 @@ jobs:
         with:
           artifact_name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Report collection failures
-        if: steps.calendar.outcome == 'failure' || steps.programs.outcome == 'failure' || steps.sources.outcome == 'failure' || steps.faculty.outcome == 'failure' || steps.timetable.outcome == 'failure' || steps.allsources.outcome == 'failure' || steps.accountcheck.outcome == 'failure'
+        if: steps.calendar.outcome == 'failure' || steps.programs.outcome == 'failure' || steps.sources.outcome == 'failure' || steps.faculty.outcome == 'failure' || steps.timetable.outcome == 'failure' || steps.allsources.outcome == 'failure'
         run: |
           echo "Official data collection failed. Last validated data was deployed; inspect the failed update step."
           exit 1

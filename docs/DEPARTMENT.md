@@ -2,7 +2,7 @@
 
 `department` 탭은 나의 학기 다음에 표시한다. 교수진은 학과의 현직 교수 목록에서 이름·전공·주소·연락처·이메일만 수집한다. 사진·학력 등 별도 상세 페이지는 요청하지 않는다.
 
-`scripts/update_department_faculty.py`는 공식 목록 한 페이지만 요청한다. 모든 카드 검증 후 `web/data/department/faculty.json`과 `web/department-faculty-data.js`를 갱신한다. 인원수에 고정 제한이 없고 현재 공식 목록에서 빠진 교수는 새 목록에서 제외한다. 파싱·접근 실패 시 마지막 정상 자료를 보존하고 Actions를 실패 상태로 알린다. 월·목 04:00 KST 갱신 작업에 연결했다.
+`scripts/update_department_faculty.py`는 공식 목록 한 페이지만 요청한다. 모든 카드 검증 후 `web/data/department/faculty.json`과 `web/department-faculty-data.js`를 갱신한다. 인원수에 고정 제한이 없고 현재 공식 목록에서 빠진 교수는 새 목록에서 제외한다. 파싱·접근 실패 시 마지막 정상 자료를 보존하고 Actions를 실패 상태로 알린다. 수·일 04:00 KST 갱신 작업에 연결했다.
 
 시간표는 2026-12-10에 공식 수강신청 사이트에서 내려받은 원본 Excel을 검증한 로컬 SQLite에서 생성한다. `scripts/prepare_department_timetable.py`가 개설 학과=지구과학교육과, 이수과정=학사, 교과구분=전필, 개설상태=설강인 행만 고른다. 교직·교양·전선·대학원 과목은 제외한다. 강의와 실험의 여러 시간 및 각 강의실을 보존한다. 2026-2에는 7과목·14개 시간이 있다.
 
@@ -18,6 +18,6 @@
 
 ## Scheduled timetable refresh
 
-`update_course_catalog.py` runs Monday/Thursday at 04:00 KST with the Pages refresh. It fetches the current and next term using the public all-course search and official Excel export, sequentially with five-second gaps. It validates year, term, headers, complete count and duplicate identities, preserving saved section IDs. The department required timetable is derived from the same export without extra school requests. Invalid or unpublished terms retain the last valid data; missing current terms do not fall back to old semesters. Manual validated-archive rebuilding remains available.
+`update_course_catalog.py` runs Monday/Thursday/Saturday at 04:00 KST with the Pages refresh. It fetches the current and next term using the public all-course search and official Excel export, sequentially with five-second gaps. It validates year, term, headers, complete count and duplicate identities, preserving saved section IDs. The department required timetable is derived from the same export without extra school requests. Invalid or unpublished terms retain the last valid data; missing current terms do not fall back to old semesters. Manual validated-archive rebuilding remains available.
 
 At widths up to 760px, `{compact:true}` shows course names only. Full meeting information remains accessible in titles and the course list. Faculty and schedule panels keep their gap.
