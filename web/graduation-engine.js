@@ -250,8 +250,8 @@
       add('scienceChoices','과학적 사고와 실험 4개 선택',met.length>=4?'met':met.length+maybe.length>=4?'unknown':'deficit',`완료 ${met.length}개 / 4개 선택. 이론·실험 및 수학·연습 동시수강 포함`,{source:{file:R.source.file,page:gp}});
       minimum('scienceCredits','선택 과학·수학·컴퓨팅 학점',sum([...new Map(met.flatMap(o=>o.rows).map(c=>[c.id,c])).values()]),14,'원문 14(16)학점 표기: 선택한 4과목과 실험 구성에 따른 학점',{source:{file:R.source.file,page:gp}});
       for(const [i,areas] of [['arts',['언어와 문학','문화와 예술']],['history',['역사와 철학']],['society',['정치와 경제','인간과 사회']],['nature',['자연과 기술','생명과 환경']]])minimum(`world:${i}`,`학문의 세계: ${areas.join(' / ')}`,sum(ge.filter(c=>areas.includes(c.generalArea))),3,'',{source:{file:R.source.file,page:gp}});
-      const recommended=ge.filter(c=>['언어와 문학','문화와 예술','역사와 철학'].includes(c.generalArea)&&proof(c.recommendedApproval));
-      add('recommended','학문의 세계 별표 권장과목',recommended.length?'met':'unknown','권장과목 목록은 PDF에 없으므로 과목별 별표 확인 근거가 필요합니다.',{source:{file:R.source.file,page:gp}});
+      const recommended=ge.filter(c=>['언어와 문학','문화와 예술','역사와 철학'].includes(c.generalArea)&&(c.courseType==='교양(권장과목)'||proof(c.recommendedApproval)));
+      add('recommended','학문의 세계 권장과목 이수',recommended.length?'met':'deficit',recommended.length?'이수':'미이수',{source:{file:R.source.file,page:gp}});
       if(profile.computingExempt)manual('computingExemption','컴퓨팅 면제 후 대체 3학점',confirmations.computingExemption,'면제 승인 및 학문의 기초 대체 3학점 배분은 별도 확인 대상입니다.',gp);
     }
     minimum('pe','체육 영역 학점',sum(ge.filter(c=>c.generalArea==='체육')),cohort.peCredits,'',{source:{file:R.source.file,page:gp}});
