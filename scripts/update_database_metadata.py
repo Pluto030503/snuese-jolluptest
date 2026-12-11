@@ -11,7 +11,7 @@ TARGET = ROOT / 'web/data/database-metadata.json'
 def main():
     digest = hashlib.sha256()
     for file in sorted((ROOT / 'web/data').rglob('*')):
-        if file.is_file() and file != TARGET:
+        if file.is_file() and file != TARGET and file.name not in ('notices.json','notice-state.json'):
             digest.update(file.relative_to(ROOT / 'web').as_posix().encode())
             digest.update(b'\0')
             digest.update(hashlib.sha256(file.read_bytes()).digest())

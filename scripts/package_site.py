@@ -2,8 +2,10 @@
 from pathlib import Path
 from zipfile import ZipFile, ZIP_DEFLATED
 from update_database_metadata import main as update_database_metadata
+from update_notices import main as update_notices
 
 root=Path(__file__).resolve().parents[1]
+update_notices()
 update_database_metadata()
 target=root/'output/github-pages-ready.zip'
 target.parent.mkdir(parents=True,exist_ok=True)
@@ -14,14 +16,14 @@ with ZipFile(target,'w',ZIP_DEFLATED) as archive:
     file=root/'.github/workflows/pages.yml'
     archive.write(file,file.relative_to(root))
     # The Pages workflow invokes these during both deployment and scheduled runs.
-    for name in ('update_database_metadata.py','update_academic_calendar.py','update_program_catalog.py','update_department_faculty.py','prepare_department_timetable.py','update_department_timetable.py','program_details.json','check_site_sources.py','site_data_sources.json'):
+    for name in ('update_database_metadata.py','update_notices.py','update_academic_calendar.py','update_program_catalog.py','update_department_faculty.py','prepare_department_timetable.py','update_department_timetable.py','program_details.json','check_site_sources.py','site_data_sources.json'):
         file=root/'scripts'/name
         archive.write(file,file.relative_to(root))
     for directory in ('supabase',):
         for file in sorted((root/directory).rglob('*')):
             if file.is_file():
                 archive.write(file,file.relative_to(root))
-    for name in ('scripts/configure_accounts.py','scripts/package_site.py','scripts/read_publish_blob.py','docs/ACCOUNTS.md','docs/DEPLOYMENT.md','docs/DEPARTMENT.md','docs/BRANDING.md','tests/test_department_timetable_refresh.py','tests/general-elective.test.cjs','tests/recommended-general.test.cjs'):
+    for name in ('scripts/configure_accounts.py','scripts/package_site.py','scripts/read_publish_blob.py','docs/ACCOUNTS.md','docs/DEPLOYMENT.md','docs/DEPARTMENT.md','docs/BRANDING.md','tests/test_department_timetable_refresh.py','tests/general-elective.test.cjs','tests/recommended-general.test.cjs','tests/notices.test.cjs','tests/test_update_notices.py','docs/NOTICES.md'):
         file=root/name
         archive.write(file,file.relative_to(root))
 print(target)

@@ -143,6 +143,7 @@ async function refreshProgramCatalog(){
 function watchCurrentTerm(){
  refreshDatabaseMetadata();
  SourceNotices.refresh();
+ SiteNotices.refresh();
  refreshCalendar();
  refreshProgramCatalog();
  clearTimeout(currentTermTimer);
