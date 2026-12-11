@@ -3,6 +3,7 @@
  const E=root.EarthGraduation,R=E.rules;
  const T=root.Transcript||(typeof require==='function'?require('./transcript.js'):null);
  const P=root.ProgramRules||(typeof require==='function'?require('./program-rules.js'):null);
+ const yearFormatter=new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Seoul',year:'numeric'});
  let editId=null,programEditId=null,filter='all',entryYearContext=2020;
  let semesterFormOpen=false,courseEditorTerm=null;
  const openSemesters=new Set();
@@ -18,7 +19,7 @@
  function field(name,title,value='',extra=''){return `<label class="field">${title}<input name="${name}" value="${esc(value)}" ${extra}></label>`;}
  function select(name,title,items,value,extra=''){return `<label class="field">${title}<select name="${name}" ${extra}>${items.map(i=>{const [v,n]=Array.isArray(i)?i:[i,i];return `<option value="${esc(v)}" ${String(value??'')===String(v)?'selected':''}>${esc(n)}</option>`;}).join('')}</select></label>`;}
  function yearOptions(entryYear,now=new Date()){
-  const first=Number(entryYear),last=Number(new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Seoul',year:'numeric'}).format(now))+1;
+  const first=Number(entryYear),last=Number(yearFormatter.format(now))+1;
   return Number.isInteger(first)&&first>=2020&&first<=last?Array.from({length:last-first+1},(_,i)=>[String(first+i),`${first+i}년`]):[];
  }
  function years(){return yearOptions(entryYearContext);}

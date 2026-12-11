@@ -6,6 +6,13 @@
  const codePattern='[A-Z]?\\d{2,4}\\.\\d{3,6}[A-Z]?';
  const termName={'1학기':'1','2학기':'2','여름학기':'summer','겨울학기':'winter','여름계절':'summer','겨울계절':'winter'};
  const cache=new Map(),loadedAt=new Map(),inflight=new Map();
+ const normalizedRows=new WeakMap(),nameOrder=new Intl.Collator('ko'),codeOrder=new Intl.Collator();
+ function rowKey(row){
+  let value=normalizedRows.get(row);
+  // Recheck raw fields so edits or reused arrays never leave stale search keys.
+  if(!value||value.name!==row.name||value.code!==row.code){value={name:row.name,code:row.code,nameKey:norm(row.name),codeKey:norm(row.code)};normalizedRows.set(row,value);}
+  return value;
+ }
  function category(type){return type.startsWith('교양')?'교양':type.startsWith('전공')?'전공':type==='교직'?'교직':'일반선택';}
  function courseType(c){return c.courseType||({'전공':'전공선택','교양':'교양','교직':'교직','일반선택':'일반선택'})[c.category]||'일반선택';}
  // 성적증명서의 '일선'은 일반선택으로 보관하며 전공·교양으로 재분류하지 않는다.
@@ -53,15 +60,16 @@
   return inflight.get(term);
  }
  function find(c,rows){
-  const exact=c.code?rows.filter(r=>norm(r.code)===norm(c.code)):[];
-  return (exact.length?exact:rows.filter(r=>norm(r.name)===norm(c.name))).map(r=>({...r}));
+  const code=norm(c.code),name=norm(c.name);
+  const exact=c.code?rows.filter(r=>rowKey(r).codeKey===code):[];
+  return (exact.length?exact:rows.filter(r=>rowKey(r).nameKey===name)).map(r=>({...r}));
  }
  function search(rows,prefix){
   const query=norm(prefix);if(!query)return [];
   const seen=new Set();return rows.filter(r=>{
-   if(!norm(r.name).startsWith(query))return false;
-   const key=norm(r.code)+'|'+norm(r.name);if(seen.has(key))return false;seen.add(key);return true;
-  }).sort((a,b)=>a.name.localeCompare(b.name,'ko')||a.code.localeCompare(b.code));
+   const value=rowKey(r);if(!value.nameKey.startsWith(query))return false;
+   const key=value.codeKey+'|'+value.nameKey;if(seen.has(key))return false;seen.add(key);return true;
+  }).sort((a,b)=>nameOrder.compare(a.name,b.name)||codeOrder.compare(a.code,b.code));
  }
  function areaMetadata(c,year){
   const m=root.SNUCourseMetadata?.items?.[c.code];if(!m)return {};

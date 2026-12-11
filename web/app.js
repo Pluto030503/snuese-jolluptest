@@ -141,12 +141,13 @@ async function refreshProgramCatalog(){
  }catch{/* Keep the last bundled directory while offline. */}
 }
 function watchCurrentTerm(){
+ clearTimeout(currentTermTimer);
+ if(document.hidden)return; // visibilitychange resumes checks before the screen is used.
  refreshDatabaseMetadata();
  SourceNotices.refresh();
  SiteNotices.refresh();
  refreshCalendar();
  refreshProgramCatalog();
- clearTimeout(currentTermTimer);
  syncCurrentTerm();
  // Recheck at every minute boundary, including midnight in Korea.
  currentTermTimer=setTimeout(watchCurrentTerm,60000-Date.now()%60000);
