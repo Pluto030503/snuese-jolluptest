@@ -12,4 +12,6 @@
 
 사이트에는 관리자 로그인이나 사용자 권한 상승 기능이 없다. 2026-12-11 운영 Auth 점검에서 관리자 역할·superuser·예약 아이디 계정이 모두 0개였다. GitHub/Supabase 운영자 계정은 학생 사이트 계정과 별개다. 예약 아이디는 `admin`, `administrator`, `root`, `superuser`이며 대소문자·앞뒤 공백·전각 변형도 차단한다. 일반 사용자의 기존 로그인은 바꾸지 않는다.
 
+운영 Supabase의 Authentication → Sign In / Providers에서 ‘Allow new users to sign up’을 끄고, 공개 Auth API를 통한 직접 가입 우회를 막았다. 사이트의 가입은 `accounts` 함수가 Admin createUser로 처리하므로 계속 동작한다. 공개 설정 API의 `disable_signup=true`와 일반 가입 성공을 함께 검증했다.
+
 가입 시 서버는 아이디와 입학연도를 일시적으로 받아 예약 아이디를 검사하고 SHA-256 식별값과 일치하는지 검증한다. 다른 아이디를 주장하면서 예약 아이디의 해시로 가입하는 우회를 막는다. 원문 아이디·입학연도를 Auth 메타데이터나 데이터베이스에 평문 저장하지 않고, 비밀번호 원문은 전송하지 않는다. 정상 계정의 암호화·복호화 방식은 유지한다.

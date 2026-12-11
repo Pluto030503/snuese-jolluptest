@@ -2,7 +2,9 @@
 import json
 import re
 import sqlite3
+from datetime import datetime
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = 'https://sugang.snu.ac.kr/sugang/cc/cc100InterfaceSrch.action'
@@ -27,6 +29,7 @@ def meetings(schedule, rooms):
 def main():
     db = sqlite3.connect(ROOT/'data/courses/processed/courses.sqlite3')
     db.row_factory = sqlite3.Row
+    sources = {(r['year'],r['term']):r for r in json.loads((ROOT/'data/courses/download_log.json').read_text(encoding='utf-8'))}
     semesters = {}
     for year, term in db.execute('select academic_year,term from semesters'):
         items = []
@@ -39,7 +42,8 @@ def main():
                               professor=row['instructor'], yearLevel=row['academic_year_level'],
                               credits=row['credits'], schedule=row['schedule_raw'], rooms=row['room_raw'],
                               meetings=times, needsReview=needs_review))
-        semesters[f'{year}-{term}'] = dict(items=items, sourceDate='2026-12-10')
+        retrieved = datetime.fromisoformat(sources[(year,term)]['retrieved_at_utc'])
+        semesters[f'{year}-{term}'] = dict(items=items, sourceDate=retrieved.astimezone(ZoneInfo('Asia/Seoul')).date().isoformat())
     db.close()
     data = dict(schemaVersion=1, source=SOURCE, semesters=semesters)
     target = ROOT/'web/data/department'

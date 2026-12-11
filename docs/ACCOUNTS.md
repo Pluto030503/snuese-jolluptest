@@ -23,7 +23,8 @@ python scripts/configure_accounts.py --url https://PROJECT.supabase.co --publish
 python scripts/package_site.py
 ```
 
-6. 회원가입·다른 브라우저 로그인·로그아웃·동시 수정 충돌·비밀번호 오류·계정 삭제를 실제 전용 프로젝트에서 다시 검증한 뒤 알파 사용자에게 공개한다. 로컬 테스트 통과는 실제 Supabase 설정 검증을 대신하지 않는다.
+6. Authentication → Sign In / Providers에서 ‘Allow new users to sign up’을 끈다. 예약 아이디 검사를 우회하는 공개 Auth 직접 가입을 막기 위한 설정이다. `accounts`의 Admin createUser 가입과 기존 사용자 로그인은 계속 동작한다.
+7. 회원가입·다른 브라우저 로그인·로그아웃·동시 수정 충돌·비밀번호 오류·계정 삭제를 실제 전용 프로젝트에서 다시 검증한 뒤 알파 사용자에게 공개한다. 로컬 테스트 통과는 실제 Supabase 설정 검증을 대신하지 않는다.
 
 이메일 확인 설정을 해제할 필요는 없다. 가입 함수가 실제 이메일과 혼동되지 않는 `해시@accounts.invalid` 식별자로 사용자를 만들기 때문이다. 학생에게 이메일이나 GitHub 로그인을 요구하지 않는다. 운영자의 GitHub 로그인과 학생의 사이트 계정은 별개다.
 
