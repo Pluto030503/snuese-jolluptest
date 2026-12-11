@@ -80,7 +80,7 @@ function stat(label,value,unit,foot,ico,color=''){return `<article class="stat-c
 function simulationView(){return GraduationUI.simulation(state,{icon,heading,stat});}
 function profileView(){return GraduationUI.profile(state,{icon,heading,stat});}
 function gradesView(){return GraduationUI.grades(state,{icon,heading,stat});}
-function departmentView(){return DepartmentIntro.view(state,{heading});}
+function departmentView(){return DepartmentIntro.view(state,{heading},{compact:matchMedia('(max-width:760px)').matches});}
 function render(){if(!accountClient.session){showAuth();return;}syncCurrentTerm();let route=location.hash.slice(1)||'simulation';if(!navItems.some(n=>n.id===route)){route='simulation';if(location.hash)history.replaceState(null,'','#simulation');}document.querySelector('.navigation').innerHTML=navItems.map(n=>`<a href="#${n.id}" class="nav-link ${route===n.id?'active':''}" ${route===n.id?'aria-current="page"':''}>${icon(n.icon)}<span>${n.label}</span></a>`).join('');document.title=`${navItems.find(n=>n.id===route).label} · 지학지니`;document.getElementById('main').innerHTML=({profile:profileView,simulation:simulationView,grades:gradesView,department:departmentView})[route]();updateUser();bindEvents();}
 function bindEvents(){GraduationUI.bind(state,{save,render,notify});}
 
@@ -110,9 +110,9 @@ let lastProgramCheck=0;
 function renderDatabaseUpdated(){
  const value=globalThis.SNUDatabaseMetadata?.updatedAt,date=new Date(value);
  const valid=typeof value==='string'&&Number.isFinite(date.getTime());
- const parts=valid?Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(date).map(p=>[p.type,p.value])):null;
+ const parts=valid?Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(date).map(p=>[p.type,p.value])):null;
  document.querySelectorAll('[data-database-updated]').forEach(el=>{
-  el.textContent=parts?`${parts.year}.${parts.month}.${parts.day} ${parts.hour}:${parts.minute} (KST)`:'업데이트 일시 확인 중';
+  el.textContent=parts?`${parts.year}.${parts.month}.${parts.day}`:'업데이트 날짜 확인 중';
   if(valid)el.dateTime=value;
  });
 }
@@ -152,6 +152,8 @@ function watchCurrentTerm(){
  currentTermTimer=setTimeout(watchCurrentTerm,60000-Date.now()%60000);
 }
 window.addEventListener('focus',watchCurrentTerm);
+window.addEventListener('maintenanceended',watchCurrentTerm);
+window.addEventListener('mobilelayoutchange',()=>{if(accountClient.session&&location.hash==='#department')render();});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)watchCurrentTerm();});
 watchCurrentTerm();
 

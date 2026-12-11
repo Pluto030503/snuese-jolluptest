@@ -78,7 +78,7 @@ def inventory(root):
         relative = path.relative_to(web/'data').as_posix()
         if relative.startswith('courses/') or relative in {
             'department/timetable.json', 'database-metadata.json', 'source-checks.json',
-            'notices.json', 'notice-state.json', 'transcript-template.json'}:
+            'notices.json', 'notice-state.json', 'all-source-checks.json', 'transcript-template.json'}:
             continue
         data = read(path)
         if relative == 'program-rules.json':

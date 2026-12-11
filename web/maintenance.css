@@ -1,0 +1,8 @@
+.maintenance-screen[hidden]{display:none}
+.maintenance-screen{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;overflow:auto;background:#141414;color:#f3f3f3;padding:28px;text-align:center;outline:0}
+.maintenance-content{max-width:560px;margin:auto}
+.maintenance-content img{display:block;width:min(320px,70vw);height:auto;margin:0 auto 6px;mix-blend-mode:lighten}
+.maintenance-content h1{font-size:clamp(25px,5vw,34px);margin:4px 0 20px;letter-spacing:-.04em}
+.maintenance-content p{font-size:14px;line-height:1.9;color:#c5c5c5;margin:8px 0;word-break:keep-all}
+.maintenance-content p.maintenance-hours{font-size:12px;color:#999;margin-top:18px}
+body.maintenance-open{overflow:hidden}

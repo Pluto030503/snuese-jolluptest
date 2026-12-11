@@ -2,6 +2,7 @@
 import hashlib
 import json
 import re
+import time
 from datetime import datetime
 from pathlib import Path
 from urllib.parse import urljoin
@@ -66,7 +67,8 @@ def main():
                 raw = (ROOT / source['path']).read_bytes()
                 fingerprint, extension = digest(raw), '.pdf'
             else:
-                response = requests.get(source['url'], timeout=30)
+                time.sleep(8)
+                response = requests.get(source['url'], timeout=(4, 15))
                 response.raise_for_status()
                 if len(response.content) > 32*1024*1024:
                     raise ValueError('Source larger than 32MB')
@@ -76,11 +78,8 @@ def main():
             if source['kind'] == 'local' and row['status'] == 'unchanged':
                 row['status'] = 'local_only'
             if notice:
-                relative = f'sources/updates/{source["id"]}/{fingerprint[:16]}{extension}'
-                target = ROOT / 'web' / relative
-                target.parent.mkdir(parents=True, exist_ok=True)
-                target.write_bytes(raw)
-                notice['snapshot'] = relative
+                # Unreviewed source bytes must never be copied into the public repo.
+                # Keep the official URL and hash so a reviewer can inspect the original.
                 notices.setdefault(notice['id'], notice)
             rows.append(row)
         except (requests.RequestException, OSError, ValueError) as error:

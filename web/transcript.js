@@ -5,7 +5,7 @@
  const types=['교양','교양(권장과목)','전공선택','전공필수','교직','일반선택'];
  const codePattern='[A-Z]?\\d{2,4}\\.\\d{3,6}[A-Z]?';
  const termName={'1학기':'1','2학기':'2','여름학기':'summer','겨울학기':'winter','여름계절':'summer','겨울계절':'winter'};
- const cache=new Map(),inflight=new Map();
+ const cache=new Map(),loadedAt=new Map(),inflight=new Map();
  function category(type){return type.startsWith('교양')?'교양':type.startsWith('전공')?'전공':type==='교직'?'교직':'일반선택';}
  function courseType(c){return c.courseType||({'전공':'전공선택','교양':'교양','교직':'교직','일반선택':'일반선택'})[c.category]||'일반선택';}
  // 성적증명서의 '일선'은 일반선택으로 보관하며 전공·교양으로 재분류하지 않는다.
@@ -41,15 +41,15 @@
   return {courses,semesters:[...new Set(courses.map(c=>c.term))],pending:courses.filter(c=>c.pending).length};
  }
  async function load(term){
-  if(cache.has(term))return cache.get(term);
+  if(cache.has(term)&&Date.now()-(loadedAt.get(term)||0)<900000)return cache.get(term);
   if(!/^20\d{2}-(1|2|summer|winter)$/.test(term))return [];
   if(!inflight.has(term))inflight.set(term,(async()=>{
    const response=await fetch('./data/courses/'+term+'.json');
    if(response.status===404)return [];
    if(!response.ok)throw new Error('해당 학기의 수강편람을 불러오지 못했어요. 다시 시도해 주세요.');
    const data=await response.json();if(data.term!==term||!Array.isArray(data.items))throw new Error('수강편람 데이터 형식을 확인해 주세요.');
-   cache.set(term,data.items);return data.items;
-  })().finally(()=>inflight.delete(term)));
+   cache.set(term,data.items);loadedAt.set(term,Date.now());return data.items;
+  })().catch(error=>{if(cache.has(term))return cache.get(term);throw error;}).finally(()=>inflight.delete(term)));
   return inflight.get(term);
  }
  function find(c,rows){

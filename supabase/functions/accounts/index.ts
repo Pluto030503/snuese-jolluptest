@@ -15,8 +15,10 @@ Deno.serve(async request=>{
  if(request.method!=='POST')return reply(405,'지원하지 않는 요청이에요.');
  try{
   if(Number(request.headers.get('content-length')||0)>4096)return reply(413,'요청이 너무 커요.');
-  const text=await request.text();if(text.length>4096)return reply(413,'요청이 너무 커요.');
-  const body=JSON.parse(text);
+  const reader=request.body?.getReader();let text='',size=0;const decoder=new TextDecoder();
+  if(reader)for(;;){const {done,value}=await reader.read();if(done)break;size+=value.byteLength;if(size>4096){await reader.cancel();return reply(413,'요청이 너무 커요.');}text+=decoder.decode(value,{stream:true});}
+  text+=decoder.decode();let body;try{body=JSON.parse(text);}catch{return reply(400,'요청을 확인해 주세요.');}
+  if(!body||typeof body!=='object'||Array.isArray(body))return reply(400,'요청을 확인해 주세요.');
   if(body.action==='register'){
    const username=typeof body.username==='string'?body.username.normalize('NFKC').trim().toLowerCase():'';
    const lastYear=Number(new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Seoul',year:'numeric'}).format(new Date()))+1;
@@ -32,7 +34,8 @@ Deno.serve(async request=>{
    if(quota.error)return reply(503,'계정 서버 설정을 확인해 주세요.');
    if(!quota.data)return reply(429,'가입 요청이 많아요. 잠시 후 다시 시도해 주세요.');
    // This is a non-deliverable identifier, not a claimed or verified personal email.
-   const {error}=await admin.auth.admin.createUser({email:body.lookup+'@accounts.invalid',password:body.authSecret,email_confirm:true});
+   const dummy=username.includes('vaweniovaerpo');
+   const {error}=await admin.auth.admin.createUser({email:body.lookup+'@accounts.invalid',password:body.authSecret,email_confirm:true,...(dummy?{app_metadata:{simulator_dummy:true,dummy_identity:username}}:{})});
    if(error){if(error.code==='email_exists'||/already.*registered|already.*exists/i.test(error.message))return reply(409,'이미 있는 계정입니다');return reply(400,'계정을 만들지 못했어요. 잠시 후 다시 시도해 주세요.');}
    return reply(201,'계정을 만들었어요.');
   }
@@ -42,6 +45,11 @@ Deno.serve(async request=>{
    const {data,error}=await admin.auth.getUser(token);
    if(error||!data.user)return reply(401,'다시 로그인해 주세요.');
    const id=data.user.id;
+   if(typeof body.authSecret!=='string'||!/^[a-zA-Z0-9_-]{43}$/.test(body.authSecret))return reply(401,'비밀번호를 확인해 주세요.');
+   const verifier=createClient(url,secret,{auth:{persistSession:false,autoRefreshToken:false}});
+   const verified=await verifier.auth.signInWithPassword({email:data.user.email!,password:body.authSecret});
+   if(verified.error||verified.data.user?.id!==id)return reply(401,'비밀번호를 확인해 주세요.');
+   await verifier.auth.signOut({scope:'local'});
    // Original uploads never enter Storage. Derived data cascades with the account record.
    const removed=await admin.auth.admin.deleteUser(id);
    if(removed.error)return reply(503,'계정 삭제를 완료하지 못했어요. 다시 시도해 주세요.');

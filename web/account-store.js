@@ -18,7 +18,7 @@
   async request(path,{method='GET',body,auth=true,headers={}}={}){
    this.requireConfig();if(auth)await this.refreshToken();
    let response;
-   try{response=await this.fetch(this.config.url+path,{method,headers:{apikey:this.config.publishableKey,...(auth?{Authorization:'Bearer '+this.session.access_token}:{}),...(body!==undefined?{'Content-Type':'application/json'}:{}),...headers},...(body!==undefined?{body:JSON.stringify(body)}:{})});}
+   try{response=await this.fetch(this.config.url+path,{method,...(typeof AbortSignal!=='undefined'&&AbortSignal.timeout?{signal:AbortSignal.timeout(20000)}:{}),headers:{apikey:this.config.publishableKey,...(auth?{Authorization:'Bearer '+this.session.access_token}:{}),...(body!==undefined?{'Content-Type':'application/json'}:{}),...headers},...(body!==undefined?{body:JSON.stringify(body)}:{})});}
    catch{throw new Error('서버에 연결하지 못했어요. 인터넷 연결을 확인해 주세요.');}
    const data=await response.json().catch(()=>null);
    if(!response.ok){const error=new Error(data?.message||data?.msg||data?.error_description||'요청을 처리하지 못했어요.');error.status=response.status;throw error;}
@@ -75,14 +75,19 @@
    await this.cache.put(session.lookup,{payload,baseRevision:session.revision,dirty:false});this.dirty=false;this.onStatus('saved');return true;
   }
   async poll(){
-   if(!this.session||this.pending||this.conflict)return;
+   if(!this.session||this.pending||this.conflict||this.polling)return;
+   this.polling=true;
    try{
     if(this.dirty){const cached=await this.cache.get(this.session.lookup);if(cached?.dirty)await this.push(cached.payload);return;}
-    const session=this.session,rows=await this.request('/rest/v1/account_records?select=encrypted_payload,revision');
+    const session=this.session,versions=await this.request('/rest/v1/account_records?select=revision');
+    if(this.session!==session||this.pending||this.dirty||!versions.length||versions[0].revision===session.revision)return;
+    const rows=await this.request('/rest/v1/account_records?select=encrypted_payload,revision');
     if(this.session!==session||this.pending||this.dirty||!rows.length||rows[0].revision===session.revision)return;
-    const state=await C.decrypt(rows[0].encrypted_payload,session);session.revision=rows[0].revision;
-    await this.cache.put(session.lookup,{payload:rows[0].encrypted_payload,baseRevision:session.revision,dirty:false});this.onRemote(state);this.onStatus('saved');
-   }catch(error){this.onStatus('offline',error.message);}
+    const state=await C.decrypt(rows[0].encrypted_payload,session);
+    if(this.session!==session||this.pending||this.dirty)return;
+    // The server already has this clean snapshot. Avoid racing an offline dirty-cache write.
+    this.onRemote(state);session.revision=rows[0].revision;this.onStatus('saved');
+   }catch(error){this.onStatus('offline',error.message);}finally{this.polling=false;}
   }
   async resolveConflict(useLocal){
    if(!this.conflict)return null;
@@ -94,8 +99,7 @@
   async deleteAccount(password){
    await this.queue;const session=this.session;if(!session)throw new Error('다시 로그인해 주세요.');
    const check=await C.credentials(session.year,session.username,password);
-   try{await this.request('/auth/v1/token?grant_type=password',{method:'POST',auth:false,body:{email:session.lookup+'@accounts.invalid',password:check.authSecret}});}catch{throw new Error('비밀번호를 확인해 주세요.');}
-   await this.request('/functions/v1/accounts',{method:'POST',body:{action:'delete'}});
+   await this.request('/functions/v1/accounts',{method:'POST',body:{action:'delete',authSecret:check.authSecret}});
    try{await this.cache.delete(session.lookup);}finally{this.session=null;this.dirty=false;this.conflict=null;}
   }
  }

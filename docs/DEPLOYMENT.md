@@ -4,7 +4,7 @@ Repository: https://github.com/Pluto030503/snuese-jolluptest
 
 Website: https://pluto030503.github.io/snuese-jolluptest/
 
-Pages source: GitHub Actions. `.github/workflows/pages.yml` deploys `web/` after relevant pushes and checks school sources daily at 06:17 Asia/Seoul or on manual dispatch. Ordinary website pushes use the latest checked data without fetching school sites again. Source changes create notices; they do not silently replace validated graduation requirements.
+Pages source: GitHub Actions. `.github/workflows/pages.yml` deploys `web/` after relevant pushes and checks school sources Monday/Thursday during 04:00–05:00 Asia/Seoul or on manual dispatch. Ordinary website pushes use the latest checked data without fetching school sites again. Source changes create notices; they do not silently replace validated graduation requirements.
 
 Every website change must also be deployed and verified on the public Pages site. Build the reviewed archive with `python scripts/package_site.py`. Upload only changed public files, commit on `main`, and verify the Actions deployment and public assets. `scripts/read_publish_blob.py` exposes archive paths, sizes and Git blob SHA-1 hashes, or base64 chunks for the connected GitHub API.
 

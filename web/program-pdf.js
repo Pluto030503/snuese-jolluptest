@@ -26,7 +26,8 @@
   const sha256=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),b=>b.toString(16).padStart(2,'0')).join('');
   const pdfjs=await import(new URL('vendor/pdfjs/build/pdf.mjs',base).href);
   pdfjs.GlobalWorkerOptions.workerSrc=new URL('vendor/pdfjs/build/pdf.worker.mjs',base).href;
-  let pdf,task;
+  let pdf,task,timedOut=false;
+  const timeout=setTimeout(()=>{timedOut=true;if(task)task.destroy().catch(()=>{});},60000);
   try{
    task=pdfjs.getDocument({data:bytes,cMapUrl:new URL('vendor/pdfjs/cmaps/',base).href,cMapPacked:true,standardFontDataUrl:new URL('vendor/pdfjs/standard_fonts/',base).href,useWasm:false,isEvalSupported:false,disableFontFace:true});
    pdf=await task.promise;
@@ -45,7 +46,8 @@
    }
    const needsOcr=pages.some(p=>p.text.replace(/\s/g,'').length<10);
    return {schemaVersion:1,status:needsOcr?'needs_ocr':'extracted',needsOcr,parser:'pdfjs-'+pdfjs.version,sha256,pageCount:pages.length,pages,requirementCandidates:candidates(pages),rulesVerified:false,processedAt:new Date().toISOString()};
-  }finally{
+  }catch(error){if(timedOut)throw new Error('파일을 읽는 시간이 길어지고 있어요. 잠시 후 다시 시도해 주세요.');throw error;}finally{
+   clearTimeout(timeout);
    try{if(task)await task.destroy();}finally{try{bytes.fill(0);}catch{/* PDF.js may already have detached its input buffer. */}}
   }
  }

@@ -1,1 +1,174 @@
-{"schemaVersion":1,"source":"https://sugang.snu.ac.kr/sugang/cc/cc100InterfaceSrch.action","semesters":[{"term":"2020-1","count":7352,"file":"2020-1.json","sha256":"f6daa86dbbdb71cae76d60a0300b297265e684e0621be7e4c68b4c69238a9fa0"},{"term":"2020-2","count":7293,"file":"2020-2.json","sha256":"f5251e3d96ec28644044541d795265854682b5cd5f1e2b79f2def4d1c222e43d"},{"term":"2020-summer","count":332,"file":"2020-summer.json","sha256":"0412980a73e508004083a91ce4ac536631687807ff77780ffbbbf9533c146633"},{"term":"2020-winter","count":248,"file":"2020-winter.json","sha256":"c9d2771f28615dba3a9923655da93184caf68ad3ac6c35841c9ee6a178ff1897"},{"term":"2021-1","count":7516,"file":"2021-1.json","sha256":"374b4a466d6bf01b85a856e0faef17161febe59109df7ec71c808d8970e859b2"},{"term":"2021-2","count":7498,"file":"2021-2.json","sha256":"062d77045028daadab3255852e795f3fcf4269a65c826f99fad2834a98625166"},{"term":"2021-summer","count":340,"file":"2021-summer.json","sha256":"f9354800f15eea93930adec0ebc958be11c1a3f60f0cfd8fc5ea635056af20d3"},{"term":"2021-winter","count":255,"file":"2021-winter.json","sha256":"e030b2183fdee8f94359aa3454b4ffd21e78521a720b4d3e76b373f501afd14f"},{"term":"2022-1","count":7493,"file":"2022-1.json","sha256":"efc6bb72f49e17f11b6a10589d45f4b8790e28c4996d515a1e010c77793c174a"},{"term":"2022-2","count":7414,"file":"2022-2.json","sha256":"31651e2f48232fc7c7845dd77f9bd21b17a198d9d9281076def01a13167b2cc1"},{"term":"2022-summer","count":296,"file":"2022-summer.json","sha256":"9e2bf78ce67d4b8341105c22c0da0bb709888018a7e00ef398d48caa0cf45043"},{"term":"2022-winter","count":254,"file":"2022-winter.json","sha256":"199d8e560d8543b55205273b5682eaa90bbfc113ae287ce43c435e1cbf7b27f8"},{"term":"2023-1","count":7482,"file":"2023-1.json","sha256":"582c3a95985525eb507eecb124bc4ebe4e74eb72d841874498723a5a4979f58c"},{"term":"2023-2","count":7378,"file":"2023-2.json","sha256":"3dd3bd2b4635d2609e6684b51c2f520016447a10553d681177d6af66a90744b6"},{"term":"2023-summer","count":308,"file":"2023-summer.json","sha256":"7fa0db5aeef0480e73db758d53ca5440cd2a6eb7e59f6be13974242f3f7ac1ae"},{"term":"2023-winter","count":237,"file":"2023-winter.json","sha256":"4dbc2c46c9a0f23f56a0dee481bb1246addfd5d9325bfe5217abc0b9042a099d"},{"term":"2024-1","count":7543,"file":"2024-1.json","sha256":"f1100bab491d15fcf8c20a3a4f3c812ec418e01dbd01560b83a52050dc5658d1"},{"term":"2024-2","count":7625,"file":"2024-2.json","sha256":"f71578de4d2d9a1b3378c1867062794ae5cc5cacd5671d941a838d63bcbe636c"},{"term":"2024-summer","count":328,"file":"2024-summer.json","sha256":"f85aeb7c585782a18c29fab5c54068ec4caa752b8ff805b767d725233aef5a77"},{"term":"2024-winter","count":253,"file":"2024-winter.json","sha256":"bd916af1aa992ce219e29903a7254ae675545b8b147719c882cfd850eab49731"},{"term":"2025-1","count":7708,"file":"2025-1.json","sha256":"b7901c7b1cfb52aeeda54786e952714cab4a5dfee1bb328553bf2f72ce8a998e"},{"term":"2025-2","count":7671,"file":"2025-2.json","sha256":"862d79aeabf536acf254814ed23481f02457f3c06b13ed02ae58942e8db6cccb"},{"term":"2025-summer","count":341,"file":"2025-summer.json","sha256":"3a4af906610dd6fb4f578e5259dba082ce978364c90bbdbf925ddbe82133affb"},{"term":"2025-winter","count":260,"file":"2025-winter.json","sha256":"51f8cdf6cb5cbcff455216b8a011461aba3cadcc779eed972e2d4f67c75fcccd"},{"term":"2026-1","count":7721,"file":"2026-1.json","sha256":"f5e67d26a35b29c0e7911a1a8ceb5361ed0374143bffdbc05a94e1df7324b859"},{"term":"2026-2","count":8654,"file":"2026-2.json","sha256":"5784262b5346466014a02f9332d2d4988cfa5ee36a08eab4e8eb5f946768b050"},{"term":"2026-summer","count":350,"file":"2026-summer.json","sha256":"8aa8312e046ba70f1d19ec3a78858c75b41ec9f8bbb7032911091ba6e35a5e76"},{"term":"2026-winter","count":279,"file":"2026-winter.json","sha256":"2c40ede71dd156614ac4bfb51fffe5269632bbb941e21c75969f9a0b3cabf7e7"}]}
+{
+  "schemaVersion": 1,
+  "source": "https://sugang.snu.ac.kr/sugang/cc/cc100InterfaceSrch.action",
+  "semesters": [
+    {
+      "term": "2020-1",
+      "count": 7352,
+      "file": "2020-1.json",
+      "sha256": "f6daa86dbbdb71cae76d60a0300b297265e684e0621be7e4c68b4c69238a9fa0"
+    },
+    {
+      "term": "2020-2",
+      "count": 7293,
+      "file": "2020-2.json",
+      "sha256": "f5251e3d96ec28644044541d795265854682b5cd5f1e2b79f2def4d1c222e43d"
+    },
+    {
+      "term": "2020-summer",
+      "count": 332,
+      "file": "2020-summer.json",
+      "sha256": "0412980a73e508004083a91ce4ac536631687807ff77780ffbbbf9533c146633"
+    },
+    {
+      "term": "2020-winter",
+      "count": 248,
+      "file": "2020-winter.json",
+      "sha256": "c9d2771f28615dba3a9923655da93184caf68ad3ac6c35841c9ee6a178ff1897"
+    },
+    {
+      "term": "2021-1",
+      "count": 7516,
+      "file": "2021-1.json",
+      "sha256": "374b4a466d6bf01b85a856e0faef17161febe59109df7ec71c808d8970e859b2"
+    },
+    {
+      "term": "2021-2",
+      "count": 7498,
+      "file": "2021-2.json",
+      "sha256": "062d77045028daadab3255852e795f3fcf4269a65c826f99fad2834a98625166"
+    },
+    {
+      "term": "2021-summer",
+      "count": 340,
+      "file": "2021-summer.json",
+      "sha256": "f9354800f15eea93930adec0ebc958be11c1a3f60f0cfd8fc5ea635056af20d3"
+    },
+    {
+      "term": "2021-winter",
+      "count": 255,
+      "file": "2021-winter.json",
+      "sha256": "e030b2183fdee8f94359aa3454b4ffd21e78521a720b4d3e76b373f501afd14f"
+    },
+    {
+      "term": "2022-1",
+      "count": 7493,
+      "file": "2022-1.json",
+      "sha256": "efc6bb72f49e17f11b6a10589d45f4b8790e28c4996d515a1e010c77793c174a"
+    },
+    {
+      "term": "2022-2",
+      "count": 7414,
+      "file": "2022-2.json",
+      "sha256": "31651e2f48232fc7c7845dd77f9bd21b17a198d9d9281076def01a13167b2cc1"
+    },
+    {
+      "term": "2022-summer",
+      "count": 296,
+      "file": "2022-summer.json",
+      "sha256": "9e2bf78ce67d4b8341105c22c0da0bb709888018a7e00ef398d48caa0cf45043"
+    },
+    {
+      "term": "2022-winter",
+      "count": 254,
+      "file": "2022-winter.json",
+      "sha256": "199d8e560d8543b55205273b5682eaa90bbfc113ae287ce43c435e1cbf7b27f8"
+    },
+    {
+      "term": "2023-1",
+      "count": 7482,
+      "file": "2023-1.json",
+      "sha256": "582c3a95985525eb507eecb124bc4ebe4e74eb72d841874498723a5a4979f58c"
+    },
+    {
+      "term": "2023-2",
+      "count": 7378,
+      "file": "2023-2.json",
+      "sha256": "3dd3bd2b4635d2609e6684b51c2f520016447a10553d681177d6af66a90744b6"
+    },
+    {
+      "term": "2023-summer",
+      "count": 308,
+      "file": "2023-summer.json",
+      "sha256": "7fa0db5aeef0480e73db758d53ca5440cd2a6eb7e59f6be13974242f3f7ac1ae"
+    },
+    {
+      "term": "2023-winter",
+      "count": 237,
+      "file": "2023-winter.json",
+      "sha256": "4dbc2c46c9a0f23f56a0dee481bb1246addfd5d9325bfe5217abc0b9042a099d"
+    },
+    {
+      "term": "2024-1",
+      "count": 7543,
+      "file": "2024-1.json",
+      "sha256": "f1100bab491d15fcf8c20a3a4f3c812ec418e01dbd01560b83a52050dc5658d1"
+    },
+    {
+      "term": "2024-2",
+      "count": 7625,
+      "file": "2024-2.json",
+      "sha256": "f71578de4d2d9a1b3378c1867062794ae5cc5cacd5671d941a838d63bcbe636c"
+    },
+    {
+      "term": "2024-summer",
+      "count": 328,
+      "file": "2024-summer.json",
+      "sha256": "f85aeb7c585782a18c29fab5c54068ec4caa752b8ff805b767d725233aef5a77"
+    },
+    {
+      "term": "2024-winter",
+      "count": 253,
+      "file": "2024-winter.json",
+      "sha256": "bd916af1aa992ce219e29903a7254ae675545b8b147719c882cfd850eab49731"
+    },
+    {
+      "term": "2025-1",
+      "count": 7708,
+      "file": "2025-1.json",
+      "sha256": "b7901c7b1cfb52aeeda54786e952714cab4a5dfee1bb328553bf2f72ce8a998e"
+    },
+    {
+      "term": "2025-2",
+      "count": 7671,
+      "file": "2025-2.json",
+      "sha256": "862d79aeabf536acf254814ed23481f02457f3c06b13ed02ae58942e8db6cccb"
+    },
+    {
+      "term": "2025-summer",
+      "count": 341,
+      "file": "2025-summer.json",
+      "sha256": "3a4af906610dd6fb4f578e5259dba082ce978364c90bbdbf925ddbe82133affb"
+    },
+    {
+      "term": "2025-winter",
+      "count": 260,
+      "file": "2025-winter.json",
+      "sha256": "51f8cdf6cb5cbcff455216b8a011461aba3cadcc779eed972e2d4f67c75fcccd"
+    },
+    {
+      "term": "2026-1",
+      "count": 7721,
+      "file": "2026-1.json",
+      "sha256": "f5e67d26a35b29c0e7911a1a8ceb5361ed0374143bffdbc05a94e1df7324b859"
+    },
+    {
+      "term": "2026-2",
+      "count": 8654,
+      "file": "2026-2.json",
+      "sha256": "70b4f22f1a12dea3461bc1950db7172ea4932a50947a863ced358e2cc1d4b595"
+    },
+    {
+      "term": "2026-summer",
+      "count": 350,
+      "file": "2026-summer.json",
+      "sha256": "8aa8312e046ba70f1d19ec3a78858c75b41ec9f8bbb7032911091ba6e35a5e76"
+    },
+    {
+      "term": "2026-winter",
+      "count": 279,
+      "file": "2026-winter.json",
+      "sha256": "7e660003bfe9f752999f01445235fc8db48a7e0fed8c4790065119fa5618c10d"
+    }
+  ]
+}
