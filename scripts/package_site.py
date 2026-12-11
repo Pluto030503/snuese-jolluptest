@@ -1,0 +1,27 @@
+"""Package only public static website assets and the Pages workflow."""
+from pathlib import Path
+from zipfile import ZipFile, ZIP_DEFLATED
+from update_database_metadata import main as update_database_metadata
+
+root=Path(__file__).resolve().parents[1]
+update_database_metadata()
+target=root/'output/github-pages-ready.zip'
+target.parent.mkdir(parents=True,exist_ok=True)
+with ZipFile(target,'w',ZIP_DEFLATED) as archive:
+    for file in sorted((root/'web').rglob('*')):
+        if file.is_file():
+            archive.write(file,file.relative_to(root))
+    file=root/'.github/workflows/pages.yml'
+    archive.write(file,file.relative_to(root))
+    # The Pages workflow invokes these during both deployment and scheduled runs.
+    for name in ('update_database_metadata.py','update_academic_calendar.py','update_program_catalog.py','program_details.json','check_site_sources.py','site_data_sources.json'):
+        file=root/'scripts'/name
+        archive.write(file,file.relative_to(root))
+    for directory in ('supabase',):
+        for file in sorted((root/directory).rglob('*')):
+            if file.is_file():
+                archive.write(file,file.relative_to(root))
+    for name in ('scripts/configure_accounts.py','scripts/package_site.py','scripts/read_publish_blob.py','docs/ACCOUNTS.md','docs/DEPLOYMENT.md'):
+        file=root/name
+        archive.write(file,file.relative_to(root))
+print(target)
