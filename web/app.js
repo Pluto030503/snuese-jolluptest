@@ -34,7 +34,7 @@ function normalizeAccountState(value){
  return {profile:{...AccountUI.emptyState(accountClient.session?.year||2020).profile,...value.profile},grades:value.grades,audit:{...GraduationUI.defaultAudit(),...value.audit},isSampleData:false};
 }
 function showAuth(){
- document.body.classList.add('auth-open');document.title='로그인 · 지구과학교육과 졸업 시뮬레이션';
+ document.body.classList.add('auth-open');document.title='로그인 · 지학지니';
  document.getElementById('account-auth-screen').innerHTML=AccountUI.login(authMode,authValues);
  document.getElementById('main').innerHTML='';document.getElementById('user-name').textContent='';
  document.getElementById('account-auth-switch').onclick=()=>{const f=new FormData(document.getElementById('account-auth-form'));authValues={year:f.get('accountYear'),id:f.get('accountId')};authMode=authMode==='login'?'signup':'login';showAuth();};
@@ -81,7 +81,7 @@ function simulationView(){return GraduationUI.simulation(state,{icon,heading,sta
 function profileView(){return GraduationUI.profile(state,{icon,heading,stat});}
 function gradesView(){return GraduationUI.grades(state,{icon,heading,stat});}
 function departmentView(){return DepartmentIntro.view(state,{heading});}
-function render(){if(!accountClient.session){showAuth();return;}syncCurrentTerm();let route=location.hash.slice(1)||'simulation';if(!navItems.some(n=>n.id===route)){route='simulation';if(location.hash)history.replaceState(null,'','#simulation');}document.querySelector('.navigation').innerHTML=navItems.map(n=>`<a href="#${n.id}" class="nav-link ${route===n.id?'active':''}" ${route===n.id?'aria-current="page"':''}>${icon(n.icon)}<span>${n.label}</span></a>`).join('');document.title=`${navItems.find(n=>n.id===route).label} · 지구과학교육과 졸업 시뮬레이션`;document.getElementById('main').innerHTML=({profile:profileView,simulation:simulationView,grades:gradesView,department:departmentView})[route]();updateUser();bindEvents();}
+function render(){if(!accountClient.session){showAuth();return;}syncCurrentTerm();let route=location.hash.slice(1)||'simulation';if(!navItems.some(n=>n.id===route)){route='simulation';if(location.hash)history.replaceState(null,'','#simulation');}document.querySelector('.navigation').innerHTML=navItems.map(n=>`<a href="#${n.id}" class="nav-link ${route===n.id?'active':''}" ${route===n.id?'aria-current="page"':''}>${icon(n.icon)}<span>${n.label}</span></a>`).join('');document.title=`${navItems.find(n=>n.id===route).label} · 지학지니`;document.getElementById('main').innerHTML=({profile:profileView,simulation:simulationView,grades:gradesView,department:departmentView})[route]();updateUser();bindEvents();}
 function bindEvents(){GraduationUI.bind(state,{save,render,notify});}
 
 // Refresh only the derived field, preserving any unsaved profile edits.

@@ -2387,31 +2387,6 @@
     "2026-2": {
       "items": [
         {
-          "code": "721.264",
-          "section": "001",
-          "name": "고체지구과학 및 실험 2",
-          "professor": "최변각",
-          "yearLevel": "2학년",
-          "credits": 3.0,
-          "schedule": "월(10:00~11:50)/수(10:00~11:50)",
-          "rooms": "13-102/13-102",
-          "meetings": [
-            {
-              "day": 0,
-              "start": 600,
-              "end": 710,
-              "room": "13-102"
-            },
-            {
-              "day": 2,
-              "start": 600,
-              "end": 710,
-              "room": "13-102"
-            }
-          ],
-          "needsReview": false
-        },
-        {
           "code": "721.222",
           "section": "001",
           "name": "고체지구물리학 및 실험 2",
@@ -2437,75 +2412,25 @@
           "needsReview": false
         },
         {
-          "code": "721.312",
+          "code": "721.264",
           "section": "001",
-          "name": "대기지구과학 및 실험 2",
-          "professor": "조두성",
-          "yearLevel": "3학년",
-          "credits": 3.0,
-          "schedule": "금(14:00~15:50)/금(16:00~17:50)",
-          "rooms": "13-102/13-102",
-          "meetings": [
-            {
-              "day": 4,
-              "start": 840,
-              "end": 950,
-              "room": "13-102"
-            },
-            {
-              "day": 4,
-              "start": 960,
-              "end": 1070,
-              "room": "13-102"
-            }
-          ],
-          "needsReview": false
-        },
-        {
-          "code": "721.474A",
-          "section": "001",
-          "name": "지구과학 학습지도 및 교재연구",
-          "professor": "차현정",
-          "yearLevel": "3학년",
-          "credits": 3.0,
-          "schedule": "화(11:00~12:50)/목(11:00~12:50)",
-          "rooms": "13-101/13-101",
-          "meetings": [
-            {
-              "day": 1,
-              "start": 660,
-              "end": 770,
-              "room": "13-101"
-            },
-            {
-              "day": 3,
-              "start": 660,
-              "end": 770,
-              "room": "13-101"
-            }
-          ],
-          "needsReview": false
-        },
-        {
-          "code": "721.451A",
-          "section": "001",
-          "name": "지구과학야외실습",
+          "name": "고체지구과학 및 실험 2",
           "professor": "최변각",
-          "yearLevel": "4학년",
+          "yearLevel": "2학년",
           "credits": 3.0,
-          "schedule": "월(13:00~14:50)/월(15:00~16:50)",
+          "schedule": "월(10:00~11:50)/수(10:00~11:50)",
           "rooms": "13-102/13-102",
           "meetings": [
             {
               "day": 0,
-              "start": 780,
-              "end": 890,
+              "start": 600,
+              "end": 710,
               "room": "13-102"
             },
             {
-              "day": 0,
-              "start": 900,
-              "end": 1010,
+              "day": 2,
+              "start": 600,
+              "end": 710,
               "room": "13-102"
             }
           ],
@@ -2537,6 +2462,31 @@
           "needsReview": false
         },
         {
+          "code": "721.312",
+          "section": "001",
+          "name": "대기지구과학 및 실험 2",
+          "professor": "조두성",
+          "yearLevel": "3학년",
+          "credits": 3.0,
+          "schedule": "금(14:00~15:50)/금(16:00~17:50)",
+          "rooms": "13-102/13-102",
+          "meetings": [
+            {
+              "day": 4,
+              "start": 840,
+              "end": 950,
+              "room": "13-102"
+            },
+            {
+              "day": 4,
+              "start": 960,
+              "end": 1070,
+              "room": "13-102"
+            }
+          ],
+          "needsReview": false
+        },
+        {
           "code": "721.322",
           "section": "001",
           "name": "해양지구과학 및 실험 2",
@@ -2560,9 +2510,59 @@
             }
           ],
           "needsReview": false
+        },
+        {
+          "code": "721.451A",
+          "section": "001",
+          "name": "지구과학야외실습",
+          "professor": "최변각",
+          "yearLevel": "4학년",
+          "credits": 3.0,
+          "schedule": "월(13:00~14:50)/월(15:00~16:50)",
+          "rooms": "13-102/13-102",
+          "meetings": [
+            {
+              "day": 0,
+              "start": 780,
+              "end": 890,
+              "room": "13-102"
+            },
+            {
+              "day": 0,
+              "start": 900,
+              "end": 1010,
+              "room": "13-102"
+            }
+          ],
+          "needsReview": false
+        },
+        {
+          "code": "721.474A",
+          "section": "001",
+          "name": "지구과학 학습지도 및 교재연구",
+          "professor": "차현정",
+          "yearLevel": "3학년",
+          "credits": 3.0,
+          "schedule": "화(11:00~12:50)/목(11:00~12:50)",
+          "rooms": "13-101/13-101",
+          "meetings": [
+            {
+              "day": 1,
+              "start": 660,
+              "end": 770,
+              "room": "13-101"
+            },
+            {
+              "day": 3,
+              "start": 660,
+              "end": 770,
+              "room": "13-101"
+            }
+          ],
+          "needsReview": false
         }
       ],
-      "sourceDate": "2026-12-10"
+      "sourceDate": "2026-12-11"
     },
     "2026-summer": {
       "items": [],

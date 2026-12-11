@@ -1,0 +1,7 @@
+@font-face{font-family:"JihakJini Wordmark";src:url("./assets/brand/jihakjini-wordmark.woff2") format("woff2");font-style:normal;font-weight:700;font-display:swap}
+.site-brand-lockup{display:flex;align-items:center;gap:12px;white-space:nowrap}
+.site-brand-lockup img{width:48px;height:48px;object-fit:contain;mix-blend-mode:lighten}
+.site-brand-name{font-family:"JihakJini Wordmark",Batang,serif;font-size:27px;font-weight:700;letter-spacing:.025em;color:#f5f5f5;line-height:1.3}
+.auth-main-image{position:relative;width:190px;height:190px;margin:0 auto 28px;border:0;border-radius:20px;overflow:hidden;background:#181818;isolation:isolate}
+.auth-main-image>img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:.27}
+.brand-cross{position:absolute;inset:0;display:grid;grid-template-columns:repeat(2,58px);grid-template-rows:repeat(2,62px);justify-content:center;align-content:center;gap:0 3px;font-family:"JihakJini Wordmark",Batang,serif;font-size:59px;font-weight:700;color:#fff;line-height:1;place-items:center;text-shadow:0 2px 8px #181818}
