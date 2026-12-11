@@ -6,12 +6,14 @@
 
 첫 방문과 새로고침 시 로그인 화면이 표시된다. 입학년도와 아이디 조합을 계정 식별자로 쓰며 아이디는 대소문자를 구분하지 않는다. 같은 아이디라도 입학년도가 다르면 다른 계정이다. 신규 계정에는 성적·학기·다전공·교육 이수·졸업 절차 기록이 없다. 예전 미로그인 테스트 데이터는 새 계정으로 복사하지 않으며 기존 브라우저 저장소도 임의로 삭제하지 않는다.
 
+2026-12-11 운영 연결 검증: 실제 프로젝트에서 빈 초기 상태·중복 가입·암호화 저장·별도 클라이언트 동기화·계정 간 읽기/수정 차단·비로그인 접근 차단·잘못된 비밀번호·로그아웃·계정 삭제·동시 수정 충돌을 확인했다. 공개 Pages 화면에서도 로그인·프로필 저장·별도 로그인 세션의 값 복원·로그아웃을 확인했다. 검증용 합성 계정과 기록은 삭제했다. 실제 학생 성적과 원본 PDF는 이 검증에 사용하지 않았다.
+
 ## Supabase 연결 순서
 
 1. 운영자 계정으로 Supabase에 로그인하고 전용 프로젝트를 만든다. 기존 다른 서비스의 프로젝트를 재사용하지 않는다.
 2. SQL Editor에서 `supabase/migrations/202612110001_accounts.sql`을 한 번 실행한다. SQL 실행 전 파일 내용을 확인한다. 사용자별 RLS, 기록 revision과 가입 제한을 만든다. 이어서 `supabase/migrations/202612110002_inactive_accounts.sql`을 실행해 매일 한국 시간 03:23에 1년 미접속 계정을 정리하도록 예약한다.
 3. Supabase CLI에서 `supabase functions deploy accounts --no-verify-jwt`로 `supabase/functions/accounts/index.ts`를 배포한다. 또는 Dashboard의 Edge Functions 편집기에서 같은 파일로 `accounts` 함수를 만든다. 이 함수의 JWT 검증을 끄는 이유는 아직 로그인하지 않은 가입 요청을 받기 위해서다. 계정 삭제는 함수 안에서 사용자 JWT를 다시 검증한다.
-4. 함수의 기본 허용 origin은 `https://pluto030503.github.io`와 로컬 개발 주소다. 다른 주소로 옮길 경우 환경변수 `ALLOWED_ORIGINS`를 쉼표로 연결해 지정한다. 저장소 경로는 origin에 넣지 않는다. 프로젝트의 `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`는 Edge Functions 내부 환경변수만 사용한다. 서버 비밀 키를 사이트 파일에 복사하면 안 된다.
+4. 함수의 기본 허용 origin은 `https://pluto030503.github.io`와 로컬 개발 주소다. 다른 주소로 옮길 경우 환경변수 `ALLOWED_ORIGINS`를 쉼표로 연결해 지정한다. 저장소 경로는 origin에 넣지 않는다. 프로젝트 URL과 `SUPABASE_SECRET_KEYS`의 기본 secret key는 Edge Functions 내부 환경변수만 사용한다. 예전 실행 환경에서만 `SUPABASE_SERVICE_ROLE_KEY`를 대체 값으로 허용한다. 서버 비밀 키를 사이트 파일에 복사하면 안 된다.
 5. Project URL과 publishable key로 아래 명령을 실행한다. 구형 anon key도 허용하지만 secret/service-role key는 거절한다.
 
 ```
