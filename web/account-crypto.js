@@ -6,6 +6,8 @@
  function bytes(value){return Uint8Array.from(atob(value),c=>c.charCodeAt(0));}
  async function hash(value){return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',enc.encode(value))),b=>b.toString(16).padStart(2,'0')).join('');}
  function normalizeId(id){return String(id||'').normalize('NFKC').trim().toLowerCase();}
+ const reservedIds=['admin','administrator','root','superuser'];
+ function assertSignupId(id){if(reservedIds.includes(normalizeId(id)))throw new Error('admin, administrator, root, superuser는 사용할 수 없는 아이디예요.');}
  async function credentials(year,id,password){
   const username=normalizeId(id),last=new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Seoul',year:'numeric'}).format(new Date());
   if(!Number.isInteger(Number(year))||Number(year)<2020||Number(year)>Number(last)+1)throw new Error('입학년도를 골라 주세요.');
@@ -41,6 +43,6 @@
   if(payload.compression==='gzip')raw=await transform(raw,'gzip',false);
   return JSON.parse(dec.decode(raw));
  }
- const api={credentials,encrypt,decrypt,normalizeId,base64,bytes,iterations};
+ const api={credentials,encrypt,decrypt,normalizeId,assertSignupId,base64,bytes,iterations};
  root.AccountCrypto=api;if(typeof module==='object'&&module.exports)module.exports=api;
 })(globalThis);

@@ -31,8 +31,8 @@
    await this.refreshing;
   }
   async authenticate(year,id,password,signup,emptyState){
-   this.requireConfig();const identity=await C.credentials(year,id,password);
-   if(signup)await this.request('/functions/v1/accounts',{method:'POST',auth:false,body:{action:'register',lookup:identity.lookup,authSecret:identity.authSecret}});
+   this.requireConfig();if(signup)C.assertSignupId(id);const identity=await C.credentials(year,id,password);
+   if(signup)await this.request('/functions/v1/accounts',{method:'POST',auth:false,body:{action:'register',lookup:identity.lookup,authSecret:identity.authSecret,year:identity.year,username:identity.username}});
    let token;
    try{token=await this.request('/auth/v1/token?grant_type=password',{method:'POST',auth:false,body:{email:identity.lookup+'@accounts.invalid',password:identity.authSecret}});}
    catch(error){if(error.status===400||error.status===401)throw new Error('입학년도·아이디·비밀번호를 확인해 주세요.');throw error;}

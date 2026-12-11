@@ -2,7 +2,7 @@ name: Deploy graduation planner to GitHub Pages
 on:
   push:
     branches: [main]
-    paths: ['web/**', 'scripts/update_academic_calendar.py', 'scripts/update_program_catalog.py', 'scripts/program_details.json', 'scripts/check_site_sources.py', 'scripts/update_database_metadata.py', 'scripts/site_data_sources.json', '.github/workflows/pages.yml']
+    paths: ['web/**', 'scripts/update_academic_calendar.py', 'scripts/update_program_catalog.py', 'scripts/update_department_faculty.py', 'scripts/program_details.json', 'scripts/check_site_sources.py', 'scripts/update_database_metadata.py', 'scripts/site_data_sources.json', '.github/workflows/pages.yml']
   schedule:
     - cron: '17 21 * * *' # 매일 한국 시간 06:17
   workflow_dispatch:
@@ -43,13 +43,18 @@ jobs:
         id: sources
         continue-on-error: true
         run: python scripts/check_site_sources.py
+      - name: Refresh department faculty
+        if: github.event_name != 'push'
+        id: faculty
+        continue-on-error: true
+        run: python scripts/update_department_faculty.py
       - name: Record database update time
         run: python scripts/update_database_metadata.py
       - name: Save updated catalogs
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add web/data/database-metadata.json web/database-metadata.js web/data/academic-calendar.json web/academic-calendar-data.js web/data/program-catalog.json web/program-catalog.js web/data/source-checks.json web/source-checks-data.js web/sources/updates
+          git add web/data/database-metadata.json web/database-metadata.js web/data/academic-calendar.json web/academic-calendar-data.js web/data/program-catalog.json web/program-catalog.js web/data/source-checks.json web/source-checks-data.js web/sources/updates web/data/department/faculty.json web/department-faculty-data.js
           if ! git diff --cached --quiet; then
             git commit -m "Update official SNU catalogs"
             git push
@@ -64,7 +69,7 @@ jobs:
         id: deployment
         uses: actions/deploy-pages@v4
       - name: Report collection failures
-        if: steps.calendar.outcome == 'failure' || steps.programs.outcome == 'failure' || steps.sources.outcome == 'failure'
+        if: steps.calendar.outcome == 'failure' || steps.programs.outcome == 'failure' || steps.sources.outcome == 'failure' || steps.faculty.outcome == 'failure'
         run: |
           echo "Official data collection failed. Last validated data was deployed; inspect the failed update step."
           exit 1

@@ -14,14 +14,14 @@ with ZipFile(target,'w',ZIP_DEFLATED) as archive:
     file=root/'.github/workflows/pages.yml'
     archive.write(file,file.relative_to(root))
     # The Pages workflow invokes these during both deployment and scheduled runs.
-    for name in ('update_database_metadata.py','update_academic_calendar.py','update_program_catalog.py','program_details.json','check_site_sources.py','site_data_sources.json'):
+    for name in ('update_database_metadata.py','update_academic_calendar.py','update_program_catalog.py','update_department_faculty.py','prepare_department_timetable.py','program_details.json','check_site_sources.py','site_data_sources.json'):
         file=root/'scripts'/name
         archive.write(file,file.relative_to(root))
     for directory in ('supabase',):
         for file in sorted((root/directory).rglob('*')):
             if file.is_file():
                 archive.write(file,file.relative_to(root))
-    for name in ('scripts/configure_accounts.py','scripts/package_site.py','scripts/read_publish_blob.py','docs/ACCOUNTS.md','docs/DEPLOYMENT.md'):
+    for name in ('scripts/configure_accounts.py','scripts/package_site.py','scripts/read_publish_blob.py','docs/ACCOUNTS.md','docs/DEPLOYMENT.md','docs/DEPARTMENT.md'):
         file=root/name
         archive.write(file,file.relative_to(root))
 print(target)
