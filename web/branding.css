@@ -10,3 +10,8 @@
 :root:not([data-theme="dark"]) .brand-cross{color:#242424;text-shadow:none}
 :root:not([data-theme="dark"]) .brand-cross-initial{color:#a67d00}
 .transcript-optional{font-size:.8em;font-weight:400;color:var(--muted);white-space:nowrap}
+.sidebar-bottom.sidebar-meta{padding:24px 10px 2px;color:#bdbdbd}
+.developer-credit{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:16px;font-size:10px;line-height:1.6;white-space:nowrap}
+.developer-instagram{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;width:28px;height:28px;border:1px solid #555;border-radius:8px;color:#d6d6d6;transition:background .15s,color .15s}
+.developer-instagram:hover{background:#303030;color:#fff}
+.developer-instagram svg{width:15px;height:15px}
