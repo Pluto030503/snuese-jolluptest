@@ -22,11 +22,12 @@
   return Number.isInteger(first)&&first>=2020&&first<=last?Array.from({length:last-first+1},(_,i)=>[String(first+i),`${first+i}년`]):[];
  }
  function years(){return yearOptions(entryYearContext);}
+ function graduationYears(entryYear){const first=Number(entryYear);return Number.isInteger(first)&&first>=2020&&first<=9979?Array.from({length:21},(_,i)=>[String(first+i),`${first+i}년`]):[];}
  function refreshYearChoices(state){
   const options=yearOptions(state.profile.year);
   document.querySelectorAll('select[name="year"],select[name$="Year"]').forEach(el=>{
    const placeholder=el.options[0]?.value===''?el.options[0].textContent:null;
-   const choices=el.name==='year'?yearOptions(2020):options;
+   const choices=el.name==='year'?yearOptions(2020):el.name==='graduationYear'?graduationYears(document.querySelector('#profile-form select[name="year"]')?.value||state.profile.year):options;
    const values=[...(placeholder?[['',placeholder]]:[]),...choices];
    if(Array.from(el.options,o=>o.value).join('|')===values.map(([value])=>value).join('|'))return;
    const selected=el.value;
@@ -46,9 +47,9 @@
   if(!['1','2'].includes(parsed.semester)||!approvalYears(entryYear,now).some(([year])=>year===parsed.year))throw new Error('선발 학기는 입학연도부터 현재 연도 다음 해까지 골라 주세요.');
   return term;
  }
- function termPicker(prefix,title,value='',regularOnly=false,yearOptions){const t=splitTerm(value),options=yearOptions??years(t.year),valid=options.some(([year])=>year===t.year),terms=regularOnly?[['1','1학기'],['2','2학기']]:[['1','1학기'],['summer','여름학기'],['2','2학기'],['winter','겨울학기']];return `<fieldset class="term-picker"><legend>${title}</legend><div class="term-selects">${select(prefix+'Year',prefix==='approval'?'':'연도',[['','연도 선택'],...options],valid?t.year:'',`aria-label="${title} 연도"`)}${select(prefix+'Semester',prefix==='approval'?'':'학기',[['','학기 선택'],...terms],valid?t.semester:'',`aria-label="${title.replace(/\s*학기$/,'')} 학기"`)}</div></fieldset>`;}
+ function termPicker(prefix,title,value='',regularOnly=false,yearOptions){const t=splitTerm(value),options=yearOptions??(prefix==='graduation'?graduationYears(entryYearContext):years(t.year)),valid=options.some(([year])=>year===t.year),terms=regularOnly?[['1','1학기'],['2','2학기']]:[['1','1학기'],['summer','여름학기'],['2','2학기'],['winter','겨울학기']];return `<fieldset class="term-picker"><legend>${title}</legend><div class="term-selects">${select(prefix+'Year',prefix==='approval'?'':'연도',[['','연도 선택'],...options],valid?t.year:'',`aria-label="${title} 연도"`)}${select(prefix+'Semester',prefix==='approval'?'':'학기',[['','학기 선택'],...terms],valid?t.semester:'',`aria-label="${title.replace(/\s*학기$/,'')} 학기"`)}</div></fieldset>`;}
  function currentTermDisplay(){const t=root.AcademicCalendar.currentTerm();return `<fieldset class="term-picker"><legend>현재 학기</legend><div class="term-selects"><label class="field">연도<input data-current-year aria-label="현재 학기 연도" value="${t.year}학년도" readonly></label><label class="field">학기<input data-current-semester aria-label="현재 학기" value="${t.semesterLabel}" readonly></label></div></fieldset>`;}
- function readTerm(f,prefix,profileFormat=false,entryYear=entryYearContext){const year=f.get(prefix+'Year'),semester=f.get(prefix+'Semester');if(Boolean(year)!==Boolean(semester))throw new Error('연도와 학기를 함께 골라 주세요.');if(year&&!yearOptions(entryYear).some(([value])=>value===year))throw new Error('입학연도부터 현재 연도 다음 해까지 골라 주세요.');return joinTerm(year,semester,profileFormat);}
+ function readTerm(f,prefix,profileFormat=false,entryYear=entryYearContext){const year=f.get(prefix+'Year'),semester=f.get(prefix+'Semester');if(Boolean(year)!==Boolean(semester))throw new Error('연도와 학기를 함께 골라 주세요.');if(year&&!(prefix==='graduation'?graduationYears(entryYear):yearOptions(entryYear)).some(([value])=>value===year))throw new Error(prefix==='graduation'?'입학연도부터 입학연도 20년 후까지 골라 주세요.':'입학연도부터 현재 연도 다음 해까지 골라 주세요.');return joinTerm(year,semester,profileFormat);}
  function programOptions(program={}){
   const items=[...(root.SNUProgramCatalog?.items||[])];
   if(program.name&&!items.some(p=>p.name===program.name))items.push({college:program.college||'기존 전공',department:program.department||program.name,major:program.major||program.name,name:program.name});
@@ -241,6 +242,7 @@
   }));
   document.querySelectorAll('[data-audit-filter]').forEach(b=>b.addEventListener('click',()=>{filter=b.dataset.auditFilter;render();}));
   on('audit-export-result','click',()=>download('orbit-graduation-result.json',publicResult(state)));
+  document.querySelector('#profile-form select[name="year"]')?.addEventListener('change',()=>refreshYearChoices(state));
   const tepsInput=document.querySelector('input[name="newTeps"]');
   if(tepsInput)tepsInput.addEventListener('input',()=>{
    tepsInput.value=tepsInput.value.replace(/[^0-9]/g,'');
@@ -465,5 +467,5 @@
  }
 
  function resetSession(){editId=null;programEditId=null;filter='all';semesterFormOpen=false;courseEditorTerm=null;openSemesters.clear();transcriptStatus='';transcriptBusy=false;}
- root.GraduationUI={resetSession,simulation,profile,grades,bind,payload,result,publicResult,defaultAudit,validateImport,yearOptions,refreshYearChoices,eventDefinitions,approvalYears,validateApprovalTerm,splitTerm,joinTerm,termPicker,programPickers,programSelection,programsForType,directProgramType,refreshProgramChoices,updateProgram,updateCourse,reconcileProgramCourses,programDraft,programRuleOptions,courseTemplates,courseAcknowledgements,semesterGroups};
+ root.GraduationUI={resetSession,simulation,profile,grades,bind,payload,result,publicResult,defaultAudit,validateImport,yearOptions,graduationYears,refreshYearChoices,eventDefinitions,approvalYears,validateApprovalTerm,splitTerm,joinTerm,termPicker,programPickers,programSelection,programsForType,directProgramType,refreshProgramChoices,updateProgram,updateCourse,reconcileProgramCourses,programDraft,programRuleOptions,courseTemplates,courseAcknowledgements,semesterGroups};
 })(globalThis);
