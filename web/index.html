@@ -6,9 +6,16 @@
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data: blob:; connect-src 'self' https://vrbzylkbunndjbfoieua.supabase.co; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'">
   <meta name="theme-color" content="#f5f5f5">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="지학지니">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" sizes="180x180" href="./assets/app/apple-touch-icon.png">
+  <link rel="stylesheet" href="./pwa.css?v=pwa-20261212">
+  <script src="./pwa.js?v=pwa-20261212" defer></script>
   <meta name="description" content="지구과학교육과 졸업 시뮬레이션. 나의 정보와 성적을 기록하고 졸업까지 남은 내용을 확인하세요.">
   <title>지학지니</title>
-  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="./assets/app/favicon.svg?v=pwa-20261212" type="image/svg+xml">
   <script src="./theme.js?v=neutral-20261211"></script>
   <link rel="stylesheet" href="./styles.css?v=neutral-20261211">
   <link rel="stylesheet" href="./theme.css?v=english-details-20261212">
@@ -18,7 +25,7 @@
   <script src="./notices-data.js" defer></script>
   <script src="./notices.js?v=notices-20261211" defer></script>
   <link rel="stylesheet" href="./maintenance.css?v=alpha-20261211">
-  <link rel="stylesheet" href="./mobile.css?v=english-details-20261212">
+  <link rel="stylesheet" href="./mobile.css?v=pwa-alignment-20261212">
   <script src="./maintenance.js?v=daily-20261211" defer></script>
   <script src="./mobile.js?v=alpha-20261211" defer></script>
   <script src="./rules-data.js?v=8caf359ebe90" defer></script>
@@ -41,7 +48,7 @@
   <script src="./account-config.js?v=connected-20261211" defer></script>
   <script src="./account-crypto.js?v=reserved-20261211" defer></script>
   <script src="./account-store.js?v=alpha-20261211" defer></script>
-  <script src="./account-ui.js?v=cutout-20261211" defer></script>
+  <script src="./account-ui.js?v=pwa-20261212" defer></script>
   <script src="./app.js?v=affiliation-20261211" defer></script>
 </head>
 <body class="auth-open">
@@ -54,6 +61,7 @@
     <a class="brand" href="#simulation" aria-label="졸업 시뮬레이션 홈"><span class="site-brand-lockup"><img src="./assets/brand/earth-crest-transparent.png" alt="" width="48" height="48"><span class="site-brand-name">지학지니</span></span><span class="site-subtitle">지구과학교육과<br>졸업 시뮬레이션</span></a>
     <nav class="navigation" aria-label="주 메뉴"></nav>
     <button type="button" id="theme-toggle" class="nav-link theme-toggle" aria-pressed="false" aria-label="다크 모드로 전환"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4v16M12 4a8 8 0 0 1 0 16Z" fill="currentColor"/></svg><span>다크 모드</span></button>
+    <button type="button" class="nav-link install-app-button" data-install-app><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-4-4 4 4 4-4M5 16v5h14v-5"/></svg><span>앱으로 설치</span></button>
     <div class="sidebar-bottom sidebar-meta"><div class="developer-credit"><span>Developed by : @jjy_0503</span><a class="developer-instagram" href="https://www.instagram.com/jjy_0503/" target="_blank" rel="noopener noreferrer" aria-label="개발자 인스타그램 (새 탭)" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a></div><div class="database-update"><span>Database Updated</span><time data-database-updated>확인 중</time></div></div>
   </aside>
   <div class="workspace">
@@ -69,5 +77,6 @@
   <dialog id="notice-history" class="notice-dialog" aria-labelledby="notice-history-title"><header class="notice-history-head"><h2 id="notice-history-title">공지사항 기록</h2><button type="button" id="notice-history-close" class="notice-history-close" aria-label="공지사항 기록 닫기">×</button></header><ol class="notice-history-list"></ol><nav class="notice-pagination" aria-label="공지사항 기록 페이지"></nav></dialog>
   <dialog id="account-delete-dialog" class="account-dialog" aria-labelledby="account-delete-title"><h2 id="account-delete-title">계정 삭제</h2><p>계정과 저장된 기록, 첨부 자료가 모두 삭제돼요.<br>삭제한 계정은 되돌릴 수 없어요.</p><form id="account-delete-form"><label class="field">비밀번호 확인<input type="password" name="deletePassword" required minlength="4" maxlength="128" autocomplete="current-password"></label><p id="account-delete-error" role="alert"></p><div class="account-dialog-actions"><button type="button" class="secondary-button" id="account-cancel-delete">취소</button><button type="submit" class="account-danger-button">계정 삭제</button></div></form></dialog>
   <dialog id="account-sync-conflict" class="account-dialog" aria-labelledby="account-conflict-title"><h2 id="account-conflict-title">동기화 확인</h2><p>다른 기기에서도 기록이 수정됐어요.<br>사용할 기록을 골라 주세요. 선택한 기록이 다른 기기에도 반영돼요.</p><div class="account-dialog-actions"><button type="button" class="secondary-button" id="account-use-server">서버 기록 사용</button><button type="button" class="primary-button" id="account-use-local">이 기기 기록 사용</button></div></dialog>
+  <dialog id="install-guide" class="install-guide" aria-labelledby="install-guide-title" aria-describedby="install-guide-text"><h2 id="install-guide-title">앱으로 설치</h2><p id="install-guide-text"></p><button id="install-guide-close" type="button" class="primary-button" autofocus>확인</button></dialog>
 </body>
 </html>

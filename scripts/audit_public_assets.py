@@ -35,7 +35,7 @@ def audit(root=ROOT):
         if path.suffix.lower()=='.pdf' and relative not in APPROVED_PDFS and not relative.startswith('sources/updates/'):
             findings.append((relative,'unapproved PDF'))
         raw=path.read_bytes()
-        if path.suffix.lower() in ('.js','.mjs','.json','.html','.css','.txt','.md'):
+        if path.suffix.lower() in ('.js','.mjs','.json','.webmanifest','.svg','.html','.css','.txt','.md'):
             findings.extend((relative,reason) for reason in issues(raw))
         if path.suffix=='.json':
             approved=(relative in {'data/'+name for name in ROOT_JSON}
@@ -70,7 +70,7 @@ def audit_archive(path):
                 findings.append((name,'unapproved archive destination'))
             if entry.external_attr >> 16 & 0o170000 == 0o120000:
                 findings.append((name,'archive symlink'))
-            if Path(name).suffix.lower() in ('.js','.mjs','.cjs','.ts','.sql','.py','.json','.html','.css','.md','.yml','.yaml','.txt'):
+            if Path(name).suffix.lower() in ('.js','.mjs','.cjs','.ts','.sql','.py','.json','.webmanifest','.svg','.html','.css','.md','.yml','.yaml','.txt'):
                 findings.extend((name,reason) for reason in issues(archive.read(entry)))
     if findings:
         for name,reason in findings:print(f'BLOCKED: {name}: {reason}')

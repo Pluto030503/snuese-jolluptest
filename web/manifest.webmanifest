@@ -1,0 +1,18 @@
+{
+  "id": "snuese-jolluptest/",
+  "name": "지학지니",
+  "short_name": "지학지니",
+  "description": "지구과학교육과 졸업 시뮬레이션",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#161616",
+  "theme_color": "#161616",
+  "icons": [
+    {"src": "./assets/app/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "./assets/app/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "./assets/app/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"},
+    {"src": "./assets/brand/earth-crest-transparent.png", "sizes": "1254x1254", "type": "image/png", "purpose": "monochrome"}
+  ]
+}

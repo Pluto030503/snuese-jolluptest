@@ -1,0 +1,9 @@
+[data-install-app][hidden]{display:none!important}
+.auth-install-button{display:block;margin:18px auto 0;padding:6px 12px;background:none;border:0;color:var(--muted);font:inherit;font-size:12px;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.sidebar .install-app-button{margin-top:4px}
+.install-guide{width:min(420px,calc(100vw - 32px));padding:28px;border:1px solid var(--line);border-radius:16px;background:var(--surface);color:var(--text);box-sizing:border-box;box-shadow:0 16px 60px #0005}
+.install-guide::backdrop{background:#0009}
+.install-guide h2{font-size:20px;margin:0 0 16px}
+.install-guide p{font-size:14px;line-height:1.85;word-break:keep-all;margin:0 0 22px}
+.install-guide button{display:block;margin-left:auto}
+@media(display-mode:standalone){[data-install-app]{display:none!important}body{padding-bottom:env(safe-area-inset-bottom)}}
