@@ -30,6 +30,7 @@ revoke all on function public.advance_record_revision() from public,anon,authent
 create schema if not exists app_private;
 revoke all on schema app_private from public,anon,authenticated;
 create table if not exists app_private.signup_quota (bucket text primary key, attempts integer not null, expires_at timestamptz not null);
+alter table app_private.signup_quota enable row level security;
 create function public.consume_signup_quota(p_bucket text) returns boolean language plpgsql security definer set search_path='' as $$
 declare attempts_now integer;
 begin

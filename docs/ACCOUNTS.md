@@ -2,7 +2,7 @@
 
 ## 현재 구현과 연결 상태
 
-로그인·가입·로그아웃·계정 삭제·계정별 초기화·암호화 저장·충돌 처리를 구현했다. 실제 서비스 이용에는 소유자의 Supabase 프로젝트 연결이 필요하다. `web/account-config.js`의 기본값은 빈 값이며 연결하지 않은 상태에서 가짜 가입이나 로컬 전용 계정을 성공으로 표시하지 않는다.
+로그인·가입·로그아웃·계정 삭제·계정별 초기화·암호화 저장·충돌 처리를 구현하고 전용 무료 Supabase 프로젝트 `vrbzylkbunndjbfoieua`(서울 지역)에 연결했다. `web/account-config.js`에는 프로젝트 URL과 공개 publishable key만 들어간다. 계정 기록 RLS와 자동 정리 예약을 실제 데이터베이스에 적용하고 `accounts` 함수를 배포했다. 서비스 비밀 키는 함수 내부 기본 환경변수로만 사용하며 로컬·GitHub·Pages에 복사하지 않았다.
 
 첫 방문과 새로고침 시 로그인 화면이 표시된다. 입학년도와 아이디 조합을 계정 식별자로 쓰며 아이디는 대소문자를 구분하지 않는다. 같은 아이디라도 입학년도가 다르면 다른 계정이다. 신규 계정에는 성적·학기·다전공·교육 이수·졸업 절차 기록이 없다. 예전 미로그인 테스트 데이터는 새 계정으로 복사하지 않으며 기존 브라우저 저장소도 임의로 삭제하지 않는다.
 
@@ -11,7 +11,7 @@
 1. 운영자 계정으로 Supabase에 로그인하고 전용 프로젝트를 만든다. 기존 다른 서비스의 프로젝트를 재사용하지 않는다.
 2. SQL Editor에서 `supabase/migrations/202612110001_accounts.sql`을 한 번 실행한다. SQL 실행 전 파일 내용을 확인한다. 사용자별 RLS, 기록 revision과 가입 제한을 만든다. 이어서 `supabase/migrations/202612110002_inactive_accounts.sql`을 실행해 매일 한국 시간 03:23에 1년 미접속 계정을 정리하도록 예약한다.
 3. Supabase CLI에서 `supabase functions deploy accounts --no-verify-jwt`로 `supabase/functions/accounts/index.ts`를 배포한다. 또는 Dashboard의 Edge Functions 편집기에서 같은 파일로 `accounts` 함수를 만든다. 이 함수의 JWT 검증을 끄는 이유는 아직 로그인하지 않은 가입 요청을 받기 위해서다. 계정 삭제는 함수 안에서 사용자 JWT를 다시 검증한다.
-4. 함수 환경변수 `ALLOWED_ORIGINS`에 실제 사이트 origin을 쉼표로 연결해 넣는다. 예: `https://OWNER.github.io,http://127.0.0.1:4173`. 저장소 경로는 origin에 넣지 않는다. 프로젝트의 `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`는 Edge Functions 내부 환경변수만 사용한다. 서버 비밀 키를 사이트 파일에 복사하면 안 된다.
+4. 함수의 기본 허용 origin은 `https://pluto030503.github.io`와 로컬 개발 주소다. 다른 주소로 옮길 경우 환경변수 `ALLOWED_ORIGINS`를 쉼표로 연결해 지정한다. 저장소 경로는 origin에 넣지 않는다. 프로젝트의 `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`는 Edge Functions 내부 환경변수만 사용한다. 서버 비밀 키를 사이트 파일에 복사하면 안 된다.
 5. Project URL과 publishable key로 아래 명령을 실행한다. 구형 anon key도 허용하지만 secret/service-role key는 거절한다.
 
 ```

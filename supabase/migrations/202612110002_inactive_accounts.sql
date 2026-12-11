@@ -9,7 +9,7 @@ begin
   -- DELETE rechecks its predicate after waiting on a concurrent sign-in row lock.
   -- Limit this policy to simulator identities, including accounts which never signed in.
   delete from auth.users
-  where email ~ '^[a-f0-9]{64}@accounts\.invalid$'
+  where email ~ '^[a-f0-9]{64}@accounts[.]invalid$'
     and coalesce(last_sign_in_at, created_at) <= now() - interval '1 year';
   get diagnostics deleted_count = row_count;
   return deleted_count;

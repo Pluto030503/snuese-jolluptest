@@ -1,2 +1,2 @@
-// Public project URL and publishable key only. Never put a service-role/secret key here.
-globalThis.SNUAccountConfig={url:'',publishableKey:''};
+// Public browser configuration. No server secrets.
+globalThis.SNUAccountConfig={"url": "https://vrbzylkbunndjbfoieua.supabase.co", "publishableKey": "sb_publishable_L3my9MvqVOhmo_uc3eN5uw_Q7Cy1S-f"};
