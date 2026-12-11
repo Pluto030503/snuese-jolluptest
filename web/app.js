@@ -45,6 +45,10 @@ function showAuth(){
   try{
    const value=await accountClient.authenticate(Number(fields.get('accountYear')),fields.get('accountId'),fields.get('accountPassword'),authMode==='signup',AccountUI.emptyState);
    form.reset();authValues={};state=normalizeAccountState(value);GraduationUI.resetSession();hasUnsavedForm=false;
+   const loadedState=state,loadedCourses=state.grades,loadedSession=accountClient.session;
+   const refreshed=await Transcript.refreshProgramCourses(loadedCourses,state.profile.year,state.audit.programs);
+   if(accountClient.session!==loadedSession)throw new Error('다시 로그인해 주세요.');
+   if(state===loadedState&&state.grades===loadedCourses)state.grades=refreshed;
    document.body.classList.remove('auth-open');document.getElementById('account-auth-screen').innerHTML='';
    history.replaceState(null,'','#profile');render();
    if(accountClient.conflict)showSyncConflict();else if(accountClient.dirty)await accountClient.save(state);

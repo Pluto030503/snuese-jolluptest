@@ -36,16 +36,18 @@
     if(program.autoRule&&P)return P.progress(program,rows);
     const verified=program.rulesVerified===true&&typeof program.ruleSource==='string'&&/^https:\/\//.test(program.ruleSource);
     const refs=[...new Map((Array.isArray(program.requiredCourses)?program.requiredCourses:[]).map(ref=>[catalog.has(ref)?ref:identify({name:ref})||norm(ref),ref])).values()];
-    const classified=verified&&(refs.length>0||program.noRequiredCoursesConfirmed===true);
+    const ruleClassified=verified&&(refs.length>0||program.noRequiredCoursesConfirmed===true);
+    const explicit=rows.filter(c=>['전공필수','전공선택'].includes(c.courseType));
+    const classified=ruleClassified||rows.length>0&&explicit.length===rows.length;
     const matches=(course,ref)=>course.key===ref||course.code===ref||norm(course.name)===norm(ref)||(identify({name:ref})!==null&&course.key===identify({name:ref}));
-    const required=rows.filter(c=>refs.some(ref=>matches(c,ref))),elective=rows.filter(c=>!required.includes(c));
+    const required=ruleClassified?rows.filter(c=>refs.some(ref=>matches(c,ref))):explicit.filter(c=>c.courseType==='전공필수'),elective=ruleClassified?rows.filter(c=>!required.includes(c)):explicit.filter(c=>c.courseType==='전공선택');
     const refCredits=refs.map(ref=>{
       const explicit=program.requiredCourseCredits?.[ref],key=catalog.has(ref)?ref:identify({name:ref});
       return Number.isFinite(explicit)&&explicit>=0?explicit:catalog.get(key)?.credits??null;
     });
-    let requiredTarget=verified&&Number.isFinite(program.minimumRequiredCredits)&&program.minimumRequiredCredits>=0?program.minimumRequiredCredits:classified&&refCredits.every(Number.isFinite)?refCredits.reduce((a,b)=>a+b,0):null;
+    let requiredTarget=verified&&Number.isFinite(program.minimumRequiredCredits)&&program.minimumRequiredCredits>=0?program.minimumRequiredCredits:ruleClassified&&refCredits.every(Number.isFinite)?refCredits.reduce((a,b)=>a+b,0):null;
     let electiveTarget=verified&&Number.isFinite(program.minimumElectiveCredits)&&program.minimumElectiveCredits>=0?program.minimumElectiveCredits:verified&&Number.isFinite(requiredTarget)&&Number.isFinite(program.minimumCredits)&&program.minimumCredits>=requiredTarget?program.minimumCredits-requiredTarget:null;
-    return {id:program.id,name:program.name,required:{current:classified?sum(required):null,target:requiredTarget},elective:{current:classified?sum(elective):null,target:electiveTarget},classified,unclassifiedCredits:classified?0:sum(rows)};
+    return {id:program.id,name:program.name,required:{current:ruleClassified||explicit.length?sum(required):null,target:requiredTarget},elective:{current:ruleClassified||explicit.length?sum(elective):null,target:electiveTarget},classified,unclassifiedCredits:ruleClassified?0:sum(rows.filter(c=>!explicit.includes(c)))};
   }
   function evaluate(input={}){
     const profile=input.profile||{},confirmations=input.confirmations||{},checks=[];
@@ -69,11 +71,13 @@
     const groups=new Map();
     const repeatedIds=new Set(raw.filter((c,i)=>c&&raw.some((r,j)=>j<i&&r?.id===c.id)).map(c=>c.id));
     if(repeatedIds.size)add('duplicateIds','과목 기록 ID 중복','unknown','같은 ID를 가진 과목 기록이 있습니다. ID를 정리하기 전에는 해당 기록을 합산하지 않습니다.');
-    for(const c of raw){
+    for(let c of raw){
       if(c?.pending===true&&c.grade==='')continue;
       if(!c||!Number.isFinite(c.credits)||c.credits<=0||c.credits>6||!(c.grade in points)||typeof c.name!=='string'||!c.name||typeof c.id!=='string'||!c.id||!['전공','교양','교직','일반선택'].includes(c.category)||['assignments','recognizedProgramIds','suApprovedProgramIds','generalToMajorApprovedProgramIds','teachingToMajorApprovedProgramIds'].some(k=>c[k]!==undefined&&(!Array.isArray(c[k])||c[k].some(id=>typeof id!=='string')))){add(`invalid:${c?.id||checks.length}`,'과목 입력 오류','unknown','과목 ID·이름·이수구분·성적·0 초과 6 이하 학점·배분 배열을 확인하세요.');continue;}
       if(repeatedIds.has(c.id))continue;
       if(c.counted===false)continue;
+      if(P)c=P.linkCourse(c,programs);
+      if(c.preMajorProgramId&&c.assignments?.includes(c.preMajorProgramId))c={...c,sourceCategory:c.category,category:'전공',courseType:c.preMajorCourseType};
       let key=identify(c);
       // A selected mapping cannot silently turn an unrelated course into a requirement.
       const naturalKey=identify({...c,ruleKey:null});

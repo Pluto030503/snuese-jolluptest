@@ -22,3 +22,6 @@ body,.workspace{background:var(--canvas);color:var(--text)}.sidebar{background:#
 
 .auth-main-image{width:120px;height:100px;margin:0 auto 28px;border:1px dashed var(--line);border-radius:12px}.auth-password-note{font-size:11px;line-height:1.6;letter-spacing:-.3px;margin-top:-6px}
 .auth-retention-note{font-size:11px;line-height:1.6;color:var(--muted);margin:-10px 0 0}
+
+/* Keep every editable course field visible in the same desktop row. */
+.semester-grades-table{table-layout:fixed;width:100%;min-width:650px}.semester-grades-table th:nth-child(1){width:34%}.semester-grades-table th:nth-child(2){width:22%}.semester-grades-table th:nth-child(3){width:10%}.semester-grades-table th:nth-child(4){width:14%}.semester-grades-table th:nth-child(5){width:20%}.semester-grades-table td:nth-child(n){min-width:0;width:auto;overflow-wrap:anywhere}.semester-grades-table td:first-child>span{display:block;overflow-wrap:anywhere}.semester-grades-table td:nth-child(4) select{min-width:75px}.semester-grades-table td:nth-child(5) select{min-width:0}

@@ -31,3 +31,7 @@
 @media(prefers-reduced-motion:reduce){.sidebar{transition:none}}
 
 @media(max-width:360px){.semester-grades-table tr{grid-template-columns:repeat(2,minmax(0,1fr))}.semester-grades-table td:nth-child(2){grid-column:1/-1}.topbar{gap:7px;padding-left:10px;padding-right:10px}.topbar-announcement{gap:6px}.account-user-area{max-width:64px}.user-pill .avatar{display:none}#user-name{max-width:58px}}
+
+@media(max-width:760px){.semester-grades-table tr{grid-template-columns:minmax(0,.65fr) minmax(0,1.25fr) minmax(0,1.65fr)}.semester-grades-table td:nth-child(2){grid-column:1/-1}.semester-grades-table td:nth-child(5):before{content:'교과구분'}.semester-grades-table td:nth-child(4) select{min-width:0}.semester-grades-table td:nth-child(5) select{font-size:16px}}
+
+@media(max-width:760px){.semester-grades-table input[type=number]{appearance:textfield}.semester-grades-table input[type=number]::-webkit-inner-spin-button,.semester-grades-table input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}}

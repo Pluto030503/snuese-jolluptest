@@ -1,5 +1,6 @@
 (function(root){
  'use strict';
+ const P=root.ProgramRules||(typeof require==='function'?require('./program-rules.js'):null);
  const norm=s=>String(s??'').normalize('NFKC').replace(/\(공유\)|[\s·ㆍ():：._-]/g,'').toLowerCase();
  const grades=['A+','A0','A-','B+','B0','B-','C+','C0','C-','D+','D0','D-','F','S','U'];
  const types=['교양','교양(권장과목)','전공선택','전공필수','교직','일반선택'];
@@ -51,7 +52,7 @@
   if(cache.has(term)&&Date.now()-(loadedAt.get(term)||0)<900000)return cache.get(term);
   if(!/^20\d{2}-(1|2|summer|winter)$/.test(term))return [];
   if(!inflight.has(term))inflight.set(term,(async()=>{
-   const response=await fetch('./data/courses/'+term+'.json');
+   const response=await fetch('./data/courses/'+term+'.json',typeof AbortSignal!=='undefined'&&AbortSignal.timeout?{signal:AbortSignal.timeout(15000)}:{});
    if(response.status===404)return [];
    if(!response.ok)throw new Error('해당 학기의 수강편람을 불러오지 못했어요. 다시 시도해 주세요.');
    const data=await response.json();if(data.term!==term||!Array.isArray(data.items))throw new Error('수강편람 데이터 형식을 확인해 주세요.');
@@ -79,8 +80,11 @@
  }
  function applyOffering(c,id,programs=[]){
   const option=(c.offerings||[]).find(o=>o.id===id),next={...c,offeringId:option?.id||'',professor:option?.professor||''};
+  const candidates=option?[option]:c.offerings||[];
+  const identities=candidates.map(o=>o.code&&o.name&&o.department?{code:o.code,name:o.name,department:o.department,category:normalizeType(o.category)}:null);
+  if(identities.length&&identities.every(value=>value&&JSON.stringify(value)===JSON.stringify(identities[0])))next.catalogIdentity=identities[0];else delete next.catalogIdentity;
   if(option){next.englishTaught=option.language==='영어'?true:option.language==='한국어'?false:null;next.offeringDepartment=option.department;
-   const program=programs.find(p=>norm(p.department)===norm(option.department)||norm(p.major||p.name)===norm(option.department));
+   const owners=P?P.departmentOwners(option.department,programs):[],program=owners.length===1?owners[0]:null;
    if(option.department)next.provider=option.department==='지구과학교육과'?'earth':program?program.id:'other';
   }
   else{const languages=new Set((c.offerings||[]).map(o=>o.language));next.englishTaught=languages.size===1?(languages.has('영어')?true:languages.has('한국어')?false:null):null;}
@@ -89,26 +93,34 @@
    if(recommended){next.courseType='교양(권장과목)';next.recommendedApproval={status:'confirmed',evidence:'해당 학기 공식 강좌 목록의 권장과목 표시'};}
    else if(next.recommendedApproval?.evidence==='해당 학기 공식 강좌 목록의 권장과목 표시'){delete next.recommendedApproval;next.courseType='교양';}
   }
-  return next;
+  return P?P.linkCourse(next,programs):next;
  }
  async function enrichOne(c,year,programs=[]){
   const options=find(c,await load(c.term)),meta=areaMetadata(c,year);
-  let next={...c,...meta,offerings:options.map(({id,section,professor,department,language,credits,recommended,college})=>({id,section,professor,department,language,credits,recommended,college}))};
+  let next={...c,...meta,catalogAffiliationVersion:1,offerings:options.map(({id,section,professor,department,language,credits,recommended,college,code,name,category})=>({id,section,professor,department,language,credits,recommended,college,code,name,category}))};
   const departments=[...new Set(options.map(o=>o.department))];
   if(departments.length===1){
-   const department=departments[0],program=programs.find(p=>norm(p.department)===norm(department)||norm(p.major||p.name)===norm(department));
+   const department=departments[0],owners=P?P.departmentOwners(department,programs):[],program=owners.length===1?owners[0]:null;
    next.provider=department==='지구과학교육과'?'earth':program?program.id:'other';next.offeringDepartment=department;
-   if(!c.assignments?.length&&c.category==='전공')next.assignments=department==='지구과학교육과'?['home']:program?[program.id]:[];
   }
   next=applyOffering(next,options.some(o=>o.id===c.offeringId)?c.offeringId:options.length===1?options[0].id:'',programs);
   const recommended=options.length>0&&options.every(o=>o.recommended);
   if(c.category==='교양'&&recommended){next.courseType='교양(권장과목)';next.recommendedApproval={status:'confirmed',evidence:'해당 학기 공식 강좌 목록의 권장과목 표시'};}
   // The comparison table is a fallback for coverage, not proof of semester-specific recommendation.
-  return next;
+  return P?P.linkCourse(next,programs.map(p=>P.hydrate(p,{year}))):next;
  }
  async function enrich(courses,year,programs=[]){
   // Sequential terms keep resource use bounded; requests within one term share the cache.
   const out=[];for(const c of courses)out.push(await enrichOne(c,year,programs));return out;
+ }
+ async function refreshProgramCourses(courses,year,programs=[]){
+  if(!programs.length)return courses;
+  const out=[],deadline=Date.now()+20000;
+  for(const course of courses){
+   if(Date.now()>=deadline||!course||!['전공','일반선택','교양'].includes(course.category)||course.catalogAffiliationVersion===1){out.push(course);continue;}
+   try{const next=await enrichOne(course,year,programs);out.push(next.offerings.length?next:course);}catch{out.push(course);}
+  }
+  return out;
  }
  function merge(existing,incoming){
   const rows=existing.map(c=>({...c}));let added=0,updated=0;
@@ -118,13 +130,13 @@
    if(index<0){rows.push(fresh);added++;continue;}
    const old=rows[index],overrides=old.transcriptOverrides||{};
    const next={...old,...fresh,id:old.id,transcriptOverrides:overrides};
-   if(Array.isArray(old.assignments))next.assignments=old.assignments;
+   if(old.assignmentMode==='manual'||old.assignments?.length&&old.assignmentMode!=='automatic'){next.assignments=old.assignments;next.assignmentMode=old.assignmentMode;}
    for(const key of Object.keys(overrides))if(overrides[key])next[key]=old[key];
    if(overrides.offeringId||old.offeringId&&fresh.offerings?.some(o=>o.id===old.offeringId))Object.assign(next,applyOffering(next,old.offeringId));
    rows[index]=next;updated++;
   }
   return {courses:rows,added,updated};
  }
- const api={parse,lines,load,find,search,enrich,enrichOne,applyOffering,areaMetadata,merge,category,courseType,normalizeType,grades,types,norm};
+ const api={parse,lines,load,find,search,enrich,enrichOne,refreshProgramCourses,applyOffering,areaMetadata,merge,category,courseType,normalizeType,grades,types,norm};
  root.Transcript=api;if(typeof module==='object'&&module.exports)module.exports=api;
 })(globalThis);
