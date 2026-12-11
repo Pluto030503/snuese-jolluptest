@@ -3,7 +3,7 @@ import { createClient } from 'npm:@supabase/supabase-js@2.120.0';
 const url=Deno.env.get('SUPABASE_URL')!;
 const secret=Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
 const admin=createClient(url,secret,{auth:{persistSession:false,autoRefreshToken:false}});
-const origins=(Deno.env.get('ALLOWED_ORIGINS')||'http://127.0.0.1:4173,http://127.0.0.1:4174').split(',').map(s=>s.trim());
+const origins=(Deno.env.get('ALLOWED_ORIGINS')||'https://pluto030503.github.io,http://127.0.0.1:4173,http://127.0.0.1:4174').split(',').map(s=>s.trim());
 
 Deno.serve(async request=>{
  const origin=request.headers.get('origin')||'';
