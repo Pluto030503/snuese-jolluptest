@@ -8,7 +8,8 @@
  const cache=new Map(),inflight=new Map();
  function category(type){return type.startsWith('교양')?'교양':type.startsWith('전공')?'전공':type==='교직'?'교직':'일반선택';}
  function courseType(c){return c.courseType||({'전공':'전공선택','교양':'교양','교직':'교직','일반선택':'일반선택'})[c.category]||'일반선택';}
- function normalizeType(raw){const t=String(raw||'').replace(/\s/g,'');return ({교양:'교양',전필:'전공필수',전선:'전공선택',전공:'전공선택',교직:'교직',일선:'일반선택',일반선택:'일반선택'})[t]||'일반선택';}
+ // 성적증명서의 '일선'은 일반선택으로 보관하며 전공·교양으로 재분류하지 않는다.
+ function normalizeType(raw){const t=String(raw||'').normalize('NFKC').replace(/\s/g,'');return ({교양:'교양',전필:'전공필수',전선:'전공선택',전공:'전공선택',교직:'교직',일선:'일반선택',일반선택:'일반선택'})[t]||'일반선택';}
  function lines(page){
   if(!page.items?.length)return String(page.text||'').split('\n');
   const rows=[];

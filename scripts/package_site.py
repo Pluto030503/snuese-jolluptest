@@ -21,7 +21,7 @@ with ZipFile(target,'w',ZIP_DEFLATED) as archive:
         for file in sorted((root/directory).rglob('*')):
             if file.is_file():
                 archive.write(file,file.relative_to(root))
-    for name in ('scripts/configure_accounts.py','scripts/package_site.py','scripts/read_publish_blob.py','docs/ACCOUNTS.md','docs/DEPLOYMENT.md','docs/DEPARTMENT.md','docs/BRANDING.md','tests/test_department_timetable_refresh.py'):
+    for name in ('scripts/configure_accounts.py','scripts/package_site.py','scripts/read_publish_blob.py','docs/ACCOUNTS.md','docs/DEPLOYMENT.md','docs/DEPARTMENT.md','docs/BRANDING.md','tests/test_department_timetable_refresh.py','tests/general-elective.test.cjs'):
         file=root/name
         archive.write(file,file.relative_to(root))
 print(target)
