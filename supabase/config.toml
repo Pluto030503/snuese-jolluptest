@@ -1,0 +1,4 @@
+[functions.accounts]
+# Registration has no user JWT yet; the function validates Origin and rate-limits it.
+# Deletion validates the user's token explicitly through Supabase Auth.
+verify_jwt = false

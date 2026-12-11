@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "checkedAt": "2026-12-11T06:59:01+09:00",
+  "sources": [
+    {
+      "id": "earth-supplied",
+      "title": "지구과학교육과 제공 이수규정 PDF",
+      "url": null,
+      "checkedAt": "2026-12-11T06:59:01+09:00",
+      "status": "local_only",
+      "baselineSha256": "7e6a1393c9825042404e4f0ba2329844a05a9012b37c48fc754fba1910d4b6b4",
+      "observedSha256": "7e6a1393c9825042404e4f0ba2329844a05a9012b37c48fc754fba1910d4b6b4"
+    },
+    {
+      "id": "earth-6754",
+      "title": "지구과학교육과 이수규정 게시물",
+      "url": "https://earthedu.snu.ac.kr/6754/",
+      "checkedAt": "2026-12-11T06:59:01+09:00",
+      "status": "unavailable",
+      "error": "Source body unavailable (may require sign-in)"
+    },
+    {
+      "id": "earth-6756",
+      "title": "공통과학 운영규정 게시물",
+      "url": "https://earthedu.snu.ac.kr/6756/",
+      "checkedAt": "2026-12-11T06:59:01+09:00",
+      "status": "unavailable",
+      "error": "Source body unavailable (may require sign-in)"
+    },
+    {
+      "id": "gender-1",
+      "title": "gender-education-2021",
+      "url": "https://teacher.snu.ac.kr/bbs_sun/files/notice/notice_202111181108320.pdf",
+      "checkedAt": "2026-12-11T06:59:01+09:00",
+      "status": "unchanged",
+      "baselineSha256": "24b1baa274f3074821e37607cec631574fbc3e2ad0a3e7d20cc67b7afdec457f",
+      "observedSha256": "24b1baa274f3074821e37607cec631574fbc3e2ad0a3e7d20cc67b7afdec457f"
+    },
+    {
+      "id": "gender-2",
+      "title": "gender-education-2022",
+      "url": "https://art.snu.ac.kr/wp-content/uploads/2022/09/2022-%EC%84%B1%EC%9D%B8%EC%A7%80-%EA%B5%90%EC%9C%A1-%EC%9A%B4%EC%98%81%EA%B3%84%ED%9A%8D-%EC%95%88.pdf",
+      "checkedAt": "2026-12-11T06:59:01+09:00",
+      "status": "unchanged",
+      "baselineSha256": "f6a002e35a8502aa2ec945c577bb84387271a5803b1024e39d18b2b0340cf0cb",
+      "observedSha256": "f6a002e35a8502aa2ec945c577bb84387271a5803b1024e39d18b2b0340cf0cb"
+    },
+    {
+      "id": "undergraduate_info",
+      "title": "교원양성 공통 안내",
+      "url": "https://teacher.snu.ac.kr/sub_training/undergraduate_info.php",
+      "checkedAt": "2026-12-11T06:59:01+09:00",
+      "status": "unchanged",
+      "baselineSha256": "900056d14df80770b0933d7ac8779b0bcfcc73e696e75dec576f0ede492f4cb7",
+      "observedSha256": "900056d14df80770b0933d7ac8779b0bcfcc73e696e75dec576f0ede492f4cb7"
+    },
+    {
+      "id": "undergraduate_infoA",
+      "title": "사범대학 교원자격 기준",
+      "url": "https://teacher.snu.ac.kr/sub_training/undergraduate_infoA.php",
+      "checkedAt": "2026-12-11T06:59:01+09:00",
+      "status": "unchanged",
+      "baselineSha256": "8d5052627c1e778a4f3a5223762d8e2d373793fe5c18d5c2bb369bcd2e984231",
+      "observedSha256": "8d5052627c1e778a4f3a5223762d8e2d373793fe5c18d5c2bb369bcd2e984231"
+    },
+    {
+      "id": "snu-rules",
+      "title": "서울대학교 학칙",
+      "url": "https://www.law.go.kr/LSW/schlPubRulInfoR.do?schlPubRulSeq=2200000157427&joTpYn=Y",
+      "checkedAt": "2026-12-11T06:59:01+09:00",
+      "status": "unchanged",
+      "baselineSha256": "cb5b5655a476e46ad79edbcb8e6584e7e14223d53a1f616f0806a9b83e3202b4",
+      "observedSha256": "cb5b5655a476e46ad79edbcb8e6584e7e14223d53a1f616f0806a9b83e3202b4"
+    },
+    {
+      "id": "major-rules",
+      "title": "서울대학교 전공이수 규정",
+      "url": "https://www.law.go.kr/LSW/schlPubRulInfoR.do?schlPubRulSeq=2200000155501&joTpYn=Y",
+      "checkedAt": "2026-12-11T06:59:01+09:00",
+      "status": "unchanged",
+      "baselineSha256": "cde00e83cb6e91140797ad404be2c727dab438e6065145bd9bef8f9167d5eef6",
+      "observedSha256": "cde00e83cb6e91140797ad404be2c727dab438e6065145bd9bef8f9167d5eef6"
+    }
+  ],
+  "notices": []
+}

@@ -1,0 +1,10 @@
+{
+  "source": "https://art.snu.ac.kr/wp-content/uploads/2023/07/%EB%B6%99%EC%9E%84-%E3%80%8C%EC%84%9C%EC%9A%B8%EB%8C%80%ED%95%99%EA%B5%90-%ED%95%99%EC%97%85%EC%84%B1%EC%A0%81-%EC%B2%98%EB%A6%AC-%EA%B7%9C%EC%A0%95%E3%80%8D-%EA%B0%9C%EC%A0%95-%EC%A0%84%EB%AC%B8.pdf",
+  "article": "제10조 평점의 계산",
+  "reviewedAt": "2026-12-11",
+  "maximum": 4.3,
+  "displayDecimals": 2,
+  "displayRounding": "truncate",
+  "includeFInGpa": true,
+  "excludeSUFromGpa": true
+}

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f5f5">
+  <meta name="description" content="지구과학교육과 졸업 시뮬레이션. 나의 정보와 성적을 기록하고 졸업까지 남은 내용을 확인하세요.">
+  <title>지구과학교육과 졸업 시뮬레이션</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <script src="./theme.js?v=neutral-20261211"></script>
+  <link rel="stylesheet" href="./styles.css?v=neutral-20261211">
+  <link rel="stylesheet" href="./theme.css?v=auth-cleanup-20261211">
+  <script src="./rules-data.js?v=8caf359ebe90" defer></script>
+  <script src="./program-rules-data.js?v=eacf00e42ca6ce3d" defer></script>
+  <script src="./program-rules.js?v=compact-details-20261211" defer></script>
+  <script src="./graduation-engine.js?v=major-su-20261211" defer></script>
+  <script src="./academic-calendar-data.js" defer></script>
+  <script src="./academic-calendar.js" defer></script>
+  <script src="./program-catalog.js" defer></script>
+  <script src="./program-pdf.js?v=accounts-20261211" defer></script>
+  <script src="./course-metadata.js" defer></script>
+  <script src="./transcript.js?v=course-autocomplete-20261211" defer></script>
+  <script src="./graduation-ui.js?v=accounts-20261211" defer></script>
+  <script src="./source-checks-data.js" defer></script>
+  <script src="./source-notices.js" defer></script>
+  <script src="./database-metadata.js" defer></script>
+  <script src="./account-config.js" defer></script>
+  <script src="./account-crypto.js?v=password-four-20261211" defer></script>
+  <script src="./account-store.js?v=accounts-20261211" defer></script>
+  <script src="./account-ui.js?v=password-four-20261211" defer></script>
+  <script src="./app.js?v=accounts-20261211" defer></script>
+</head>
+<body class="auth-open">
+  <section id="account-auth-screen" class="account-auth-screen" aria-label="계정 로그인"></section>
+  <a class="skip-link" href="#main">본문 바로가기</a>
+  <aside class="sidebar">
+    <a class="brand" href="#simulation" aria-label="졸업 시뮬레이션 홈"><span class="site-title-placeholder" aria-hidden="true"></span><span class="site-subtitle">지구과학교육과<br>졸업 시뮬레이션</span></a>
+    <nav class="navigation" aria-label="주 메뉴"></nav>
+    <button type="button" id="theme-toggle" class="nav-link theme-toggle" aria-pressed="false" aria-label="다크 모드로 전환"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4v16M12 4a8 8 0 0 1 0 16Z" fill="currentColor"/></svg><span>다크 모드</span></button>
+    <div class="sidebar-bottom database-update"><span>데이터베이스 업데이트</span><time data-database-updated>확인 중</time></div>
+  </aside>
+  <div class="workspace">
+    <header class="topbar"><section class="topbar-announcement" aria-label="공지사항"><strong>📢 공지사항</strong></section><div class="account-user-area"><button type="button" id="account-sync-status" class="account-sync-status" aria-label="동기화 상태"></button><button type="button" class="user-pill" id="user-menu-toggle" aria-haspopup="menu" aria-expanded="false" aria-controls="account-user-menu"><span class="avatar" data-icon="user"></span><span id="user-name"></span><span data-icon="chevron"></span></button><div id="account-user-menu" class="account-user-menu" role="menu" hidden><button type="button" id="account-logout" role="menuitem">로그아웃</button><button type="button" id="account-open-delete" class="account-delete-text" role="menuitem">계정 삭제</button></div></div></header>
+    <section id="source-notices" class="source-notices" aria-label="공지사항" hidden></section>
+    <main id="main" tabindex="-1"></main>
+    <footer class="footer database-update"><span>데이터베이스 업데이트</span><time data-database-updated>확인 중</time></footer>
+  </div>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <dialog id="transcript-loading" class="transcript-loading" aria-label="성적을 불러오는 중">
+    <svg class="transcript-loading-gear" viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 3-.6 2.3-2 .9-2.1-.7-2.5 4.3L4 11.4v2.2l-1.7 1.6 2.5 4.3 2.1-.7 2 .9.6 2.3h5l.6-2.3 2-.9 2.1.7 2.5-4.3-1.7-1.6v-2.2l1.7-1.6-2.5-4.3-2.1.7-2-.9-.6-2.3h-5Z"/><circle cx="12" cy="12.5" r="3.1"/></svg>
+  </dialog>
+  <dialog id="account-delete-dialog" class="account-dialog" aria-labelledby="account-delete-title"><h2 id="account-delete-title">계정 삭제</h2><p>계정과 저장된 기록, 첨부 자료가 모두 삭제돼요.<br>삭제한 계정은 되돌릴 수 없어요.</p><form id="account-delete-form"><label class="field">비밀번호 확인<input type="password" name="deletePassword" required minlength="4" maxlength="128" autocomplete="current-password"></label><p id="account-delete-error" role="alert"></p><div class="account-dialog-actions"><button type="button" class="secondary-button" id="account-cancel-delete">취소</button><button type="submit" class="account-danger-button">계정 삭제</button></div></form></dialog>
+  <dialog id="account-sync-conflict" class="account-dialog" aria-labelledby="account-conflict-title"><h2 id="account-conflict-title">동기화 확인</h2><p>다른 기기에서도 기록이 수정됐어요.<br>사용할 기록을 골라 주세요. 선택한 기록이 다른 기기에도 반영돼요.</p><div class="account-dialog-actions"><button type="button" class="secondary-button" id="account-use-server">서버 기록 사용</button><button type="button" class="primary-button" id="account-use-local">이 기기 기록 사용</button></div></dialog>
+</body>
+</html>

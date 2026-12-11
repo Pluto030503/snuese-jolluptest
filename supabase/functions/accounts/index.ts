@@ -1,0 +1,52 @@
+import { createClient } from 'npm:@supabase/supabase-js@2.120.0';
+
+const url=Deno.env.get('SUPABASE_URL')!;
+const secret=Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
+const admin=createClient(url,secret,{auth:{persistSession:false,autoRefreshToken:false}});
+const origins=(Deno.env.get('ALLOWED_ORIGINS')||'http://127.0.0.1:4173,http://127.0.0.1:4174').split(',').map(s=>s.trim());
+
+Deno.serve(async request=>{
+ const origin=request.headers.get('origin')||'';
+ const headers={'Access-Control-Allow-Origin':origins.includes(origin)?origin:origins[0],'Access-Control-Allow-Headers':'authorization,apikey,content-type','Access-Control-Allow-Methods':'POST,OPTIONS','Vary':'Origin','Cache-Control':'no-store'};
+ const reply=(status:number,message:string)=>Response.json({message},{status,headers});
+ if(!origins.includes(origin))return reply(403,'허용되지 않은 사이트예요.');
+ if(request.method==='OPTIONS')return new Response(null,{status:204,headers});
+ if(request.method!=='POST')return reply(405,'지원하지 않는 요청이에요.');
+ try{
+  if(Number(request.headers.get('content-length')||0)>4096)return reply(413,'요청이 너무 커요.');
+  const text=await request.text();if(text.length>4096)return reply(413,'요청이 너무 커요.');
+  const body=JSON.parse(text);
+  if(body.action==='register'){
+   if(!/^[a-f0-9]{64}$/.test(body.lookup)||!/^[a-zA-Z0-9_-]{43}$/.test(body.authSecret))return reply(400,'계정 정보를 확인해 주세요.');
+   const ip=request.headers.get('x-forwarded-for')?.split(',').at(-1)?.trim()||'unknown';
+   const seed=new TextEncoder().encode(secret+'|'+ip+'|'+Math.floor(Date.now()/3600000));
+   const bucket=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',seed)),v=>v.toString(16).padStart(2,'0')).join('');
+   const quota=await admin.rpc('consume_signup_quota',{p_bucket:bucket});
+   if(quota.error)return reply(503,'계정 서버 설정을 확인해 주세요.');
+   if(!quota.data)return reply(429,'가입 요청이 많아요. 잠시 후 다시 시도해 주세요.');
+   // This is a non-deliverable identifier, not a claimed or verified personal email.
+   const {error}=await admin.auth.admin.createUser({email:body.lookup+'@accounts.invalid',password:body.authSecret,email_confirm:true});
+   if(error){if(error.code==='email_exists'||/already.*registered|already.*exists/i.test(error.message))return reply(409,'이미 있는 계정입니다');return reply(400,'계정을 만들지 못했어요. 잠시 후 다시 시도해 주세요.');}
+   return reply(201,'계정을 만들었어요.');
+  }
+  if(body.action==='delete'){
+   const token=request.headers.get('authorization')?.replace(/^Bearer /,'');
+   if(!token)return reply(401,'다시 로그인해 주세요.');
+   const {data,error}=await admin.auth.getUser(token);
+   if(error||!data.user)return reply(401,'다시 로그인해 주세요.');
+   const id=data.user.id;
+   // Remove attachments before deleting their owner; failed deletion never reports success.
+   for(;;){
+    const files=await admin.storage.from('account-documents').list(id,{limit:100});
+    if(files.error)return reply(503,'첨부 자료 삭제를 완료하지 못했어요. 다시 시도해 주세요.');
+    if(!files.data.length)break;
+    const removed=await admin.storage.from('account-documents').remove(files.data.map(file=>id+'/'+file.name));
+    if(removed.error)return reply(503,'첨부 자료 삭제를 완료하지 못했어요. 다시 시도해 주세요.');
+   }
+   const removed=await admin.auth.admin.deleteUser(id);
+   if(removed.error)return reply(503,'계정 삭제를 완료하지 못했어요. 다시 시도해 주세요.');
+   return reply(200,'계정을 삭제했어요.');
+  }
+  return reply(400,'요청을 확인해 주세요.');
+ }catch{return reply(500,'요청을 처리하지 못했어요. 잠시 후 다시 시도해 주세요.');}
+});

@@ -1,0 +1,15 @@
+{
+  "checkedAt": "2026-12-10",
+  "sources": [
+    {
+      "file": "gender-education-2021.pdf",
+      "url": "https://teacher.snu.ac.kr/bbs_sun/files/notice/notice_202111181108320.pdf",
+      "sha256": "24b1baa274f3074821e37607cec631574fbc3e2ad0a3e7d20cc67b7afdec457f"
+    },
+    {
+      "file": "gender-education-2022.pdf",
+      "url": "https://art.snu.ac.kr/wp-content/uploads/2022/09/2022-%EC%84%B1%EC%9D%B8%EC%A7%80-%EA%B5%90%EC%9C%A1-%EC%9A%B4%EC%98%81%EA%B3%84%ED%9A%8D-%EC%95%88.pdf",
+      "sha256": "f6a002e35a8502aa2ec945c577bb84387271a5803b1024e39d18b2b0340cf0cb"
+    }
+  ]
+}

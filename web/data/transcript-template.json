@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "profile": { "name": "나", "year": 2020, "newTeps": null, "sampleData": false, "transcriptComplete": false },
+  "courses": [],
+  "programs": [],
+  "confirmations": {},
+  "events": { "aptitudeTerms": [], "firstAidTerms": [] },
+  "overlapPolicy": "review"
+}

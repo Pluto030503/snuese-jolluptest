@@ -1,0 +1,107 @@
+{
+  "model": {
+    "id": "snu-gwanak-walk-v1",
+    "date": "2026-12-10",
+    "portalWalkingTimesUsed": false,
+    "baseSpeedMetersPerSecond": 1.35,
+    "briskSpeedMetersPerSecond": 1.6,
+    "relaxedSpeedMetersPerSecond": 1.1,
+    "slopeModel": "normalized Tobler: exp(3.5*(abs(slope+0.05)-0.05))",
+    "terrainGridArcseconds": 1,
+    "slopeClamp": 0.6,
+    "stairsUpMaxMetersPerSecond": 0.7,
+    "stairsDownMaxMetersPerSecond": 0.85,
+    "crossingSeconds": 6,
+    "trafficSignalSeconds": 15,
+    "gateSeconds": 2,
+    "classroomAllowanceSeconds": 90,
+    "planningMultiplier": 1.25,
+    "planningAllowanceSeconds": 120,
+    "uncertainty": "scenario bounds, not empirically estimated confidence intervals",
+    "assumptions": "dry daylight walking; no shuttle, portal time, congestion prediction, or guaranteed indoor shortcuts",
+    "attribution": [
+      {
+        "name": "서울대학교 공식 캠퍼스맵 건물 목록",
+        "url": "https://map.snu.ac.kr/api/building.action?page=1&rows=1000"
+      },
+      {
+        "name": "© OpenStreetMap contributors · ODbL 1.0",
+        "url": "https://www.openstreetmap.org/copyright",
+        "license": "https://opendatacommons.org/licenses/odbl/1-0/"
+      },
+      {
+        "name": "Mapzen Terrain Tiles · global SRTM terrain courtesy USGS",
+        "url": "https://registry.opendata.aws/terrain-tiles/",
+        "details": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+      }
+    ],
+    "calibration": {
+      "observedWalkCount": 0,
+      "status": "uncalibrated_estimate",
+      "note": "No field-measured durations have been collected. All parameters are explicit modelling assumptions."
+    }
+  },
+  "scope": "SNU Gwanak campus numbered buildings; not Yeongeon/Pyeongchang/Siheung",
+  "buildingCount": 239,
+  "officialNumberedBuildings": 237,
+  "directedPairsExcludingSelf": 56882,
+  "calculatedPairs": 56882,
+  "matrixCellsIncludingSelf": 57121,
+  "unreachable": [],
+  "qualityCounts": {
+    "entrance_snapped": 74,
+    "proxy": 146,
+    "mapped_entrance": 19
+  },
+  "unverifiedPdfLabelCount": 13,
+  "graphNodes": 10456,
+  "directedGraphEdges": 22694,
+  "weakComponentSizes": [
+    9397,
+    259,
+    16,
+    13,
+    8,
+    7,
+    6,
+    5,
+    4,
+    3,
+    3,
+    3,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+  ],
+  "excludedWays": {
+    "service:restricted": 8,
+    "trunk_link:restricted": 8,
+    "trunk:restricted": 9,
+    "construction:restricted": 2,
+    "residential:restricted": 2
+  },
+  "flagDefinitions": {
+    "1": "endpoint proxy",
+    "2": "mapped entrance snapped to network",
+    "4": "conditional access segment",
+    "8": "connector over40m",
+    "16": "shared footprint ambiguity",
+    "32": "PDF label location; numbering/alias verification needed"
+  },
+  "minimumOutdoorMinutes": 0.14,
+  "maximumOutdoorMinutes": 56.87,
+  "generatedAtUtc": "2026-12-09T16:27:49.087641+00:00"
+}

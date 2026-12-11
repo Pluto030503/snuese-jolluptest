@@ -1,0 +1,4946 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-12-11",
+  "supportedEntryYears": [
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+  ],
+  "sources": {
+    "da1334162e4d76ab": {
+      "url": "https://aerospace.snu.ac.kr/download?ac=accz517z7d5zb24z4d2ze2bz7b6z4b6za22z959z4a",
+      "sha256": "b88f285932604931d05c990cfe6fd4c4427f0fb219418a38da9953708fadb8a5",
+      "title": "항공우주공학과 복수 및 부전공 이수규정(2020학번_2026.1학기 선발 자 부터)"
+    },
+    "46a3bf8b08bc8fde": {
+      "url": "https://aerospace.snu.ac.kr/download?ac=4d4z882ze7fzecbzf80z902zcf2zf62z16dzd43zf4",
+      "sha256": "17c3231a51f346b38bda8c1f4dc86dd2da06d69996e699e3970173fef983f153",
+      "title": "항공우주공학과 복수 및 부전공 이수규정(2021학번 이후_2025.1학기 이전 선발자)"
+    },
+    "160ec324381cc4fe": {
+      "url": "https://stat.snu.ac.kr/교과과정/학사과정/교과목-이수규정/2023~2024학번/",
+      "sha256": "1865a0e6ae512a5d75d85c39426bf703fb693349687fadd21ebae3ef2aafc1b7",
+      "title": "2023~2024학번"
+    },
+    "fab09be783191c46": {
+      "url": "https://cse.snu.ac.kr/api/v1/file/1767846103557_%EB%B3%B5%EC%88%98%EC%A0%84%EA%B3%B5.pdf",
+      "sha256": "cedbbe7822a302c9a573b87df17ea4377601d24ada033e3ecbd19927fb42f711",
+      "title": "복수전공.pdf ( 788.53KiB )"
+    },
+    "bbe517741f999dd3": {
+      "url": "https://aerospace.snu.ac.kr/download?ac=ff8z40czb85z469zdd8zed9z820z1f3z128zf83z1c",
+      "sha256": "3a4010c61316842bf8024f4dce5f152492732634619a19c5c766c54e5990f08f",
+      "title": "항공우주공학과 복수 및 부전공 이수규정(2021학번 이후_2025.1학기 선발자 부터)"
+    },
+    "156dab41ef548b23": {
+      "url": "https://me.snu.ac.kr/%ED%95%99%EB%B6%80-%EC%A1%B8%EC%97%85%EA%B7%9C%EC%A0%95/?mod=document&category1=%EB%8B%A4%EC%A0%84%EA%B3%B5+%EC%A1%B8%EC%97%85%EC%9D%B4%EC%88%98%EA%B7%9C%EC%A0%95&uid=16185&action=kboard_file_download&kboard-file-download-nonce=c65eb6ec47&file=file1",
+      "sha256": "0dcf70d25610d97ad6bf5a1c646693e8425369a6bcaeb1882b760d4a41ee957f",
+      "title": "기계공학부-복수-및-부전공-이수규정2020_2022학번_20210831.pdf"
+    },
+    "53a9d733f00f188d": {
+      "url": "https://cba.snu.ac.kr/download/844zbeaz9e6zdfezbe1zfeczfb7z3d5zacez5f6z3f",
+      "sha256": "32dcf024b948f513e38cc5a7c60fa760655a51976a63ebfc71c0ea23d4217b77",
+      "title": "졸업기준(연합전공 벤처경영 2025-2학기 진입생부터)"
+    },
+    "88bf6fc74b7cbad6": {
+      "url": "https://ece.snu.ac.kr/academics/undergraduate/requirements?md=download&seqidx=22",
+      "sha256": "f19cfca8e3dd5fddaaeea1003a20b6a17a79db7a18c9bd14c2c55da8bfd64df9",
+      "title": "복수(부)전공 교과목이수규정 내려받기"
+    },
+    "1c4241b068c35f83": {
+      "url": "https://me.snu.ac.kr/%ED%95%99%EB%B6%80-%EC%A1%B8%EC%97%85%EA%B7%9C%EC%A0%95/?mod=document&uid=16186",
+      "sha256": "73224691aac4dc09b052f9dbd6ab1df091d3c23859413296e39f1b32e76cddc5",
+      "title": "2023학번부터 2026학번까지 [20230103업데이트]"
+    },
+    "4e7f74d8bb484801": {
+      "url": "https://me.snu.ac.kr/%ED%95%99%EB%B6%80-%EC%A1%B8%EC%97%85%EA%B7%9C%EC%A0%95/?mod=list&category1=%EB%8B%A4%EC%A0%84%EA%B3%B5+%EC%A1%B8%EC%97%85%EC%9D%B4%EC%88%98%EA%B7%9C%EC%A0%95",
+      "sha256": "1e1b58b6e47b05549b4261e16623ac7173d8fae940152712b65b39e6e1cf02ff",
+      "title": "다전공 졸업이수규정"
+    },
+    "0c1c601a7c352bd6": {
+      "url": "https://cba.snu.ac.kr/download/8cezc7bz81dz8a4z7a5z864z7cez92dz014z2a0za2",
+      "sha256": "3ed4a29fe4fd9533360fc5edeb4f9aeff0a11d948386dcf1ea50fdb59b22ce66",
+      "title": "졸업기준(복수전공.부전공)"
+    },
+    "1cde41bceed18ff0": {
+      "url": "https://aerospace.snu.ac.kr/download?ac=591z720z1dez757zc1dzc47zde2za6dzb9dz483z97",
+      "sha256": "4ecbec43975dcfd962f2b175d2c0e329c17cd5ace49a7bcc755ca1968df0e283",
+      "title": "항공우주공학과 복수 및 부전공 이수규정(2020학번_2026.1학기 이전 선발자)"
+    },
+    "ad667cf8dca98854": {
+      "url": "https://cse.snu.ac.kr/api/v1/file/1767846103577_%EB%B6%80%EC%A0%84%EA%B3%B5.pdf",
+      "sha256": "7545216200471162bc1fffe7e82cd83b16c040c72e3178f4f352eaad61fc9808",
+      "title": "부전공.pdf ( 247.91KiB )"
+    },
+    "f3a0a32d9388a775": {
+      "url": "https://ie.snu.ac.kr/wp-content/uploads/sites/307/2025/07/2024-서울대학교-교과과정-해설.pdf",
+      "sha256": "9d259f6441c04227cfb058195be29735ab677eca9b589cc3af2723968966fb2e",
+      "title": "교과과정해설"
+    },
+    "7f82031845d93ddf": {
+      "url": "https://stat.snu.ac.kr/교과과정/학사과정/교과목-이수규정/2025학번_이후/",
+      "sha256": "b554c75ef11bd13d034e9b7eaf6b087cdf0159dc1b939dc13aba0e8e1a91c953",
+      "title": "2025학번 이후"
+    },
+    "5096d686efa25eaf": {
+      "url": "https://stat.snu.ac.kr/교과과정/학사과정/교과목-이수규정/2026학번/",
+      "sha256": "71a6c964f5465c22326bd630b03d5b7fa22e7e4d8845ebaba6a66513a9c3e5c1",
+      "title": "2026학번"
+    },
+    "8a79a9b7769a7dfc": {
+      "url": "https://stat.snu.ac.kr/교과과정/학사과정/교과목-이수규정/2021~2022학번/",
+      "sha256": "672edf65430f8278b5b98a68a3fbc037d4b874d3a1e7d9421fefcd64a1f66db5",
+      "title": "2021~2022학번"
+    },
+    "7170dc80bd38f0fd": {
+      "url": "https://ece.snu.ac.kr/academics/undergraduate/requirements?md=download&seqidx=30",
+      "sha256": "46b3c86d4bb4446e8d8636a25b1b323cddd99da9dbe6e79ab8602eda0f6022b2",
+      "title": "2026년 교과목이수규정 내려받기"
+    },
+    "f3488900bfbeb0e8": {
+      "url": "https://me.snu.ac.kr/%ED%95%99%EB%B6%80-%EC%A1%B8%EC%97%85%EA%B7%9C%EC%A0%95/?mod=document&uid=16186&action=kboard_file_download&kboard-file-download-nonce=c65eb6ec47&file=file1",
+      "sha256": "78479bc7ad3394a5bf727a5e3ea7937cade550fe8bcc159e557cfdd1bdbf5486",
+      "title": "기계공학부-복수-및-부전공-이수규정2023학번_20230103.pdf"
+    },
+    "a1bcf98385c0f419": {
+      "url": "https://me.snu.ac.kr/%ED%95%99%EB%B6%80-%EC%A1%B8%EC%97%85%EA%B7%9C%EC%A0%95/?mod=document&uid=16185",
+      "sha256": "635b55bbf66dadcda56cab287cbe247ef31f32b99f98980c1f2aae930b07cfc9",
+      "title": "2020학번부터 2022학번까지 [20210831업데이트]"
+    }
+  },
+  "items": [
+    {
+      "id": "snu-093aa8dc3ced77da",
+      "college": "인문대학",
+      "department": "국어국문학과",
+      "major": "국어국문학과",
+      "name": "국어국문학과",
+      "historical": false,
+      "baselineRows": [
+        {
+          "college": "인문대학",
+          "doubleCredits": 39,
+          "minorCredits": 21
+        }
+      ],
+      "variants": [],
+      "requiresStandardYear": false,
+      "standardYears": [],
+      "commonSourceId": "f3a0a32d9388a775",
+      "coverageComplete": false
+    },
+    {
+      "id": "snu-4addf8b370b653ff",
+      "college": "인문대학",
+      "department": "중어중문학과",
+      "major": "중어중문학과",
+      "name": "중어중문학과",
+      "historical": false,
+      "baselineRows": [
+        {
+          "college": "인문대학",
+          "doubleCredits": 39,
+          "minorCredits": 21
+        }
+      ],
+      "variants": [],
+      "requiresStandardYear": false,
+      "standardYears": [],
+      "commonSourceId": "f3a0a32d9388a775",
+      "coverageComplete": false
+    },
+    {
+      "id": "snu-a747aa722f8653bc",
+      "college": "인문대학",
+      "department": "영어영문학과",
+      "major": "영어영문학과",
+      "name": "영어영문학과",
+      "historical": false,
+      "baselineRows": [
+        {
+          "college": "인문대학",
+          "doubleCredits": 39,
+          "minorCredits": 21
+        }
+      ],
+      "variants": [],
+      "requiresStandardYear": false,
+      "standardYears": [],
+      "commonSourceId": "f3a0a32d9388a775",
+      "coverageComplete": false
+    },
+    {
+      "id": "snu-9ce1ca9dace9aa9f",
+      "college": "인문대학",
+      "department": "불어불문학과",
+      "major": "불어불문학과",
+      "name": "불어불문학과",
+      "historical": false,
+      "baselineRows": [
+        {
+          "college": "인문대학",
+          "doubleCredits": 39,
+          "minorCredits": 21
+        }
+      ],
+      "variants": [],
+      "requiresStandardYear": false,
+      "standardYears": [],
+      "commonSourceId": "f3a0a32d9388a775",
+      "coverageComplete": false
+    },
+    {
+      "id": "snu-c2a71c6415b6fbcb",
+      "college": "인문대학",
+      "department": "독어독문학과",
+      "major": "독어독문학과",
+      "name": "독어독문학과",
+      "historical": false,
+      "baselineRows": [
+        {
+          "college": "인문대학",
+          "doubleCredits": 39,
+          "minorCredits": 21
+        }
+      ],
+      "variants": [],
+      "requiresStandardYear": false,
+      "standardYears": [],
+      "commonSourceId": "f3a0a32d9388a775",
+      "coverageComplete": false
+    },
+    {
+      "id": "snu-7294a772d119b75a",
+      "college": "인문대학",
+      "department": "노어노문학과",
+      "major": "노어노문학과",
+      "name": "노어노문학과",
+      "historical": false,
+      "baselineRows": [
+        {
+          "college": "인문대학",
+          "doubleCredits": 39,
+          "minorCredits": 21
+        }
+      ],
+      "variants": [],
+      "requiresStandardYear": false,
+      "standardYears": [],
+      "commonSourceId": "f3a0a32d9388a775",
+      "coverageComplete": false
+    },
+    {
+      "id": "snu-65036baafa44f451",
+      "college": "인문대학",
+      "department": "서어서문학과",
+      "major": "서어서문학과",
+      "name": "서어서문학과",
+      "historical": false,
+      "baselineRows": [
+        {
+          "college": "인문대학",
+          "doubleCredits": 39,
+          "minorCredits": 21
+        }
+      ],
+      "variants": [],
+      "requiresStandardYear": false,
+      "standardYears": [],
+      "commonSourceId": "f3a0a32d9388a775",
+      "coverageComplete": false
+    },
+    {
+      "id": "snu-746a473ffa522b2b",
+      "college": "인문대학",
+      "department": "언어학과",
+      "major": "언어학과",
+      "name": "언어학과",
+      "historical": false,
+      "baselineRows": [
+        {
+          "college": "인문대학",
+          "doubleCredits": 39,
+          "minorCredits": 21
+        }
+      ],
+      "variants": [],
+      "requiresStandardYear": false,
+      "standardYears": [],
+      "commonSourceId": "f3a0a32d9388a775",
+      "coverageComplete": false
+    },
+    {
+      "id": "snu-0761cb2b9a3ec533",
+      "college": "인문대학",
+      "department": "철학과",
+      "major": "철학과",
+      "name": "철학과",
+      "historical": false,
+      "baselineRows": [
+        {
+          "college": "인문대학",
+          "doubleCredits": 39,
+          "minorCredits": 21
+        }
+      ],
+      "variants": [],
+      "requiresStandardYear": false,
+      "standardYears": [],
+      "commonSourceId": "f3a0a32d9388a775",
+      "coverageComplete": false
+    },
+    {
+      "id": "snu-b4b62fb60cc4f050",
+      "college": "인문대학",
+      "department": "종교학과",
+      "major": "종교학과",
+      "name": "종교학과",
+      "historical": false,
+      "baselineRows": [
+        {
+          "college": "인문대학",
+          "doubleCredits": 39,
+          "minorCredits": 21
+        }
+      ],
+      "variants": [],
+      "requiresStandardYear": false,
+      "standardYears": [],
+      "commonSourceId": "f3a0a32d9388a775",
+      "coverageComplete": false
+    },
+    {
+      "id": "snu-9aa30eb23bd10e59",
+      "college": "인문대학",
+      "department": "미학과",
+      "major": "미학과",
+      "name": "미학과",
+      "historical": false,
+      "baselineRows": [
+        {
+          "college": "인문대학",
+          "doubleCredits": 39,
+          "minorCredits": 21
+        }
+      ],
+      "variants": [],
+      "requiresStandardYear": false,
+      "standardYears": [],
+      "commonSourceId": "f3a0a32d9388a775",
+      "coverageComplete": false
+    },
+    {
+      "id": "snu-ea0bf32ce814491d",
+      "college": "사회과학대학",
+      "department": "정치외교학부",
+      "major": "정치학전공",
+      "name": "정치외교학부(정치학전공)",
+      "historical": false,
+      "baselineRows": [
+        {
+          "college": "사회과학대학",
+          "doubleCredits": 39,
+          "minorCredits": 21
+        }
+      ],
+      "variants": [],
+      "requiresStandardYear": false,
+      "standardYears": [],
+      "commonSourceId": "f3a0a32d9388a775",
+      "coverageComplete": false
+    },
+    {
+      "id": "snu-bd7adb414e10f4df",
+      "college": "사회과학대학",
+      "department": "정치외교학부",
+      "major": "외교학전공",
+      "name": "정치외교학부(외교학전공)",
+      "historical": false,
+      "baselineRows": [
+        {
+          "college": "사회과학대학",
+          "doubleCredits": 39,
+          "minorCredits": 21
+        }
+      ],
+      "variants": [],
+      "requiresStandardYear": false,
+      "standardYears": [],
+      "commonSourceId": "f3a0a32d9388a775",
+      "coverageComplete": false
+    },
+    {
+      "id": "snu-f7ff60a9ad9dadea",
+      "college": "사회과학대학",
+      "department": "경제학부",
+      "major": "경제학부",
+      "name": "경제학부",
+      "historical": false,
+      "baselineRows": [
+        {
+          "college": "사회과학대학",
+          "doubleCredits": 39,
+          "minorCredits": 21
+        }
+      ],
+      "variants": [],
+      "requiresStandardYear": false,
+      "standardYears": [],
+      "commonSourceId": "f3a0a32d9388a775",
+      "coverageComplete": false
+    },
+    {
+      "id": "snu-a1901fd5a416358b",
+      "college": "사회과학대학",
+      "department": "사회학과",
+      "major": "사회학과",
+      "name": "사회학과",
+      "historical": false,
+      "baselineRows": [
+        {
+          "college": "사회과학대학",
+          "doubleCredits": 39,
+          "minorCredits": 21
+        }
+      ],
+      "variants": [],
+      "requiresStandardYear": false,
+      "standardYears": [],
+      "commonSourceId": "f3a0a32d9388a775",
+      "coverageComplete": false
+    },
+    {
+      "id": "snu-a16ffb24cf12db8d",
+      "college": "사회과학대학",
+      "department": "인류학과",
+      "major": "인류학과",
+      "name": "인류학과",
+      "historical": false,
+      "baselineRows": [
+        {
+          "college": "사회과학대학",
+          "doubleCredits": 39,
+          "minorCredits": 21
+        }
+      ],
+      "variants": [],
+      "requiresStandardYear": false,
+      "standardYears": [],
+      "commonSourceId": "f3a0a32d9388a775",
+      "coverageComplete": false
+    },
+    {
+      "id": "snu-159ead3c26936b2f",
+      "college": "사회과학대학",
+      "department": "심리학과",
+      "major": "심리학과",
+      "name": "심리학과",
+      "historical": false,
+      "baselineRows": [
+        {
+          "college": "사회과학대학",
+          "doubleCredits": 39,
+          "minorCredits": 21
+        }
+      ],
+      "variants": [],
+      "requiresStandardYear": false,
+      "standardYears": [],
+      "commonSourceId": "f3a0a32d9388a775",
+      "coverageComplete": false
+    },
+    {
+      "id": "snu-c814dc72da486c04",
+      "college": "사회과학대학",
+      "department": "지리학과",
+      "major": "지리학과",
+      "name": "지리학과",
+      "historical": false,
+      "baselineRows": [
+        {
+          "college": "사회과학대학",
+          "doubleCredits": 39,
+          "minorCredits": 21
+        }
+      ],
+      "variants": [],
+      "requiresStandardYear": false,
+      "standardYears": [],
+      "commonSourceId": "f3a0a32d9388a775",
+      "coverageComplete": false
+    },
+    {
+      "id": "snu-aa4dcb6ebb86a5a1",
+      "college": "사회과학대학",
+      "department": "사회복지학과",
+      "major": "사회복지학과",
+      "name": "사회복지학과",
+      "historical": false,
+      "baselineRows": [
+        {
+          "college": "사회과학대학",
+          "doubleCredits": 39,
+          "minorCredits": 21
+        }
+      ],
+      "variants": [],
+      "requiresStandardYear": false,
+      "standardYears": [],
+      "commonSourceId": "f3a0a32d9388a775",
+      "coverageComplete": false
+    },
+    {
+      "id": "snu-73427da24dad65e7",
+      "college": "사회과학대학",
+      "department": "언론정보학과",
+      "major": "언론정보학과",
+      "name": "언론정보학과",
+      "historical": false,
+      "baselineRows": [
+        {
+          "college": "사회과학대학",
+          "doubleCredits": 39,
+          "minorCredits": 21
+        }
+      ],
+      "variants": [],
+      "requiresStandardYear": false,
+      "standardYears": [],
+      "commonSourceId": "f3a0a32d9388a775",
+      "coverageComplete": false
+    },
+    {
+      "id": "snu-64ed9a918c9c4a8c",
+      "college": "자연과학대학",
+      "department": "수리과학부",
+      "major": "수리과학부",
+      "name": "수리과학부",
+      "historical": false,
+      "baselineRows": [
+        {
+          "college": "자연과학대학",
+          "doubleCredits": 39,
+          "minorCredits": 21
+        }
+      ],
+      "variants": [],
+      "requiresStandardYear": false,
+      "standardYears": [],
+      "commonSourceId": "f3a0a32d9388a775",
+      "coverageComplete": false
+    },
+    {
+      "id": "snu-3d0ec533116ae9eb",
+      "college": "자연과학대학",
+      "department": "통계학과",
+      "major": "통계학과",
+      "name": "통계학과",
+      "historical": false,
+      "baselineRows": [
+        {
+          "college": "자연과학대학",
+          "doubleCredits": 39,
+          "minorCredits": 21
+        }
+      ],
+      "variants": [
+        {
+          "id": "stat-double-2021",
+          "types": [
+            "double"
+          ],
+          "conditions": {
+            "entryMin": 2021,
+            "entryMax": 2022,
+            "approvalFrom": "2021-1"
+          },
+          "sourceId": "8a79a9b7769a7dfc",
+          "coverageComplete": false,
+          "minimumGpa": 2,
+          "minimumCredits": 39,
+          "groups": [
+            {
+              "id": "required",
+              "courses": [
+                {
+                  "name": "확률의 개념 및 응용"
+                },
+                {
+                  "name": "전산통계 및 실험"
+                },
+                {
+                  "name": "수리통계 1"
+                },
+                {
+                  "name": "수리통계 2"
+                },
+                {
+                  "name": "회귀분석 및 실습"
+                }
+              ]
+            },
+            {
+              "id": "analysis",
+              "courses": [
+                {
+                  "name": "해석개론 1"
+                },
+                {
+                  "name": "해석개론"
+                },
+                {
+                  "name": "해석개론 및 연습 1"
+                }
+              ],
+              "minimumCount": 1,
+              "crossDepartment": true
+            },
+            {
+              "id": "linear",
+              "courses": [
+                {
+                  "name": "선형대수학 1"
+                },
+                {
+                  "name": "선형대수학"
+                }
+              ],
+              "minimumCount": 1,
+              "crossDepartment": true
+            }
+          ],
+          "minimumOwnElectiveCourses": 5,
+          "forbiddenCourses": [],
+          "notes": [
+            "통계학과 필수와 수리과학부 지정과목을 구분해요."
+          ]
+        },
+        {
+          "id": "stat-minor-2021",
+          "types": [
+            "minor"
+          ],
+          "conditions": {
+            "entryMin": 2021,
+            "entryMax": 2022
+          },
+          "sourceId": "8a79a9b7769a7dfc",
+          "coverageComplete": false,
+          "minimumGpa": 2,
+          "minimumCredits": 21,
+          "groups": [
+            {
+              "id": "required",
+              "courses": [
+                {
+                  "name": "확률의 개념 및 응용"
+                },
+                {
+                  "name": "전산통계 및 실험"
+                },
+                {
+                  "name": "수리통계 1"
+                },
+                {
+                  "name": "수리통계 2"
+                },
+                {
+                  "name": "회귀분석 및 실습"
+                }
+              ]
+            }
+          ],
+          "forbiddenCourses": [],
+          "notes": [
+            "통계학과 필수와 수리과학부 지정과목을 구분해요."
+          ]
+        },
+        {
+          "id": "stat-double-2023",
+          "types": [
+            "double"
+          ],
+          "conditions": {
+            "entryMin": 2023,
+            "entryMax": 2024
+          },
+          "sourceId": "160ec324381cc4fe",
+          "coverageComplete": false,
+          "minimumGpa": 2,
+          "minimumCredits": 39,
+          "groups": [
+            {
+              "id": "required",
+              "courses": [
+                {
+                  "name": "확률의 개념 및 응용"
+                },
+                {
+                  "name": "전산통계 및 실험"
+                },
+                {
+                  "name": "수리통계 1"
+                },
+                {
+                  "name": "수리통계 2"
+                },
+                {
+                  "name": "회귀분석 및 실습"
+                }
+              ]
+            },
+            {
+              "id": "analysis",
+              "courses": [
+                {
+                  "name": "해석개론 1"
+                },
+                {
+                  "name": "해석개론"
+                },
+                {
+                  "name": "해석개론 및 연습 1"
+                }
+              ],
+              "minimumCount": 1,
+              "crossDepartment": true
+            },
+            {
+              "id": "linear",
+              "courses": [
+                {
+                  "name": "선형대수학 1"
+                },
+                {
+                  "name": "선형대수학"
+                }
+              ],
+              "minimumCount": 1,
+              "crossDepartment": true
+            }
+          ],
+          "minimumOwnElectiveCourses": 5,
+          "forbiddenCourses": [
+            {
+              "name": "수리통계",
+              "code": "M1399.000900"
+            }
+          ],
+          "notes": [
+            "통계학과 필수와 수리과학부 지정과목을 구분해요."
+          ]
+        },
+        {
+          "id": "stat-minor-2023",
+          "types": [
+            "minor"
+          ],
+          "conditions": {
+            "entryMin": 2023,
+            "entryMax": 2024
+          },
+          "sourceId": "160ec324381cc4fe",
+          "coverageComplete": false,
+          "minimumGpa": 2,
+          "minimumCredits": 21,
+          "groups": [
+            {
+              "id": "core",
+              "courses": [
+                {
+                  "name": "확률의 개념 및 응용"
+                },
+                {
+                  "name": "전산통계 및 실험"
+                },
+                {
+                  "name": "회귀분석 및 실습"
+                }
+              ]
+            },
+            {
+              "id": "math-statistics",
+              "courses": [
+                {
+                  "name": "수리통계 1"
+                },
+                {
+                  "name": "수리통계 2"
+                }
+              ],
+              "alternativeBundles": [
+                [
+                  {
+                    "name": "수리통계",
+                    "code": "M1399.000900"
+                  }
+                ]
+              ]
+            }
+          ],
+          "forbiddenCourses": [],
+          "notes": [
+            "통계학과 필수와 수리과학부 지정과목을 구분해요."
+          ]
+        },
+        {
+          "id": "stat-double-2025",
+          "types": [
+            "double"
+          ],
+          "conditions": {
+            "entryMin": 2025,
+            "entryMax": 2026
+          },
+          "sourceId": "7f82031845d93ddf",
+          "coverageComplete": false,
+          "minimumGpa": 2,
+          "minimumCredits": 39,
+          "groups": [
+            {
+              "id": "required",
+              "courses": [
+                {
+                  "name": "확률의 개념 및 응용"
+                },
+                {
+                  "name": "전산통계 및 실험"
+                },
+                {
+                  "name": "수리통계 1"
+                },
+                {
+                  "name": "수리통계 2"
+                },
+                {
+                  "name": "회귀분석 및 실습"
+                }
+              ]
+            }
+          ],
+          "minimumOwnElectiveCourses": 5,
+          "forbiddenCourses": [
+            {
+              "name": "수리통계",
+              "code": "M1399.000900"
+            }
+          ],
+          "notes": [
+            "통계학과 필수와 수리과학부 지정과목을 구분해요."
+          ]
+        },
+        {
+          "id": "stat-minor-2025",
+          "types": [
+            "minor"
+          ],
+          "conditions": {
+            "entryMin": 2025,
+            "entryMax": 2026
+          },
+          "sourceId": "7f82031845d93ddf",
+          "coverageComplete": false,
+          "minimumGpa": 2,
+          "minimumCredits": 21,
+          "groups": [
+            {
+              "id": "core",
+              "courses": [
+                {
+                  "name": "확률의 개념 및 응용"
+                },
+                {
+                  "name": "전산통계 및 실험"
+                },
+                {
+                  "name": "회귀분석 및 실습"
+                }
+              ]
+            },
+            {
+              "id": "math-statistics",
+              "courses": [
+                {
+                  "name": "수리통계 1"
+                },
+                {
+                  "name": "수리통계 2"
+                }
+              ],
+              "alternativeBundles": [
+                [
+                  {
+                    "name": "수리통계",
+                    "code": "M1399.000900"
+                  }
+                ]
+              ]
+            }
+          ],
+          "forbiddenCourses": [],
+          "notes": [
+            "통계학과 필수와 수리과학부 지정과목을 구분해요."
+          ]
+        }
+      ],
+      "requiresStandardYear": false,
+      "standardYears": [],
+      "commonSourceId": "f3a0a32d9388a775",
+      "coverageComplete": false
+    },
+    {
+      "id": "snu-0581037b29ef0f19",
+      "college": "자연과학대학",
+      "department": "물리천문학부",
+      "major": "물리학전공",
+      "name": "물리천문학부(물리학전공)",
+      "historical": false,
+      "baselineRows": [
+        {
+          "college": "자연과학대학",
+          "doubleCredits": 39,
+          "minorCredits": 21
+        }
+      ],
+      "variants": [],
+      "requiresStandardYear": false,
+      "standardYears": [],
+      "commonSourceId": "f3a0a32d9388a775",
+      "coverageComplete": false
+    },
+    {
+      "id": "snu-c491ff880f3657eb",
+      "college": "자연과학대학",
+      "department": "물리천문학부",
+      "major": "천문학전공",
+      "name": "물리천문학부(천문학전공)",
+      "historical": false,
+      "baselineRows": [
+        {
+          "college": "자연과학대학",
+          "doubleCredits": 39,
+          "minorCredits": 21
+        }
+      ],
+      "variants": [],
+      "requiresStandardYear": false,
+      "standardYears": [],
+      "commonSourceId": "f3a0a32d9388a775",
+      "coverageComplete": false
+    },
+    {
+      "id": "snu-7e4d73d3a385ffb0",
+      "college": "자연과학대학",
+      "department": "화학부",
+      "major": "화학부",
+      "name": "화학부",
+      "historical": false,
+      "baselineRows": [
+        {
+          "college": "자연과학대학",
+          "doubleCredits": 39,
+          "minorCredits": 21
+        }
+      ],
+      "variants": [],
+      "requiresStandardYear": false,
+      "standardYears": [],
+      "commonSourceId": "f3a0a32d9388a775",
+      "coverageComplete": false
+    },
+    {
+      "id": "snu-8143cbe19a58ade8",
+      "college": "자연과학대학",
+      "department": "생명과학부",
+      "major": "생명과학부",
+      "name": "생명과학부",
+      "historical": false,
+      "baselineRows": [
+        {
+          "college": "자연과학대학",
+          "doubleCredits": 39,
+          "minorCredits": 21
+        }
+      ],
+      "variants": [],
+      "requiresStandardYear": false,
+      "standardYears": [],
+      "commonSourceId": "f3a0a32d9388a775",
+      "coverageComplete": false
+    },
+    {
+      "id": "snu-769d499a7411d78f",
+      "college": "자연과학대학",
+      "department": "지구환경과학부",
+      "major": "지구환경과학부",
+      "name": "지구환경과학부",
+      "historical": false,
+      "baselineRows": [
+        {
+          "college": "자연과학대학",
+          "doubleCredits": 39,
+          "minorCredits": 21
+        }
+      ],
+      "variants": [],
+      "requiresStandardYear": false,
+      "standardYears": [],
+      "commonSourceId": "f3a0a32d9388a775",
+      "coverageComplete": false
+    },
+    {
+      "id": "snu-c075b6096f34e0d2",
+      "college": "간호대학",
+      "department": "간호학과",
+      "major": "간호학과",
+      "name": "간호학과",
+      "historical": false,
+      "baselineRows": [
+        {
+          "college": "간호대학",
+          "doubleCredits": null,
+          "minorCredits": null,
+          "providedInSnapshot": false,
+          "note": "2024 통합표의 복수·부전공 미제공. 예과 별도 과정·현행 학칙·과거 적용 여부는 따로 대조하며 졸업요건 미확보와 구별"
+        }
+      ],
+      "variants": [],
+      "requiresStandardYear": false,
+      "standardYears": [],
+      "commonSourceId": "f3a0a32d9388a775",
+      "coverageComplete": false
+    },
+    {
+      "id": "snu-6c0b64be3c610dc0",
+      "college": "경영대학",
+      "department": "경영학과",
+      "major": "경영학과",
+      "name": "경영학과",
+      "historical": false,
+      "baselineRows": [
+        {
+          "college": "경영대학",
+          "doubleCredits": 39,
+          "minorCredits": 21
+        }
+      ],
+      "variants": [
+        {
+          "id": "business-double",
+          "types": [
+            "double"
+          ],
+          "conditions": {
+            "entryMin": 2020,
+            "entryMax": 2026
+          },
+          "sourceId": "0c1c601a7c352bd6",
+          "coverageComplete": false,
+          "minimumGpa": 2,
+          "minimumCredits": 39,
+          "minimumRequiredCredits": 23,
+          "minimumElectiveCredits": 16,
+          "groups": [
+            {
+              "id": "area-1",
+              "courses": [
+                {
+                  "name": "회계원리"
+                },
+                {
+                  "name": "관리회계"
+                }
+              ],
+              "minimumCount": 1,
+              "minimumCredits": 3
+            },
+            {
+              "id": "area-2",
+              "courses": [
+                {
+                  "name": "생산서비스운영",
+                  "aliases": [
+                    "생산관리"
+                  ]
+                },
+                {
+                  "name": "경영과학"
+                }
+              ],
+              "minimumCount": 1,
+              "minimumCredits": 3
+            },
+            {
+              "id": "area-3",
+              "courses": [
+                {
+                  "name": "조직행동론",
+                  "aliases": [
+                    "조직행위론"
+                  ]
+                },
+                {
+                  "name": "인사관리"
+                }
+              ],
+              "minimumCount": 1,
+              "minimumCredits": 3
+            },
+            {
+              "id": "area-4",
+              "courses": [
+                {
+                  "name": "경영정보론"
+                }
+              ],
+              "minimumCount": 1,
+              "minimumCredits": 3
+            },
+            {
+              "id": "area-5",
+              "courses": [
+                {
+                  "name": "재무관리"
+                }
+              ],
+              "minimumCount": 1,
+              "minimumCredits": 3
+            },
+            {
+              "id": "area-6",
+              "courses": [
+                {
+                  "name": "마케팅관리"
+                }
+              ],
+              "minimumCount": 1,
+              "minimumCredits": 3
+            },
+            {
+              "id": "area-7",
+              "courses": [
+                {
+                  "name": "경영전략"
+                }
+              ],
+              "minimumCount": 1,
+              "minimumCredits": 3
+            },
+            {
+              "id": "seminar",
+              "courses": [
+                {
+                  "name": "졸업 세미나",
+                  "credits": 2
+                }
+              ]
+            }
+          ],
+          "minimumEnglishCourses": 3,
+          "notes": [
+            "영역에서 초과한 과목은 전공선택으로 분류해요."
+          ]
+        },
+        {
+          "id": "business-minor",
+          "types": [
+            "minor"
+          ],
+          "conditions": {
+            "entryMin": 2020,
+            "entryMax": 2026
+          },
+          "sourceId": "0c1c601a7c352bd6",
+          "coverageComplete": false,
+          "minimumGpa": 2,
+          "minimumCredits": 21,
+          "minimumRequiredCredits": 21,
+          "minimumElectiveCredits": 0,
+          "groups": [
+            {
+              "id": "area-1",
+              "courses": [
+                {
+                  "name": "회계원리"
+                },
+                {
+                  "name": "관리회계"
+                }
+              ],
+              "minimumCount": 1,
+              "minimumCredits": 3
+            },
+            {
+              "id": "area-2",
+              "courses": [
+                {
+                  "name": "생산서비스운영",
+                  "aliases": [
+                    "생산관리"
+                  ]
+                },
+                {
+                  "name": "경영과학"
+                }
+              ],
+              "minimumCount": 1,
+              "minimumCredits": 3
+            },
+            {
+              "id": "area-3",
+              "courses": [
+                {
+                  "name": "조직행동론",
+                  "aliases": [
+                    "조직행위론"
+                  ]
+                },
+                {
+                  "name": "인사관리"
+                }
+              ],
+              "minimumCount": 1,
+              "minimumCredits": 3
+            },
+            {
+              "id": "area-4",
+              "courses": [
+                {
+                  "name": "경영정보론"
+                }
+              ],
+              "minimumCount": 1,
+              "minimumCredits": 3
+            },
+            {
+              "id": "area-5",
+              "courses": [
+                {
+                  "name": "재무관리"
+                }
+              ],
+              "minimumCount": 1,
+              "minimumCredits": 3
+            },
+            {
+              "id": "area-6",
+              "courses": [
+                {
+                  "name": "마케팅관리"
+                }
+              ],
+              "minimumCount": 1,
+              "minimumCredits": 3
+            },
+            {
+              "id": "area-7",
+              "courses": [
+                {
+                  "name": "경영전략"
+                }
+              ],
+              "minimumCount": 1,
+              "minimumCredits": 3
+            }
+          ],
+          "notes": [
+            "영역에서 초과한 과목은 전공선택으로 분류해요."
+          ]
+        }
+      ],
+      "requiresStandardYear": false,
+      "standardYears": [],
+      "commonSourceId": "f3a0a32d9388a775",
+      "coverageComplete": false
+    },
+    {
+      "id": "snu-360218b2b61a0754",
+      "college": "공과대학",
+      "department": "건설환경도시공학부",
+      "major": "건설환경도시공학부",
+      "name": "건설환경도시공학부",
+      "historical": false,
+      "baselineRows": [
+        {
+          "college": "공과대학",
+          "doubleCredits": 39,
+          "minorCredits": 21,
+          "major": "건설환경도시공학부",
+          "entryYearReference": 2020,
+          "approvalTermFrom": "2021-2",
+          "sourceConditionVerbatim": "2021학년도 2학기 다전공 선발자(2020학번)부터 적용",
+          "note": "해당 조건 이전 기준·학과별 강화 요건·기준 선택권 별도 확인"
+        }
+      ],
+      "variants": [],
+      "requiresStandardYear": false,
+      "standardYears": [],
+      "commonSourceId": "f3a0a32d9388a775",
+      "coverageComplete": false
+    },
+    {
+      "id": "snu-1784e7325fd52db6",
+      "college": "공과대학",
+      "department": "기계공학부",
+      "major": "기계공학부",
+      "name": "기계공학부",
+      "historical": false,
+      "baselineRows": [
+        {
+          "college": "공과대학",
+          "doubleCredits": 39,
+          "minorCredits": 21,
+          "major": "기계공학부",
+          "entryYearReference": 2020,
+          "approvalTermFrom": "2021-2",
+          "sourceConditionVerbatim": "2021학년도 2학기 다전공 선발자(2020학번)부터 적용",
+          "note": "해당 조건 이전 기준·학과별 강화 요건·기준 선택권 별도 확인"
+        }
+      ],
+      "variants": [
+        {
+          "id": "me-double-2020",
+          "types": [
+            "double"
+          ],
+          "conditions": {
+            "entryMin": 2020,
+            "entryMax": 2022
+          },
+          "sourceId": "156dab41ef548b23",
+          "coverageComplete": false,
+          "minimumGpa": 2,
+          "minimumCredits": 39,
+          "minimumRequiredCredits": 36,
+          "minimumElectiveCredits": 3,
+          "groups": [
+            {
+              "id": "required",
+              "courses": [
+                {
+                  "name": "창의공학설계",
+                  "credits": 3
+                },
+                {
+                  "name": "고체역학"
+                },
+                {
+                  "name": "열역학"
+                },
+                {
+                  "name": "동역학"
+                },
+                {
+                  "name": "유체역학"
+                },
+                {
+                  "name": "기계제품설계"
+                },
+                {
+                  "name": "기계공학실험"
+                },
+                {
+                  "name": "메카트로닉스"
+                },
+                {
+                  "name": "기계시스템 모델링 및 제어",
+                  "aliases": [
+                    "기계시스템모델링및제어"
+                  ]
+                },
+                {
+                  "name": "재료와 제조공정"
+                },
+                {
+                  "name": "열전달"
+                }
+              ]
+            },
+            {
+              "id": "thesis-course",
+              "courses": [
+                {
+                  "name": "기계시스템설계 1"
+                },
+                {
+                  "name": "기계시스템설계 2"
+                }
+              ],
+              "minimumCount": 1
+            }
+          ],
+          "notes": [
+            "논문교과목 3학점은 필수 구성에 포함해 한 번만 합산해요."
+          ]
+        },
+        {
+          "id": "me-minor-2020",
+          "types": [
+            "minor"
+          ],
+          "conditions": {
+            "entryMin": 2020,
+            "entryMax": 2022
+          },
+          "sourceId": "156dab41ef548b23",
+          "coverageComplete": false,
+          "minimumGpa": 2,
+          "minimumCredits": 21,
+          "minimumRequiredCredits": 21,
+          "minimumElectiveCredits": 0,
+          "groups": [
+            {
+              "id": "required",
+              "courses": [
+                {
+                  "name": "고체역학"
+                },
+                {
+                  "name": "열역학"
+                },
+                {
+                  "name": "동역학"
+                },
+                {
+                  "name": "유체역학"
+                }
+              ]
+            },
+            {
+              "id": "third-year-choice",
+              "courses": [
+                {
+                  "name": "기계제품설계"
+                },
+                {
+                  "name": "기계공학실험"
+                },
+                {
+                  "name": "메카트로닉스"
+                },
+                {
+                  "name": "기계시스템 모델링 및 제어",
+                  "aliases": [
+                    "기계시스템모델링및제어"
+                  ]
+                },
+                {
+                  "name": "재료와 제조공정"
+                },
+                {
+                  "name": "열전달"
+                }
+              ],
+              "minimumCredits": 9,
+              "minimumCount": 3
+            }
+          ]
+        },
+        {
+          "id": "me-double-2023",
+          "types": [
+            "double"
+          ],
+          "conditions": {
+            "entryMin": 2023,
+            "entryMax": 2026
+          },
+          "sourceId": "f3488900bfbeb0e8",
+          "coverageComplete": false,
+          "minimumGpa": 2,
+          "minimumCredits": 39,
+          "minimumRequiredCredits": 21,
+          "minimumElectiveCredits": 18,
+          "groups": [
+            {
+              "id": "required",
+              "courses": [
+                {
+                  "name": "기계시스템 설계와 로봇 프로그래밍의 기초",
+                  "credits": 3
+                },
+                {
+                  "name": "고체역학"
+                },
+                {
+                  "name": "열역학"
+                },
+                {
+                  "name": "동역학"
+                },
+                {
+                  "name": "유체역학"
+                },
+                {
+                  "name": "기계공학실험"
+                }
+              ]
+            },
+            {
+              "id": "thesis-course",
+              "courses": [
+                {
+                  "name": "기계시스템설계 1"
+                },
+                {
+                  "name": "기계시스템설계 2"
+                }
+              ],
+              "minimumCount": 1
+            }
+          ],
+          "notes": [
+            "논문교과목 3학점은 필수 구성에 포함해 한 번만 합산해요."
+          ]
+        },
+        {
+          "id": "me-minor-2023",
+          "types": [
+            "minor"
+          ],
+          "conditions": {
+            "entryMin": 2023,
+            "entryMax": 2026
+          },
+          "sourceId": "f3488900bfbeb0e8",
+          "coverageComplete": false,
+          "minimumGpa": 2,
+          "minimumCredits": 21,
+          "minimumRequiredCredits": 12,
+          "minimumElectiveCredits": 9,
+          "groups": [
+            {
+              "id": "required",
+              "courses": [
+                {
+                  "name": "고체역학"
+                },
+                {
+                  "name": "열역학"
+                },
+                {
+                  "name": "동역학"
+                },
+                {
+                  "name": "유체역학"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "requiresStandardYear": false,
+      "standardYears": [],
+      "commonSourceId": "f3a0a32d9388a775",
+      "coverageComplete": false
+    },
+    {
+      "id": "snu-9e73f0a5fb2c7512",
+      "college": "공과대학",
+      "department": "항공우주공학과",
+      "major": "항공우주공학과",
+      "name": "항공우주공학과",
+      "historical": false,
+      "baselineRows": [
+        {
+          "college": "공과대학",
+          "doubleCredits": 39,
+          "minorCredits": 21,
+          "major": "항공우주공학과",
+          "entryYearReference": 2020,
+          "approvalTermFrom": "2021-2",
+          "sourceConditionVerbatim": "2021학년도 2학기 다전공 선발자(2020학번)부터 적용",
+          "note": "해당 조건 이전 기준·학과별 강화 요건·기준 선택권 별도 확인"
+        }
+      ],
+      "variants": [
+        {
+          "id": "aero-double-0",
+          "types": [
+            "double"
+          ],
+          "conditions": {
+            "entryMin": 2020,
+            "entryMax": 2020,
+            "approvalBefore": "2026-1"
+          },
+          "sourceId": "1cde41bceed18ff0",
+          "coverageComplete": false,
+          "minimumGpa": 2,
+          "minimumCredits": 39,
+          "minimumRequiredCredits": 37,
+          "minimumElectiveCredits": 2,
+          "groups": [
+            {
+              "id": "required",
+              "courses": [
+                {
+                  "name": "항공우주공학입문",
+                  "aliases": [
+                    "우주항공공학입문"
+                  ]
+                },
+                {
+                  "name": "항공우주 고체역학 1",
+                  "aliases": [
+                    "우주항공 고체역학 1"
+                  ]
+                },
+                {
+                  "name": "항공우주혁신설계입문",
+                  "aliases": [
+                    "우주항공혁신설계입문"
+                  ]
+                },
+                {
+                  "name": "항공역학",
+                  "aliases": [
+                    "항공우주 항공역학"
+                  ]
+                },
+                {
+                  "name": "항공우주열역학",
+                  "aliases": [
+                    "우주항공열역학"
+                  ]
+                },
+                {
+                  "name": "운동체역학"
+                },
+                {
+                  "name": "압축성유체역학"
+                },
+                {
+                  "name": "제트추진"
+                },
+                {
+                  "name": "비행체제어원리"
+                },
+                {
+                  "name": "항공기구조역학"
+                },
+                {
+                  "name": "항공우주공학실험 1",
+                  "aliases": [
+                    "우주항공공학실험 1",
+                    "우주항공공학실험 1"
+                  ]
+                },
+                {
+                  "name": "항공우주공학실험 2",
+                  "aliases": [
+                    "우주항공공학실험 2",
+                    "우주항공공학실험 2"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "engineering-intro",
+              "courses": [
+                {
+                  "name": "산업공학개론"
+                },
+                {
+                  "name": "전기·정보공학개론"
+                },
+                {
+                  "name": "재료공학개론"
+                },
+                {
+                  "name": "화학생물공학개론"
+                },
+                {
+                  "name": "IoT·인공지능·빅데이터 개론 및 실습"
+                }
+              ],
+              "minimumCount": 1,
+              "minimumCredits": 3,
+              "crossDepartment": true
+            }
+          ],
+          "notes": [
+            "동일·대체과목은 학과 인정 범위를 확인해 주세요."
+          ]
+        },
+        {
+          "id": "aero-minor-0",
+          "types": [
+            "minor"
+          ],
+          "conditions": {
+            "entryMin": 2020,
+            "entryMax": 2020,
+            "approvalBefore": "2026-1"
+          },
+          "sourceId": "1cde41bceed18ff0",
+          "coverageComplete": false,
+          "minimumGpa": 2,
+          "minimumCredits": 21,
+          "minimumRequiredCredits": 18,
+          "minimumElectiveCredits": 3,
+          "groups": [
+            {
+              "id": "required",
+              "courses": [
+                {
+                  "name": "항공우주공학입문",
+                  "aliases": [
+                    "우주항공공학입문"
+                  ]
+                },
+                {
+                  "name": "항공우주 고체역학 1",
+                  "aliases": [
+                    "우주항공 고체역학 1"
+                  ]
+                },
+                {
+                  "name": "항공역학",
+                  "aliases": [
+                    "항공우주 항공역학"
+                  ]
+                },
+                {
+                  "name": "항공우주열역학",
+                  "aliases": [
+                    "우주항공열역학"
+                  ]
+                },
+                {
+                  "name": "운동체역학"
+                }
+              ]
+            },
+            {
+              "id": "engineering-intro",
+              "courses": [
+                {
+                  "name": "산업공학개론"
+                },
+                {
+                  "name": "전기·정보공학개론"
+                },
+                {
+                  "name": "재료공학개론"
+                },
+                {
+                  "name": "화학생물공학개론"
+                },
+                {
+                  "name": "IoT·인공지능·빅데이터 개론 및 실습"
+                }
+              ],
+              "minimumCount": 1,
+              "minimumCredits": 3,
+              "crossDepartment": true
+            }
+          ],
+          "notes": [
+            "동일·대체과목은 학과 인정 범위를 확인해 주세요."
+          ]
+        },
+        {
+          "id": "aero-double-1",
+          "types": [
+            "double"
+          ],
+          "conditions": {
+            "entryMin": 2020,
+            "entryMax": 2020,
+            "approvalFrom": "2026-1"
+          },
+          "sourceId": "da1334162e4d76ab",
+          "coverageComplete": false,
+          "minimumGpa": 2,
+          "minimumCredits": 39,
+          "minimumRequiredCredits": 37,
+          "minimumElectiveCredits": 2,
+          "groups": [
+            {
+              "id": "required",
+              "courses": [
+                {
+                  "name": "항공우주공학입문",
+                  "aliases": [
+                    "우주항공공학입문"
+                  ]
+                },
+                {
+                  "name": "항공우주 고체역학 1",
+                  "aliases": [
+                    "우주항공 고체역학 1"
+                  ]
+                },
+                {
+                  "name": "항공우주혁신설계입문",
+                  "aliases": [
+                    "우주항공혁신설계입문"
+                  ]
+                },
+                {
+                  "name": "항공역학",
+                  "aliases": [
+                    "항공우주 항공역학"
+                  ]
+                },
+                {
+                  "name": "항공우주열역학",
+                  "aliases": [
+                    "우주항공열역학"
+                  ]
+                },
+                {
+                  "name": "운동체역학"
+                },
+                {
+                  "name": "압축성유체역학"
+                },
+                {
+                  "name": "제트추진"
+                },
+                {
+                  "name": "비행체제어원리"
+                },
+                {
+                  "name": "항공기구조역학"
+                },
+                {
+                  "name": "항공우주공학실험 1",
+                  "aliases": [
+                    "우주항공공학실험 1",
+                    "우주항공공학실험 1"
+                  ]
+                },
+                {
+                  "name": "항공우주공학실험 2",
+                  "aliases": [
+                    "우주항공공학실험 2",
+                    "우주항공공학실험 2"
+                  ]
+                },
+                {
+                  "name": "항공우주 통합 시스템 설계 및 제작 1",
+                  "aliases": [
+                    "우주항공 통합 시스템 설계 및 제작 1"
+                  ]
+                },
+                {
+                  "name": "항공우주 통합 시스템 설계 및 제작 2",
+                  "aliases": [
+                    "우주항공 통합 시스템 설계 및 제작 2"
+                  ]
+                }
+              ]
+            }
+          ],
+          "notes": [
+            "동일·대체과목은 학과 인정 범위를 확인해 주세요."
+          ]
+        },
+        {
+          "id": "aero-minor-1",
+          "types": [
+            "minor"
+          ],
+          "conditions": {
+            "entryMin": 2020,
+            "entryMax": 2020,
+            "approvalFrom": "2026-1"
+          },
+          "sourceId": "da1334162e4d76ab",
+          "coverageComplete": false,
+          "minimumGpa": 2,
+          "minimumCredits": 21,
+          "minimumRequiredCredits": 19,
+          "minimumElectiveCredits": 2,
+          "groups": [
+            {
+              "id": "required",
+              "courses": [
+                {
+                  "name": "항공우주공학입문",
+                  "aliases": [
+                    "우주항공공학입문"
+                  ]
+                },
+                {
+                  "name": "항공우주 고체역학 1",
+                  "aliases": [
+                    "우주항공 고체역학 1"
+                  ]
+                },
+                {
+                  "name": "항공역학",
+                  "aliases": [
+                    "항공우주 항공역학"
+                  ]
+                },
+                {
+                  "name": "항공우주열역학",
+                  "aliases": [
+                    "우주항공열역학"
+                  ]
+                },
+                {
+                  "name": "운동체역학"
+                },
+                {
+                  "name": "항공우주공학실험 1",
+                  "aliases": [
+                    "우주항공공학실험 1",
+                    "우주항공공학실험 1"
+                  ]
+                },
+                {
+                  "name": "항공우주공학실험 2",
+                  "aliases": [
+                    "우주항공공학실험 2",
+                    "우주항공공학실험 2"
+                  ]
+                }
+              ]
+            }
+          ],
+          "notes": [
+            "동일·대체과목은 학과 인정 범위를 확인해 주세요."
+          ]
+        },
+        {
+          "id": "aero-double-2",
+          "types": [
+            "double"
+          ],
+          "conditions": {
+            "entryMin": 2021,
+            "entryMax": 2026,
+            "approvalBefore": "2025-1"
+          },
+          "sourceId": "46a3bf8b08bc8fde",
+          "coverageComplete": false,
+          "minimumGpa": 2,
+          "minimumCredits": 39,
+          "minimumRequiredCredits": 37,
+          "minimumElectiveCredits": 2,
+          "groups": [
+            {
+              "id": "required",
+              "courses": [
+                {
+                  "name": "항공우주공학입문",
+                  "aliases": [
+                    "우주항공공학입문"
+                  ]
+                },
+                {
+                  "name": "항공우주 고체역학 1",
+                  "aliases": [
+                    "우주항공 고체역학 1"
+                  ]
+                },
+                {
+                  "name": "항공우주혁신설계입문",
+                  "aliases": [
+                    "우주항공혁신설계입문"
+                  ]
+                },
+                {
+                  "name": "항공역학",
+                  "aliases": [
+                    "항공우주 항공역학"
+                  ]
+                },
+                {
+                  "name": "항공우주열역학",
+                  "aliases": [
+                    "우주항공열역학"
+                  ]
+                },
+                {
+                  "name": "운동체역학"
+                },
+                {
+                  "name": "압축성유체역학"
+                },
+                {
+                  "name": "제트추진"
+                },
+                {
+                  "name": "비행체제어원리"
+                },
+                {
+                  "name": "항공기구조역학"
+                },
+                {
+                  "name": "항공우주공학실험 1",
+                  "aliases": [
+                    "우주항공공학실험 1",
+                    "우주항공공학실험 1"
+                  ]
+                },
+                {
+                  "name": "항공우주공학실험 2",
+                  "aliases": [
+                    "우주항공공학실험 2",
+                    "우주항공공학실험 2"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "engineering-intro",
+              "courses": [
+                {
+                  "name": "산업공학개론"
+                },
+                {
+                  "name": "전기·정보공학개론"
+                },
+                {
+                  "name": "재료공학개론"
+                },
+                {
+                  "name": "화학생물공학개론"
+                },
+                {
+                  "name": "IoT·인공지능·빅데이터 개론 및 실습"
+                }
+              ],
+              "minimumCount": 1,
+              "minimumCredits": 3,
+              "crossDepartment": true
+            }
+          ],
+          "notes": [
+            "동일·대체과목은 학과 인정 범위를 확인해 주세요."
+          ]
+        },
+        {
+          "id": "aero-minor-2",
+          "types": [
+            "minor"
+          ],
+          "conditions": {
+            "entryMin": 2021,
+            "entryMax": 2026,
+            "approvalBefore": "2025-1"
+          },
+          "sourceId": "46a3bf8b08bc8fde",
+          "coverageComplete": false,
+          "minimumGpa": 2,
+          "minimumCredits": 21,
+          "minimumRequiredCredits": 18,
+          "minimumElectiveCredits": 3,
+          "groups": [
+            {
+              "id": "required",
+              "courses": [
+                {
+                  "name": "항공우주공학입문",
+                  "aliases": [
+                    "우주항공공학입문"
+                  ]
+                },
+                {
+                  "name": "항공우주 고체역학 1",
+                  "aliases": [
+                    "우주항공 고체역학 1"
+                  ]
+                },
+                {
+                  "name": "항공역학",
+                  "aliases": [
+                    "항공우주 항공역학"
+                  ]
+                },
+                {
+                  "name": "항공우주열역학",
+                  "aliases": [
+                    "우주항공열역학"
+                  ]
+                },
+                {
+                  "name": "운동체역학"
+                }
+              ]
+            },
+            {
+              "id": "engineering-intro",
+              "courses": [
+                {
+                  "name": "산업공학개론"
+                },
+                {
+                  "name": "전기·정보공학개론"
+                },
+                {
+                  "name": "재료공학개론"
+                },
+                {
+                  "name": "화학생물공학개론"
+                },
+                {
+                  "name": "IoT·인공지능·빅데이터 개론 및 실습"
+                }
+              ],
+              "minimumCount": 1,
+              "minimumCredits": 3,
+              "crossDepartment": true
+            }
+          ],
+          "notes": [
+            "동일·대체과목은 학과 인정 범위를 확인해 주세요."
+          ]
+        },
+        {
+          "id": "aero-double-3",
+          "types": [
+            "double"
+          ],
+          "conditions": {
+            "entryMin": 2021,
+            "entryMax": 2026,
+            "approvalFrom": "2025-1"
+          },
+          "sourceId": "bbe517741f999dd3",
+          "coverageComplete": false,
+          "minimumGpa": 2,
+          "minimumCredits": 39,
+          "minimumRequiredCredits": 37,
+          "minimumElectiveCredits": 2,
+          "groups": [
+            {
+              "id": "required",
+              "courses": [
+                {
+                  "name": "항공우주공학입문",
+                  "aliases": [
+                    "우주항공공학입문"
+                  ]
+                },
+                {
+                  "name": "항공우주 고체역학 1",
+                  "aliases": [
+                    "우주항공 고체역학 1"
+                  ]
+                },
+                {
+                  "name": "항공우주혁신설계입문",
+                  "aliases": [
+                    "우주항공혁신설계입문"
+                  ]
+                },
+                {
+                  "name": "항공역학",
+                  "aliases": [
+                    "항공우주 항공역학"
+                  ]
+                },
+                {
+                  "name": "항공우주열역학",
+                  "aliases": [
+                    "우주항공열역학"
+                  ]
+                },
+                {
+                  "name": "운동체역학"
+                },
+                {
+                  "name": "압축성유체역학"
+                },
+                {
+                  "name": "제트추진"
+                },
+                {
+                  "name": "비행체제어원리"
+                },
+                {
+                  "name": "항공기구조역학"
+                },
+                {
+                  "name": "항공우주공학실험 1",
+                  "aliases": [
+                    "우주항공공학실험 1",
+                    "우주항공공학실험 1"
+                  ]
+                },
+                {
+                  "name": "항공우주공학실험 2",
+                  "aliases": [
+                    "우주항공공학실험 2",
+                    "우주항공공학실험 2"
+                  ]
+                },
+                {
+                  "name": "항공우주 통합 시스템 설계 및 제작 1",
+                  "aliases": [
+                    "우주항공 통합 시스템 설계 및 제작 1"
+                  ]
+                },
+                {
+                  "name": "항공우주 통합 시스템 설계 및 제작 2",
+                  "aliases": [
+                    "우주항공 통합 시스템 설계 및 제작 2"
+                  ]
+                }
+              ]
+            }
+          ],
+          "notes": [
+            "동일·대체과목은 학과 인정 범위를 확인해 주세요."
+          ]
+        },
+        {
+          "id": "aero-minor-3",
+          "types": [
+            "minor"
+          ],
+          "conditions": {
+            "entryMin": 2021,
+            "entryMax": 2026,
+            "approvalFrom": "2025-1"
+          },
+          "sourceId": "bbe517741f999dd3",
+          "coverageComplete": false,
+          "minimumGpa": 2,
+          "minimumCredits": 21,
+          "minimumRequiredCredits": 19,
+          "minimumElectiveCredits": 2,
+          "groups": [
+            {
+              "id": "required",
+              "courses": [
+                {
+                  "name": "항공우주공학입문",
+                  "aliases": [
+                    "우주항공공학입문"
+                  ]
+                },
+                {
+                  "name": "항공우주 고체역학 1",
+                  "aliases": [
+                    "우주항공 고체역학 1"
+                  ]
+                },
+                {
+                  "name": "항공역학",
+                  "aliases": [
+                    "항공우주 항공역학"
+                  ]
+                },
+                {
+                  "name": "항공우주열역학",
+                  "aliases": [
+                    "우주항공열역학"
+                  ]
+                },
+                {
+                  "name": "운동체역학"
+                },
+                {
+                  "name": "항공우주공학실험 1",
+                  "aliases": [
+                    "우주항공공학실험 1",
+                    "우주항공공학실험 1"
+                  ]
+                },
+                {
+                  "name": "항공우주공학실험 2",
+                  "aliases": [
+                    "우주항공공학실험 2",
+                    "우주항공공학실험 2"
+                  ]
+                }
+              ]
+            }
+          ],
+          "notes": [
+            "동일·대체과목은 학과 인정 범위를 확인해 주세요."
+          ]
+        }
+      ],
+      "requiresStandardYear": false,
+      "standardYears": [],
+      "commonSourceId": "f3a0a32d9388a775",
+      "coverageComplete": false
+    },
+    {
+      "id": "snu-3b27aeb5c0fb8810",
+      "college": "공과대학",
+      "department": "재료공학부",
+      "major": "재료공학부",
+      "name": "재료공학부",
+      "historical": false,
+      "baselineRows": [
+        {
+          "college": "공과대학",
+          "doubleCredits": 48,
+          "minorCredits": 21,
+          "major": "재료공학부",
+          "entryYearReference": 2020,
+          "approvalTermFrom": "2021-2",
+          "sourceConditionVerbatim": "2021학년도 2학기 다전공 선발자(2020학번)부터 적용",
+          "note": "해당 조건 이전 기준·학과별 강화 요건·기준 선택권 별도 확인"
+        }
+      ],
+      "variants": [],
+      "requiresStandardYear": false,
+      "standardYears": [],
+      "commonSourceId": "f3a0a32d9388a775",
+      "coverageComplete": false
+    },
+    {
+      "id": "snu-be65735f96259a53",
+      "college": "공과대학",
+      "department": "전기·정보공학부",
+      "major": "전기·정보공학부",
+      "name": "전기·정보공학부",
+      "historical": false,
+      "baselineRows": [
+        {
+          "college": "공과대학",
+          "doubleCredits": 42,
+          "minorCredits": 24,
+          "major": "전기·정보공학부",
+          "entryYearReference": 2020,
+          "approvalTermFrom": "2021-2",
+          "sourceConditionVerbatim": "2021학년도 2학기 다전공 선발자(2020학번)부터 적용",
+          "note": "해당 조건 이전 기준·학과별 강화 요건·기준 선택권 별도 확인"
+        }
+      ],
+      "variants": [],
+      "requiresStandardYear": false,
+      "standardYears": [],
+      "commonSourceId": "f3a0a32d9388a775",
+      "coverageComplete": false
+    },
+    {
+      "id": "snu-54de25645229867e",
+      "college": "공과대학",
+      "department": "컴퓨터공학부",
+      "major": "컴퓨터공학부",
+      "name": "컴퓨터공학부",
+      "historical": false,
+      "baselineRows": [
+        {
+          "college": "공과대학",
+          "doubleCredits": 39,
+          "minorCredits": 21,
+          "major": "컴퓨터공학부",
+          "entryYearReference": 2020,
+          "approvalTermFrom": "2021-2",
+          "sourceConditionVerbatim": "2021학년도 2학기 다전공 선발자(2020학번)부터 적용",
+          "note": "해당 조건 이전 기준·학과별 강화 요건·기준 선택권 별도 확인"
+        }
+      ],
+      "variants": [
+        {
+          "id": "cse-double-2020",
+          "types": [
+            "double"
+          ],
+          "conditions": {
+            "standardYears": [
+              2020
+            ]
+          },
+          "sourceId": "fab09be783191c46",
+          "coverageComplete": false,
+          "minimumGpa": 2,
+          "minimumCredits": 39,
+          "minimumRequiredCredits": 28,
+          "minimumElectiveCredits": 11,
+          "groups": [
+            {
+              "id": "required",
+              "courses": [
+                {
+                  "name": "이산수학",
+                  "credits": 3
+                },
+                {
+                  "name": "논리설계",
+                  "credits": 4
+                },
+                {
+                  "name": "컴퓨터프로그래밍",
+                  "credits": 4
+                },
+                {
+                  "name": "전기전자회로",
+                  "credits": 3
+                },
+                {
+                  "name": "자료구조",
+                  "credits": 4
+                },
+                {
+                  "name": "컴퓨터구조",
+                  "credits": 3
+                },
+                {
+                  "name": "시스템프로그래밍",
+                  "credits": 4
+                },
+                {
+                  "name": "알고리즘",
+                  "credits": 3
+                }
+              ]
+            }
+          ],
+          "milestones": [
+            {
+              "id": "thesis",
+              "label": "졸업논문·졸업과제"
+            }
+          ]
+        },
+        {
+          "id": "cse-double-2021",
+          "types": [
+            "double"
+          ],
+          "conditions": {
+            "standardYears": [
+              2021,
+              2022,
+              2023
+            ]
+          },
+          "sourceId": "fab09be783191c46",
+          "coverageComplete": false,
+          "minimumGpa": 2,
+          "minimumCredits": 39,
+          "minimumRequiredCredits": 26,
+          "minimumElectiveCredits": 13,
+          "groups": [
+            {
+              "id": "required",
+              "courses": [
+                {
+                  "name": "이산수학",
+                  "credits": 3
+                },
+                {
+                  "name": "논리설계",
+                  "credits": 4
+                },
+                {
+                  "name": "컴퓨터프로그래밍",
+                  "credits": 4
+                },
+                {
+                  "name": "전기전자회로",
+                  "credits": 3
+                },
+                {
+                  "name": "자료구조",
+                  "credits": 3
+                },
+                {
+                  "name": "컴퓨터구조",
+                  "credits": 3
+                },
+                {
+                  "name": "시스템프로그래밍",
+                  "credits": 3
+                },
+                {
+                  "name": "알고리즘",
+                  "credits": 3
+                }
+              ]
+            }
+          ],
+          "milestones": [
+            {
+              "id": "thesis",
+              "label": "졸업논문·졸업과제"
+            }
+          ]
+        },
+        {
+          "id": "cse-double-2024",
+          "types": [
+            "double"
+          ],
+          "conditions": {
+            "standardYears": [
+              2024
+            ]
+          },
+          "sourceId": "fab09be783191c46",
+          "coverageComplete": false,
+          "minimumGpa": 2,
+          "minimumCredits": 39,
+          "minimumRequiredCredits": 24,
+          "minimumElectiveCredits": 15,
+          "groups": [
+            {
+              "id": "required",
+              "courses": [
+                {
+                  "name": "이산수학",
+                  "credits": 3
+                },
+                {
+                  "name": "논리설계",
+                  "credits": 4
+                },
+                {
+                  "name": "컴퓨터프로그래밍",
+                  "credits": 4
+                },
+                {
+                  "name": "자료구조",
+                  "credits": 3
+                },
+                {
+                  "name": "컴퓨터구조",
+                  "credits": 3
+                },
+                {
+                  "name": "시스템프로그래밍",
+                  "credits": 4
+                },
+                {
+                  "name": "알고리즘",
+                  "credits": 3
+                }
+              ]
+            }
+          ],
+          "milestones": [
+            {
+              "id": "thesis",
+              "label": "졸업논문·졸업과제"
+            }
+          ]
+        },
+        {
+          "id": "cse-double-2025",
+          "types": [
+            "double"
+          ],
+          "conditions": {
+            "standardYears": [
+              2025,
+              2026
+            ]
+          },
+          "sourceId": "fab09be783191c46",
+          "coverageComplete": false,
+          "minimumGpa": 2,
+          "minimumCredits": 39,
+          "minimumRequiredCredits": 21,
+          "minimumElectiveCredits": 18,
+          "groups": [
+            {
+              "id": "required",
+              "courses": [
+                {
+                  "name": "이산수학",
+                  "credits": 3
+                },
+                {
+                  "name": "논리설계",
+                  "credits": 3
+                },
+                {
+                  "name": "컴퓨터프로그래밍",
+                  "credits": 3
+                },
+                {
+                  "name": "자료구조",
+                  "credits": 3
+                },
+                {
+                  "name": "컴퓨터구조",
+                  "credits": 3
+                },
+                {
+                  "name": "시스템프로그래밍",
+                  "credits": 3
+                },
+                {
+                  "name": "알고리즘",
+                  "credits": 3
+                }
+              ]
+            }
+          ],
+          "milestones": [
+            {
+              "id": "thesis",
+              "label": "졸업논문·졸업과제"
+            }
+          ]
+        },
+        {
+          "id": "cse-minor-2020",
+          "types": [
+            "minor"
+          ],
+          "conditions": {
+            "standardYears": [
+              2020,
+              2021,
+              2022,
+              2023
+            ]
+          },
+          "sourceId": "ad667cf8dca98854",
+          "coverageComplete": false,
+          "minimumGpa": 2,
+          "minimumCredits": 21,
+          "minimumRequiredCredits": null,
+          "minimumElectiveCredits": null,
+          "groups": [
+            {
+              "id": "required",
+              "courses": [
+                {
+                  "name": "자료구조"
+                },
+                {
+                  "name": "컴퓨터구조"
+                },
+                {
+                  "name": "시스템프로그래밍"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cse-minor-2024",
+          "types": [
+            "minor"
+          ],
+          "conditions": {
+            "standardYears": [
+              2024
+            ]
+          },
+          "sourceId": "ad667cf8dca98854",
+          "coverageComplete": false,
+          "minimumGpa": 2,
+          "minimumCredits": 21,
+          "minimumRequiredCredits": 9,
+          "minimumElectiveCredits": null,
+          "groups": [
+            {
+              "id": "required",
+              "courses": [
+                {
+                  "name": "자료구조"
+                },
+                {
+                  "name": "컴퓨터구조"
+                },
+                {
+                  "name": "시스템프로그래밍"
+                },
+                {
+                  "name": "알고리즘"
+                }
+              ],
+              "minimumCount": 3,
+              "minimumCredits": 9
+            }
+          ]
+        },
+        {
+          "id": "cse-minor-2025",
+          "types": [
+            "minor"
+          ],
+          "conditions": {
+            "standardYears": [
+              2025,
+              2026
+            ]
+          },
+          "sourceId": "ad667cf8dca98854",
+          "coverageComplete": false,
+          "minimumGpa": 2,
+          "minimumCredits": 21,
+          "minimumRequiredCredits": 9,
+          "minimumElectiveCredits": null,
+          "groups": [
+            {
+              "id": "required",
+              "courses": [
+                {
+                  "name": "자료구조"
+                },
+                {
+                  "name": "컴퓨터구조"
+                },
+                {
+                  "name": "시스템프로그래밍"
+                },
+                {
+                  "name": "알고리즘"
+                }
+              ],
+              "minimumCount": 3,
+              "minimumCredits": 9
+            }
+          ]
+        }
+      ],
+      "requiresStandardYear": true,
+      "standardYears": [
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "commonSourceId": "f3a0a32d9388a775",
+      "coverageComplete": false
+    },
+    {
+      "id": "snu-4fe0746ffbbf66b8",
+      "college": "공과대학",
+      "department": "화학생물공학부",
+      "major": "화학생물공학부",
+      "name": "화학생물공학부",
+      "historical": false,
+      "baselineRows": [
+        {
+          "college": "공과대학",
+          "doubleCredits": 42,
+          "minorCredits": 24,
+          "major": "화학생물공학부",
+          "entryYearReference": 2024,
+          "approvalTermFrom": "2025-2",
+          "sourceConditionVerbatim": "2025학년도 2학기 다전공 선발자(2024학번)부터 적용",
+          "previousSnapshotDoubleCredits": 39,
+          "previousSnapshotMinorCredits": 24
+        }
+      ],
+      "variants": [],
+      "requiresStandardYear": false,
+      "standardYears": [],
+      "commonSourceId": "f3a0a32d9388a775",
+      "coverageComplete": false
+    },
+    {
+      "id": "snu-5811e0c6b0ca37df",
+      "college": "공과대학",
+      "department": "산업공학과",
+      "major": "산업공학과",
+      "name": "산업공학과",
+      "historical": false,
+      "baselineRows": [
+        {
+          "college": "공과대학",
+          "doubleCredits": 39,
+          "minorCredits": 21,
+          "major": "산업공학과",
+          "entryYearReference": 2020,
+          "approvalTermFrom": "2021-2",
+          "sourceConditionVerbatim": "2021학년도 2학기 다전공 선발자(2020학번)부터 적용",
+          "note": "해당 조건 이전 기준·학과별 강화 요건·기준 선택권 별도 확인"
+        }
+      ],
+      "variants": [],
+      "requiresStandardYear": false,
+      "standardYears": [],
+      "commonSourceId": "f3a0a32d9388a775",
+      "coverageComplete": false
+    },
+    {
+      "id": "snu-4e30b6919383858a",
+      "college": "공과대학",
+      "department": "에너지자원공학과",
+      "major": "에너지자원공학과",
+      "name": "에너지자원공학과",
+      "historical": false,
+      "baselineRows": [
+        {
+          "college": "공과대학",
+          "doubleCredits": 39,
+          "minorCredits": 21,
+          "major": "에너지자원공학과",
+          "entryYearReference": 2020,
+          "approvalTermFrom": "2021-2",
+          "sourceConditionVerbatim": "2021학년도 2학기 다전공 선발자(2020학번)부터 적용",
+          "note": "해당 조건 이전 기준·학과별 강화 요건·기준 선택권 별도 확인"
+        }
+      ],
+      "variants": [],
+      "requiresStandardYear": false,
+      "standardYears": [],
+      "commonSourceId": "f3a0a32d9388a775",
+      "coverageComplete": false
+    },
+    {
+      "id": "snu-ea47fafc466b3e46",
+      "college": "공과대학",
+      "department": "원자핵공학과",
+      "major": "원자핵공학과",
+      "name": "원자핵공학과",
+      "historical": false,
+      "baselineRows": [
+        {
+          "college": "공과대학",
+          "doubleCredits": 39,
+          "minorCredits": 21,
+          "major": "원자핵공학과",
+          "entryYearReference": 2020,
+          "approvalTermFrom": "2021-2",
+          "sourceConditionVerbatim": "2021학년도 2학기 다전공 선발자(2020학번)부터 적용",
+          "note": "해당 조건 이전 기준·학과별 강화 요건·기준 선택권 별도 확인"
+        }
+      ],
+      "variants": [],
+      "requiresStandardYear": false,
+      "standardYears": [],
+      "commonSourceId": "f3a0a32d9388a775",
+      "coverageComplete": false
+    },
+    {
+      "id": "snu-86482da705a5ee41",
+      "college": "공과대학",
+      "department": "조선해양공학과",
+      "major": "조선해양공학과",
+      "name": "조선해양공학과",
+      "historical": false,
+      "baselineRows": [
+        {
+          "college": "공과대학",
+          "doubleCredits": 39,
+          "minorCredits": 21,
+          "major": "조선해양공학과",
+          "entryYearReference": 2020,
+          "approvalTermFrom": "2021-2",
+          "sourceConditionVerbatim": "2021학년도 2학기 다전공 선발자(2020학번)부터 적용",
+          "note": "해당 조건 이전 기준·학과별 강화 요건·기준 선택권 별도 확인"
+        }
+      ],
+      "variants": [],
+      "requiresStandardYear": false,
+      "standardYears": [],
+      "commonSourceId": "f3a0a32d9388a775",
+      "coverageComplete": false
+    },
+    {
+      "id": "snu-9b716fb6660baa64",
+      "college": "농업생명과학대학",
+      "department": "스마트시스템과학과",
+      "major": "스마트시스템과학과",
+      "name": "스마트시스템과학과",
+      "historical": false,
+      "baselineRows": [
+        {
+          "college": "농업생명과학대학",
+          "doubleCredits": 48,
+          "minorCredits": 24,
+          "scope": "표의 예외 전공 외"
+        }
+      ],
+      "variants": [],
+      "requiresStandardYear": false,
+      "standardYears": [],
+      "commonSourceId": "f3a0a32d9388a775",
+      "coverageComplete": false
+    },
+    {
+      "id": "snu-dd077264ef8a9b53",
+      "college": "미술대학",
+      "department": "동양화과",
+      "major": "동양화과",
+      "name": "동양화과",
+      "historical": false,
+      "baselineRows": [
+        {
+          "college": "미술대학",
+          "doubleCredits": 62,
+          "minorCredits": 21,
+          "department": "동양화과",
+          "effectiveChangeDateUnverified": true
+        }
+      ],
+      "variants": [],
+      "requiresStandardYear": false,
+      "standardYears": [],
+      "commonSourceId": "f3a0a32d9388a775",
+      "coverageComplete": false
+    },
+    {
+      "id": "snu-06c1ab44e7763c63",
+      "college": "미술대학",
+      "department": "서양화과",
+      "major": "서양화과",
+      "name": "서양화과",
+      "historical": false,
+      "baselineRows": [
+        {
+          "college": "미술대학",
+          "doubleCredits": 48,
+          "minorCredits": 21,
+          "scope": "표의 예외 전공 외"
+        }
+      ],
+      "variants": [],
+      "requiresStandardYear": false,
+      "standardYears": [],
+      "commonSourceId": "f3a0a32d9388a775",
+      "coverageComplete": false
+    },
+    {
+      "id": "snu-c66011ea84a2a0e9",
+      "college": "미술대학",
+      "department": "조소과",
+      "major": "조소과",
+      "name": "조소과",
+      "historical": false,
+      "baselineRows": [
+        {
+          "college": "미술대학",
+          "doubleCredits": 68,
+          "minorCredits": 21,
+          "department": "조소과",
+          "effectiveChangeDateUnverified": true
+        }
+      ],
+      "variants": [],
+      "requiresStandardYear": false,
+      "standardYears": [],
+      "commonSourceId": "f3a0a32d9388a775",
+      "coverageComplete": false
+    },
+    {
+      "id": "snu-8c3444d38d6fcdf1",
+      "college": "사범대학",
+      "department": "교육학과",
+      "major": "교육학과",
+      "name": "교육학과",
+      "historical": false,
+      "baselineRows": [
+        {
+          "college": "사범대학",
+          "doubleCredits": 52,
+          "minorCredits": 21,
+          "scope": "사회교육과·역사교육과 외"
+        }
+      ],
+      "variants": [],
+      "requiresStandardYear": false,
+      "standardYears": [],
+      "commonSourceId": "f3a0a32d9388a775",
+      "coverageComplete": false
+    },
+    {
+      "id": "snu-7bffe10e40ca37c0",
+      "college": "사범대학",
+      "department": "국어교육과",
+      "major": "국어교육과",
+      "name": "국어교육과",
+      "historical": false,
+      "baselineRows": [
+        {
+          "college": "사범대학",
+          "doubleCredits": 52,
+          "minorCredits": 21,
+          "scope": "사회교육과·역사교육과 외"
+        }
+      ],
+      "variants": [],
+      "requiresStandardYear": false,
+      "standardYears": [],
+      "commonSourceId": "f3a0a32d9388a775",
+      "coverageComplete": false
+    },
+    {
+      "id": "snu-cfef28bab7ab72a6",
+      "college": "사범대학",
+      "department": "영어교육과",
+      "major": "영어교육과",
+      "name": "영어교육과",
+      "historical": false,
+      "baselineRows": [
+        {
+          "college": "사범대학",
+          "doubleCredits": 52,
+          "minorCredits": 21,
+          "scope": "사회교육과·역사교육과 외"
+        }
+      ],
+      "variants": [],
+      "requiresStandardYear": false,
+      "standardYears": [],
+      "commonSourceId": "f3a0a32d9388a775",
+      "coverageComplete": false
+    },
+    {
+      "id": "snu-96de7be291100c0c",
+      "college": "사범대학",
+      "department": "불어교육과",
+      "major": "불어교육과",
+      "name": "불어교육과",
+      "historical": false,
+      "baselineRows": [
+        {
+          "college": "사범대학",
+          "doubleCredits": 52,
+          "minorCredits": 21,
+          "scope": "사회교육과·역사교육과 외"
+        }
+      ],
+      "variants": [],
+      "requiresStandardYear": false,
+      "standardYears": [],
+      "commonSourceId": "f3a0a32d9388a775",
+      "coverageComplete": false
+    },
+    {
+      "id": "snu-b3dcd2aa89fb260a",
+      "college": "사범대학",
+      "department": "독어교육과",
+      "major": "독어교육과",
+      "name": "독어교육과",
+      "historical": false,
+      "baselineRows": [
+        {
+          "college": "사범대학",
+          "doubleCredits": 52,
+          "minorCredits": 21,
+          "scope": "사회교육과·역사교육과 외"
+        }
+      ],
+      "variants": [],
+      "requiresStandardYear": false,
+      "standardYears": [],
+      "commonSourceId": "f3a0a32d9388a775",
+      "coverageComplete": false
+    },
+    {
+      "id": "snu-427146c903157c22",
+      "college": "사범대학",
+      "department": "사회교육과",
+      "major": "사회교육과",
+      "name": "사회교육과",
+      "historical": false,
+      "baselineRows": [
+        {
+          "college": "사범대학",
+          "doubleCredits": 52,
+          "minorCredits": 30,
+          "major": "사회교육과"
+        }
+      ],
+      "variants": [],
+      "requiresStandardYear": false,
+      "standardYears": [],
+      "commonSourceId": "f3a0a32d9388a775",
+      "coverageComplete": false
+    },
+    {
+      "id": "snu-ec76f42bb65ebd72",
+      "college": "사범대학",
+      "department": "역사교육과",
+      "major": "역사교육과",
+      "name": "역사교육과",
+      "historical": false,
+      "baselineRows": [
+        {
+          "college": "사범대학",
+          "doubleCredits": 53,
+          "minorCredits": 36,
+          "major": "역사교육과"
+        }
+      ],
+      "variants": [],
+      "requiresStandardYear": false,
+      "standardYears": [],
+      "commonSourceId": "f3a0a32d9388a775",
+      "coverageComplete": false
+    },
+    {
+      "id": "snu-2a7be65a0a6180c4",
+      "college": "사범대학",
+      "department": "지리교육과",
+      "major": "지리교육과",
+      "name": "지리교육과",
+      "historical": false,
+      "baselineRows": [
+        {
+          "college": "사범대학",
+          "doubleCredits": 52,
+          "minorCredits": 21,
+          "scope": "사회교육과·역사교육과 외"
+        }
+      ],
+      "variants": [],
+      "requiresStandardYear": false,
+      "standardYears": [],
+      "commonSourceId": "f3a0a32d9388a775",
+      "coverageComplete": false
+    },
+    {
+      "id": "snu-8ee3038860ea038e",
+      "college": "사범대학",
+      "department": "윤리교육과",
+      "major": "윤리교육과",
+      "name": "윤리교육과",
+      "historical": false,
+      "baselineRows": [
+        {
+          "college": "사범대학",
+          "doubleCredits": 52,
+          "minorCredits": 21,
+          "scope": "사회교육과·역사교육과 외"
+        }
+      ],
+      "variants": [],
+      "requiresStandardYear": false,
+      "standardYears": [],
+      "commonSourceId": "f3a0a32d9388a775",
+      "coverageComplete": false
+    },
+    {
+      "id": "snu-cd8d2b982da55c1e",
+      "college": "사범대학",
+      "department": "수학교육과",
+      "major": "수학교육과",
+      "name": "수학교육과",
+      "historical": false,
+      "baselineRows": [
+        {
+          "college": "사범대학",
+          "doubleCredits": 52,
+          "minorCredits": 21,
+          "scope": "사회교육과·역사교육과 외"
+        }
+      ],
+      "variants": [],
+      "requiresStandardYear": false,
+      "standardYears": [],
+      "commonSourceId": "f3a0a32d9388a775",
+      "coverageComplete": false
+    },
+    {
+      "id": "snu-ba767dd380108226",
+      "college": "사범대학",
+      "department": "물리교육과",
+      "major": "물리교육과",
+      "name": "물리교육과",
+      "historical": false,
+      "baselineRows": [
+        {
+          "college": "사범대학",
+          "doubleCredits": 52,
+          "minorCredits": 21,
+          "scope": "사회교육과·역사교육과 외"
+        }
+      ],
+      "variants": [],
+      "requiresStandardYear": false,
+      "standardYears": [],
+      "commonSourceId": "f3a0a32d9388a775",
+      "coverageComplete": false
+    },
+    {
+      "id": "snu-33ce187c6c05260a",
+      "college": "사범대학",
+      "department": "화학교육과",
+      "major": "화학교육과",
+      "name": "화학교육과",
+      "historical": false,
+      "baselineRows": [
+        {
+          "college": "사범대학",
+          "doubleCredits": 52,
+          "minorCredits": 21,
+          "scope": "사회교육과·역사교육과 외"
+        }
+      ],
+      "variants": [],
+      "requiresStandardYear": false,
+      "standardYears": [],
+      "commonSourceId": "f3a0a32d9388a775",
+      "coverageComplete": false
+    },
+    {
+      "id": "snu-c164f6950c27b13e",
+      "college": "사범대학",
+      "department": "생물교육과",
+      "major": "생물교육과",
+      "name": "생물교육과",
+      "historical": false,
+      "baselineRows": [
+        {
+          "college": "사범대학",
+          "doubleCredits": 52,
+          "minorCredits": 21,
+          "scope": "사회교육과·역사교육과 외"
+        }
+      ],
+      "variants": [],
+      "requiresStandardYear": false,
+      "standardYears": [],
+      "commonSourceId": "f3a0a32d9388a775",
+      "coverageComplete": false
+    },
+    {
+      "id": "snu-6aace71946fdd16f",
+      "college": "사범대학",
+      "department": "체육교육과",
+      "major": "체육교육과",
+      "name": "체육교육과",
+      "historical": false,
+      "baselineRows": [
+        {
+          "college": "사범대학",
+          "doubleCredits": 52,
+          "minorCredits": 21,
+          "scope": "사회교육과·역사교육과 외"
+        }
+      ],
+      "variants": [],
+      "requiresStandardYear": false,
+      "standardYears": [],
+      "commonSourceId": "f3a0a32d9388a775",
+      "coverageComplete": false
+    },
+    {
+      "id": "snu-ed83f63db2fd02d6",
+      "college": "사범대학",
+      "department": "융합학습과학전공",
+      "major": "융합학습과학전공",
+      "name": "융합학습과학전공",
+      "historical": false,
+      "baselineRows": [],
+      "variants": [],
+      "requiresStandardYear": false,
+      "standardYears": [],
+      "commonSourceId": "f3a0a32d9388a775",
+      "coverageComplete": false
+    },
+    {
+      "id": "snu-3e1f6c12ac7e3470",
+      "college": "생활과학대학",
+      "department": "소비자아동학부",
+      "major": "소비자학전공",
+      "name": "소비자아동학부(소비자학전공)",
+      "historical": false,
+      "baselineRows": [
+        {
+          "college": "생활과학대학",
+          "doubleCredits": 39,
+          "minorCredits": 24
+        }
+      ],
+      "variants": [],
+      "requiresStandardYear": false,
+      "standardYears": [],
+      "commonSourceId": "f3a0a32d9388a775",
+      "coverageComplete": false
+    },
+    {
+      "id": "snu-fe901b5b7f9576b2",
+      "college": "생활과학대학",
+      "department": "소비자아동학부",
+      "major": "아동가족학전공",
+      "name": "소비자아동학부(아동가족학전공)",
+      "historical": false,
+      "baselineRows": [
+        {
+          "college": "생활과학대학",
+          "doubleCredits": 39,
+          "minorCredits": 24
+        }
+      ],
+      "variants": [],
+      "requiresStandardYear": false,
+      "standardYears": [],
+      "commonSourceId": "f3a0a32d9388a775",
+      "coverageComplete": false
+    },
+    {
+      "id": "snu-483e3d9b288f8389",
+      "college": "생활과학대학",
+      "department": "식품영양학과",
+      "major": "식품영양학과",
+      "name": "식품영양학과",
+      "historical": false,
+      "baselineRows": [
+        {
+          "college": "생활과학대학",
+          "doubleCredits": 39,
+          "minorCredits": 24
+        }
+      ],
+      "variants": [],
+      "requiresStandardYear": false,
+      "standardYears": [],
+      "commonSourceId": "f3a0a32d9388a775",
+      "coverageComplete": false
+    },
+    {
+      "id": "snu-95a483b2334e7933",
+      "college": "생활과학대학",
+      "department": "의류학과",
+      "major": "의류학과",
+      "name": "의류학과",
+      "historical": false,
+      "baselineRows": [
+        {
+          "college": "생활과학대학",
+          "doubleCredits": 39,
+          "minorCredits": 24
+        }
+      ],
+      "variants": [],
+      "requiresStandardYear": false,
+      "standardYears": [],
+      "commonSourceId": "f3a0a32d9388a775",
+      "coverageComplete": false
+    },
+    {
+      "id": "snu-2605ff75be94e37c",
+      "college": "수의과대학",
+      "department": "수의예과",
+      "major": "수의예과",
+      "name": "수의예과",
+      "historical": false,
+      "baselineRows": [],
+      "variants": [],
+      "requiresStandardYear": false,
+      "standardYears": [],
+      "commonSourceId": "f3a0a32d9388a775",
+      "coverageComplete": false
+    },
+    {
+      "id": "snu-c08245e3b8376fe7",
+      "college": "수의과대학",
+      "department": "수의학과",
+      "major": "수의학과",
+      "name": "수의학과",
+      "historical": false,
+      "baselineRows": [
+        {
+          "college": "수의과대학",
+          "doubleCredits": null,
+          "minorCredits": null,
+          "providedInSnapshot": false,
+          "note": "2024 통합표의 복수·부전공 미제공. 예과 별도 과정·현행 학칙·과거 적용 여부는 따로 대조하며 졸업요건 미확보와 구별",
+          "department": "수의학과"
+        }
+      ],
+      "variants": [],
+      "requiresStandardYear": false,
+      "standardYears": [],
+      "commonSourceId": "f3a0a32d9388a775",
+      "coverageComplete": false
+    },
+    {
+      "id": "snu-eb624c9d5c24b98e",
+      "college": "약학대학",
+      "department": "약학과",
+      "major": "약학과",
+      "name": "약학과",
+      "historical": false,
+      "baselineRows": [
+        {
+          "college": "약학대학",
+          "doubleCredits": null,
+          "minorCredits": null,
+          "providedInSnapshot": false,
+          "note": "2024 통합표의 복수·부전공 미제공. 예과 별도 과정·현행 학칙·과거 적용 여부는 따로 대조하며 졸업요건 미확보와 구별"
+        }
+      ],
+      "variants": [],
+      "requiresStandardYear": false,
+      "standardYears": [],
+      "commonSourceId": "f3a0a32d9388a775",
+      "coverageComplete": false
+    },
+    {
+      "id": "snu-68574b25f087de80",
+      "college": "약학대학",
+      "department": "제약학과",
+      "major": "제약학과",
+      "name": "제약학과",
+      "historical": false,
+      "baselineRows": [
+        {
+          "college": "약학대학",
+          "doubleCredits": null,
+          "minorCredits": null,
+          "providedInSnapshot": false,
+          "note": "2024 통합표의 복수·부전공 미제공. 예과 별도 과정·현행 학칙·과거 적용 여부는 따로 대조하며 졸업요건 미확보와 구별"
+        }
+      ],
+      "variants": [],
+      "requiresStandardYear": false,
+      "standardYears": [],
+      "commonSourceId": "f3a0a32d9388a775",
+      "coverageComplete": false
+    },
+    {
+      "id": "snu-cec0d5a2c8e52da3",
+      "college": "음악대학",
+      "department": "성악과",
+      "major": "성악과",
+      "name": "성악과",
+      "historical": false,
+      "baselineRows": [
+        {
+          "college": "음악대학",
+          "doubleCredits": 68,
+          "minorCredits": 60,
+          "major": "성악과",
+          "effectiveChangeDateUnverified": true
+        }
+      ],
+      "variants": [],
+      "requiresStandardYear": false,
+      "standardYears": [],
+      "commonSourceId": "f3a0a32d9388a775",
+      "coverageComplete": false
+    },
+    {
+      "id": "snu-ac1365826684763e",
+      "college": "음악대학",
+      "department": "작곡과",
+      "major": "작곡과",
+      "name": "작곡과",
+      "historical": false,
+      "baselineRows": [
+        {
+          "college": "음악대학",
+          "doubleCredits": 64,
+          "minorCredits": 64,
+          "major": "작곡과",
+          "submajorVariationsMustBeChecked": true
+        }
+      ],
+      "variants": [],
+      "requiresStandardYear": false,
+      "standardYears": [],
+      "commonSourceId": "f3a0a32d9388a775",
+      "coverageComplete": false
+    },
+    {
+      "id": "snu-9e9e814d45238625",
+      "college": "음악대학",
+      "department": "음악학과",
+      "major": "음악학과",
+      "name": "음악학과",
+      "historical": false,
+      "baselineRows": [
+        {
+          "college": "음악대학",
+          "doubleCredits": 39,
+          "minorCredits": 21,
+          "major": "음악학과"
+        }
+      ],
+      "variants": [],
+      "requiresStandardYear": false,
+      "standardYears": [],
+      "commonSourceId": "f3a0a32d9388a775",
+      "coverageComplete": false
+    },
+    {
+      "id": "snu-d5b72cd07b723064",
+      "college": "음악대학",
+      "department": "피아노과",
+      "major": "피아노과",
+      "name": "피아노과",
+      "historical": false,
+      "baselineRows": [
+        {
+          "college": "음악대학",
+          "doubleCredits": 45,
+          "minorCredits": 26,
+          "major": "피아노과",
+          "entryYearFrom": 2023,
+          "exception": "음악대학 학생이 타 피아노 전공을 부전공할 경우 60. 지구과학교육과 학생에게 이 예외를 임의 적용하지 않음"
+        }
+      ],
+      "variants": [],
+      "requiresStandardYear": false,
+      "standardYears": [],
+      "commonSourceId": "f3a0a32d9388a775",
+      "coverageComplete": false
+    },
+    {
+      "id": "snu-4924fa7cb030919a",
+      "college": "의과대학",
+      "department": "의예과",
+      "major": "의예과",
+      "name": "의예과",
+      "historical": false,
+      "baselineRows": [],
+      "variants": [],
+      "requiresStandardYear": false,
+      "standardYears": [],
+      "commonSourceId": "f3a0a32d9388a775",
+      "coverageComplete": false
+    },
+    {
+      "id": "snu-b76e0216f488dc2f",
+      "college": "의과대학",
+      "department": "의학과",
+      "major": "의학과",
+      "name": "의학과",
+      "historical": false,
+      "baselineRows": [
+        {
+          "college": "의과대학",
+          "doubleCredits": null,
+          "minorCredits": null,
+          "providedInSnapshot": false,
+          "note": "2024 통합표의 복수·부전공 미제공. 예과 별도 과정·현행 학칙·과거 적용 여부는 따로 대조하며 졸업요건 미확보와 구별",
+          "department": "의학과"
+        }
+      ],
+      "variants": [],
+      "requiresStandardYear": false,
+      "standardYears": [],
+      "commonSourceId": "f3a0a32d9388a775",
+      "coverageComplete": false
+    },
+    {
+      "id": "snu-a34c5f4145d2346d",
+      "college": "자유전공학부",
+      "department": "자유전공학부",
+      "major": "자유전공학부",
+      "name": "자유전공학부",
+      "historical": false,
+      "baselineRows": [
+        {
+          "college": "자유전공학부",
+          "doubleCredits": null,
+          "minorCredits": null,
+          "providedInSnapshot": false,
+          "note": "2024 통합표의 복수·부전공 미제공. 예과 별도 과정·현행 학칙·과거 적용 여부는 따로 대조하며 졸업요건 미확보와 구별"
+        }
+      ],
+      "variants": [],
+      "requiresStandardYear": false,
+      "standardYears": [],
+      "commonSourceId": "f3a0a32d9388a775",
+      "coverageComplete": false
+    },
+    {
+      "id": "snu-b900b32ec2073e17",
+      "college": "연합전공",
+      "department": "연합전공",
+      "major": "글로벌환경경영학",
+      "name": "글로벌환경경영학",
+      "historical": false,
+      "baselineRows": [],
+      "variants": [],
+      "requiresStandardYear": false,
+      "standardYears": [],
+      "commonSourceId": "f3a0a32d9388a775",
+      "coverageComplete": false
+    },
+    {
+      "id": "snu-ab52499344b29adf",
+      "college": "연합전공",
+      "department": "연합전공",
+      "major": "기술경영",
+      "name": "기술경영",
+      "historical": false,
+      "baselineRows": [],
+      "variants": [],
+      "requiresStandardYear": false,
+      "standardYears": [],
+      "commonSourceId": "f3a0a32d9388a775",
+      "coverageComplete": false
+    },
+    {
+      "id": "snu-ac56456c9a883ee1",
+      "college": "연합전공",
+      "department": "연합전공",
+      "major": "영상매체예술",
+      "name": "영상매체예술",
+      "historical": false,
+      "baselineRows": [],
+      "variants": [],
+      "requiresStandardYear": false,
+      "standardYears": [],
+      "commonSourceId": "f3a0a32d9388a775",
+      "coverageComplete": false
+    },
+    {
+      "id": "snu-cf92925204e9853b",
+      "college": "연합전공",
+      "department": "연합전공",
+      "major": "정보문화학",
+      "name": "정보문화학",
+      "historical": false,
+      "baselineRows": [],
+      "variants": [],
+      "requiresStandardYear": false,
+      "standardYears": [],
+      "commonSourceId": "f3a0a32d9388a775",
+      "coverageComplete": false
+    },
+    {
+      "id": "snu-06d64eddf8259257",
+      "college": "연합전공",
+      "department": "연합전공",
+      "major": "벤처경영학",
+      "name": "벤처경영학",
+      "historical": false,
+      "baselineRows": [],
+      "variants": [
+        {
+          "id": "venture-2025-2",
+          "types": [
+            "combined"
+          ],
+          "conditions": {
+            "approvalFrom": "2025-2",
+            "entryMin": 2020,
+            "entryMax": 2026
+          },
+          "sourceId": "53a9d733f00f188d",
+          "coverageComplete": false,
+          "minimumGpa": 2,
+          "minimumCredits": 39,
+          "minimumRequiredCredits": 15,
+          "minimumElectiveCredits": 24,
+          "minimumOwnElectiveCredits": 9,
+          "groups": [
+            {
+              "id": "venture-required",
+              "courses": [
+                {
+                  "name": "벤처창업론"
+                },
+                {
+                  "name": "창조와 혁신"
+                },
+                {
+                  "name": "기술 트렌드와 사업기회 분석"
+                },
+                {
+                  "name": "사회적 기업의 창업"
+                }
+              ]
+            },
+            {
+              "id": "venture-practice",
+              "courses": [
+                {
+                  "name": "창업론 실습 1"
+                },
+                {
+                  "name": "창업론 실습 2"
+                }
+              ],
+              "minimumCount": 1
+            }
+          ],
+          "milestones": [
+            {
+              "id": "thesis",
+              "label": "졸업논문·졸업보고서 심사"
+            }
+          ]
+        }
+      ],
+      "requiresStandardYear": false,
+      "standardYears": [],
+      "commonSourceId": "f3a0a32d9388a775",
+      "coverageComplete": false
+    },
+    {
+      "id": "snu-97ad845599253437",
+      "college": "연합전공",
+      "department": "연합전공",
+      "major": "동아시아비교인문학",
+      "name": "동아시아비교인문학",
+      "historical": false,
+      "baselineRows": [],
+      "variants": [],
+      "requiresStandardYear": false,
+      "standardYears": [],
+      "commonSourceId": "f3a0a32d9388a775",
+      "coverageComplete": false
+    },
+    {
+      "id": "snu-0c8c177500485b07",
+      "college": "연합전공",
+      "department": "연합전공",
+      "major": "인공지능",
+      "name": "인공지능",
+      "historical": false,
+      "baselineRows": [],
+      "variants": [],
+      "requiresStandardYear": false,
+      "standardYears": [],
+      "commonSourceId": "f3a0a32d9388a775",
+      "coverageComplete": false
+    },
+    {
+      "id": "snu-9434096584950e3f",
+      "college": "연합전공",
+      "department": "연합전공",
+      "major": "인공지능반도체공학",
+      "name": "인공지능반도체공학",
+      "historical": false,
+      "baselineRows": [],
+      "variants": [],
+      "requiresStandardYear": false,
+      "standardYears": [],
+      "commonSourceId": "f3a0a32d9388a775",
+      "coverageComplete": false
+    },
+    {
+      "id": "snu-d8efab00f3e3071c",
+      "college": "연합전공",
+      "department": "연합전공",
+      "major": "지능형통신",
+      "name": "지능형통신",
+      "historical": false,
+      "baselineRows": [],
+      "variants": [],
+      "requiresStandardYear": false,
+      "standardYears": [],
+      "commonSourceId": "f3a0a32d9388a775",
+      "coverageComplete": false
+    },
+    {
+      "id": "snu-d55ed64e627eeacb",
+      "college": "연합전공",
+      "department": "연합전공",
+      "major": "정치-경제-철학",
+      "name": "정치-경제-철학",
+      "historical": false,
+      "baselineRows": [],
+      "variants": [],
+      "requiresStandardYear": false,
+      "standardYears": [],
+      "commonSourceId": "f3a0a32d9388a775",
+      "coverageComplete": false
+    },
+    {
+      "id": "snu-bb9c8f6c22c80d60",
+      "college": "연합전공",
+      "department": "연합전공",
+      "major": "과학기술의학",
+      "name": "과학기술의학",
+      "historical": false,
+      "baselineRows": [],
+      "variants": [],
+      "requiresStandardYear": false,
+      "standardYears": [],
+      "commonSourceId": "f3a0a32d9388a775",
+      "coverageComplete": false
+    },
+    {
+      "id": "snu-0917ebcc4532f84c",
+      "college": "연계전공",
+      "department": "연계전공",
+      "major": "고전문헌학",
+      "name": "고전문헌학",
+      "historical": false,
+      "baselineRows": [],
+      "variants": [],
+      "requiresStandardYear": false,
+      "standardYears": [],
+      "commonSourceId": "f3a0a32d9388a775",
+      "coverageComplete": false
+    },
+    {
+      "id": "snu-90ada736935cd0b8",
+      "college": "연계전공",
+      "department": "연계전공",
+      "major": "라틴아메리카학",
+      "name": "라틴아메리카학",
+      "historical": false,
+      "baselineRows": [],
+      "variants": [],
+      "requiresStandardYear": false,
+      "standardYears": [],
+      "commonSourceId": "f3a0a32d9388a775",
+      "coverageComplete": false
+    },
+    {
+      "id": "snu-c3c579d82a95fb0e",
+      "college": "연계전공",
+      "department": "연계전공",
+      "major": "인문데이터과학",
+      "name": "인문데이터과학",
+      "historical": false,
+      "baselineRows": [],
+      "variants": [],
+      "requiresStandardYear": false,
+      "standardYears": [],
+      "commonSourceId": "f3a0a32d9388a775",
+      "coverageComplete": false
+    },
+    {
+      "id": "snu-0f0b52a3db4c7d6a",
+      "college": "연계전공",
+      "department": "연계전공",
+      "major": "뇌-마음-행동",
+      "name": "뇌-마음-행동",
+      "historical": false,
+      "baselineRows": [],
+      "variants": [],
+      "requiresStandardYear": false,
+      "standardYears": [],
+      "commonSourceId": "f3a0a32d9388a775",
+      "coverageComplete": false
+    },
+    {
+      "id": "snu-3b07b5991874f46e",
+      "college": "연계전공",
+      "department": "연계전공",
+      "major": "금융경제",
+      "name": "금융경제",
+      "historical": false,
+      "baselineRows": [],
+      "variants": [],
+      "requiresStandardYear": false,
+      "standardYears": [],
+      "commonSourceId": "f3a0a32d9388a775",
+      "coverageComplete": false
+    },
+    {
+      "id": "snu-bcf67008f2f9cdc9",
+      "college": "연계전공",
+      "department": "연계전공",
+      "major": "금융수학",
+      "name": "금융수학",
+      "historical": false,
+      "baselineRows": [],
+      "variants": [],
+      "requiresStandardYear": false,
+      "standardYears": [],
+      "commonSourceId": "f3a0a32d9388a775",
+      "coverageComplete": false
+    },
+    {
+      "id": "snu-64a36d6023d835bc",
+      "college": "연계전공",
+      "department": "연계전공",
+      "major": "과학기술학",
+      "name": "과학기술학",
+      "historical": false,
+      "baselineRows": [],
+      "variants": [],
+      "requiresStandardYear": false,
+      "standardYears": [],
+      "commonSourceId": "f3a0a32d9388a775",
+      "coverageComplete": false
+    },
+    {
+      "id": "snu-2da4b93b220bae8a",
+      "college": "연계전공",
+      "department": "연계전공",
+      "major": "영화영상학",
+      "name": "영화영상학",
+      "historical": false,
+      "baselineRows": [],
+      "variants": [],
+      "requiresStandardYear": false,
+      "standardYears": [],
+      "commonSourceId": "f3a0a32d9388a775",
+      "coverageComplete": false
+    },
+    {
+      "id": "snu-f3ff09d2cfc77d5b",
+      "college": "연계전공",
+      "department": "연계전공",
+      "major": "러시아학",
+      "name": "러시아학",
+      "historical": false,
+      "baselineRows": [],
+      "variants": [],
+      "requiresStandardYear": false,
+      "standardYears": [],
+      "commonSourceId": "f3a0a32d9388a775",
+      "coverageComplete": false
+    },
+    {
+      "id": "snu-151f5bcd16b343d0",
+      "college": "연계전공",
+      "department": "연계전공",
+      "major": "유럽지역학",
+      "name": "유럽지역학",
+      "historical": false,
+      "baselineRows": [],
+      "variants": [],
+      "requiresStandardYear": false,
+      "standardYears": [],
+      "commonSourceId": "f3a0a32d9388a775",
+      "coverageComplete": false
+    },
+    {
+      "id": "snu-74cf2df89a126d42",
+      "college": "연계전공",
+      "department": "연계전공",
+      "major": "일본학",
+      "name": "일본학",
+      "historical": false,
+      "baselineRows": [],
+      "variants": [],
+      "requiresStandardYear": false,
+      "standardYears": [],
+      "commonSourceId": "f3a0a32d9388a775",
+      "coverageComplete": false
+    },
+    {
+      "id": "snu-a12bd6c64213b3c9",
+      "college": "연계전공",
+      "department": "연계전공",
+      "major": "한국학",
+      "name": "한국학",
+      "historical": false,
+      "baselineRows": [],
+      "variants": [],
+      "requiresStandardYear": false,
+      "standardYears": [],
+      "commonSourceId": "f3a0a32d9388a775",
+      "coverageComplete": false
+    },
+    {
+      "id": "snu-939a9cdd8a2145c2",
+      "college": "연계전공",
+      "department": "연계전공",
+      "major": "리테일",
+      "name": "리테일",
+      "historical": false,
+      "baselineRows": [],
+      "variants": [],
+      "requiresStandardYear": false,
+      "standardYears": [],
+      "commonSourceId": "f3a0a32d9388a775",
+      "coverageComplete": false
+    },
+    {
+      "id": "snu-080ffceacb1dd52a",
+      "college": "연계전공",
+      "department": "연계전공",
+      "major": "공연예술학",
+      "name": "공연예술학",
+      "historical": false,
+      "baselineRows": [],
+      "variants": [],
+      "requiresStandardYear": false,
+      "standardYears": [],
+      "commonSourceId": "f3a0a32d9388a775",
+      "coverageComplete": false
+    },
+    {
+      "id": "snu-45d0d9c2098f59f6",
+      "college": "사범대학",
+      "department": "과학교육계열",
+      "major": "공통과학",
+      "name": "공통과학",
+      "historical": false,
+      "baselineRows": [],
+      "variants": [],
+      "requiresStandardYear": false,
+      "standardYears": [],
+      "commonSourceId": "f3a0a32d9388a775",
+      "coverageComplete": false
+    },
+    {
+      "id": "snu-237d255a1a4a556f",
+      "college": "인문대학",
+      "department": "아시아언어문명학부",
+      "major": "일본언어문명전공",
+      "name": "아시아언어문명학부(일본언어문명전공)",
+      "historical": false,
+      "baselineRows": [
+        {
+          "college": "인문대학",
+          "doubleCredits": 39,
+          "minorCredits": 21
+        }
+      ],
+      "variants": [],
+      "requiresStandardYear": false,
+      "standardYears": [],
+      "commonSourceId": "f3a0a32d9388a775",
+      "coverageComplete": false
+    },
+    {
+      "id": "snu-1fa1ecfc747e7723",
+      "college": "인문대학",
+      "department": "아시아언어문명학부",
+      "major": "동남아시아언어문명전공",
+      "name": "아시아언어문명학부(동남아시아언어문명전공)",
+      "historical": false,
+      "baselineRows": [
+        {
+          "college": "인문대학",
+          "doubleCredits": 39,
+          "minorCredits": 21
+        }
+      ],
+      "variants": [],
+      "requiresStandardYear": false,
+      "standardYears": [],
+      "commonSourceId": "f3a0a32d9388a775",
+      "coverageComplete": false
+    },
+    {
+      "id": "snu-6f00f83826d0a847",
+      "college": "인문대학",
+      "department": "아시아언어문명학부",
+      "major": "인도언어문명전공",
+      "name": "아시아언어문명학부(인도언어문명전공)",
+      "historical": false,
+      "baselineRows": [
+        {
+          "college": "인문대학",
+          "doubleCredits": 39,
+          "minorCredits": 21
+        }
+      ],
+      "variants": [],
+      "requiresStandardYear": false,
+      "standardYears": [],
+      "commonSourceId": "f3a0a32d9388a775",
+      "coverageComplete": false
+    },
+    {
+      "id": "snu-763d3240a1c64829",
+      "college": "인문대학",
+      "department": "아시아언어문명학부",
+      "major": "서아시아언어문명전공",
+      "name": "아시아언어문명학부(서아시아언어문명전공)",
+      "historical": false,
+      "baselineRows": [
+        {
+          "college": "인문대학",
+          "doubleCredits": 39,
+          "minorCredits": 21
+        }
+      ],
+      "variants": [],
+      "requiresStandardYear": false,
+      "standardYears": [],
+      "commonSourceId": "f3a0a32d9388a775",
+      "coverageComplete": false
+    },
+    {
+      "id": "snu-ce4ca6790cd87a29",
+      "college": "인문대학",
+      "department": "역사학부",
+      "major": "한국사학전공",
+      "name": "역사학부(한국사학전공)",
+      "historical": false,
+      "baselineRows": [
+        {
+          "college": "인문대학",
+          "doubleCredits": 39,
+          "minorCredits": 21
+        }
+      ],
+      "variants": [],
+      "requiresStandardYear": false,
+      "standardYears": [],
+      "commonSourceId": "f3a0a32d9388a775",
+      "coverageComplete": false
+    },
+    {
+      "id": "snu-9e9a8b7ef4821d24",
+      "college": "인문대학",
+      "department": "역사학부",
+      "major": "동양사학전공",
+      "name": "역사학부(동양사학전공)",
+      "historical": false,
+      "baselineRows": [
+        {
+          "college": "인문대학",
+          "doubleCredits": 39,
+          "minorCredits": 21
+        }
+      ],
+      "variants": [],
+      "requiresStandardYear": false,
+      "standardYears": [],
+      "commonSourceId": "f3a0a32d9388a775",
+      "coverageComplete": false
+    },
+    {
+      "id": "snu-c3d9a476d17ae151",
+      "college": "인문대학",
+      "department": "역사학부",
+      "major": "서양사학전공",
+      "name": "역사학부(서양사학전공)",
+      "historical": false,
+      "baselineRows": [
+        {
+          "college": "인문대학",
+          "doubleCredits": 39,
+          "minorCredits": 21
+        }
+      ],
+      "variants": [],
+      "requiresStandardYear": false,
+      "standardYears": [],
+      "commonSourceId": "f3a0a32d9388a775",
+      "coverageComplete": false
+    },
+    {
+      "id": "snu-b02dd009e3abda5b",
+      "college": "인문대학",
+      "department": "고고미술사학과",
+      "major": "고고학전공",
+      "name": "고고미술사학과(고고학전공)",
+      "historical": false,
+      "baselineRows": [
+        {
+          "college": "인문대학",
+          "doubleCredits": 39,
+          "minorCredits": 21
+        }
+      ],
+      "variants": [],
+      "requiresStandardYear": false,
+      "standardYears": [],
+      "commonSourceId": "f3a0a32d9388a775",
+      "coverageComplete": false
+    },
+    {
+      "id": "snu-11029e599f039a6c",
+      "college": "인문대학",
+      "department": "고고미술사학과",
+      "major": "미술사학전공",
+      "name": "고고미술사학과(미술사학전공)",
+      "historical": false,
+      "baselineRows": [
+        {
+          "college": "인문대학",
+          "doubleCredits": 39,
+          "minorCredits": 21
+        }
+      ],
+      "variants": [],
+      "requiresStandardYear": false,
+      "standardYears": [],
+      "commonSourceId": "f3a0a32d9388a775",
+      "coverageComplete": false
+    },
+    {
+      "id": "snu-f1f7ebfa0b589ae5",
+      "college": "공과대학",
+      "department": "건축학과",
+      "major": "건축학전공",
+      "name": "건축학과(건축학전공)",
+      "historical": false,
+      "baselineRows": [
+        {
+          "college": "공과대학",
+          "doubleCredits": 110,
+          "minorCredits": 66,
+          "major": "건축학전공",
+          "entryYearReference": 2020,
+          "approvalTermFrom": "2021-2",
+          "sourceConditionVerbatim": "2021학년도 2학기 다전공 선발자(2020학번)부터 적용",
+          "note": "해당 조건 이전 기준·학과별 강화 요건·기준 선택권 별도 확인"
+        }
+      ],
+      "variants": [],
+      "requiresStandardYear": false,
+      "standardYears": [],
+      "commonSourceId": "f3a0a32d9388a775",
+      "coverageComplete": false
+    },
+    {
+      "id": "snu-fdf14c403cb49449",
+      "college": "공과대학",
+      "department": "건축학과",
+      "major": "건축공학전공",
+      "name": "건축학과(건축공학전공)",
+      "historical": false,
+      "baselineRows": [
+        {
+          "college": "공과대학",
+          "doubleCredits": 39,
+          "minorCredits": 21,
+          "major": "건축공학전공",
+          "entryYearReference": 2020,
+          "approvalTermFrom": "2021-2",
+          "sourceConditionVerbatim": "2021학년도 2학기 다전공 선발자(2020학번)부터 적용",
+          "note": "해당 조건 이전 기준·학과별 강화 요건·기준 선택권 별도 확인"
+        }
+      ],
+      "variants": [],
+      "requiresStandardYear": false,
+      "standardYears": [],
+      "commonSourceId": "f3a0a32d9388a775",
+      "coverageComplete": false
+    },
+    {
+      "id": "snu-6e4087b7fc22d324",
+      "college": "농업생명과학대학",
+      "department": "식물생산과학부",
+      "major": "작물생명과학전공",
+      "name": "식물생산과학부(작물생명과학전공)",
+      "historical": false,
+      "baselineRows": [
+        {
+          "college": "농업생명과학대학",
+          "doubleCredits": 48,
+          "minorCredits": 24,
+          "scope": "표의 예외 전공 외"
+        }
+      ],
+      "variants": [],
+      "requiresStandardYear": false,
+      "standardYears": [],
+      "commonSourceId": "f3a0a32d9388a775",
+      "coverageComplete": false
+    },
+    {
+      "id": "snu-36b5bed28191b714",
+      "college": "농업생명과학대학",
+      "department": "식물생산과학부",
+      "major": "원예생명공학전공",
+      "name": "식물생산과학부(원예생명공학전공)",
+      "historical": false,
+      "baselineRows": [
+        {
+          "college": "농업생명과학대학",
+          "doubleCredits": 48,
+          "minorCredits": 24,
+          "scope": "표의 예외 전공 외"
+        }
+      ],
+      "variants": [],
+      "requiresStandardYear": false,
+      "standardYears": [],
+      "commonSourceId": "f3a0a32d9388a775",
+      "coverageComplete": false
+    },
+    {
+      "id": "snu-59bce14523eb49f6",
+      "college": "농업생명과학대학",
+      "department": "식물생산과학부",
+      "major": "산업인력개발학전공",
+      "name": "식물생산과학부(산업인력개발학전공)",
+      "historical": false,
+      "baselineRows": [
+        {
+          "college": "농업생명과학대학",
+          "doubleCredits": 41,
+          "minorCredits": 21,
+          "major": "산업인력개발학전공",
+          "previousSnapshotDoubleCredits": 39,
+          "effectiveChangeDateUnverified": true
+        }
+      ],
+      "variants": [],
+      "requiresStandardYear": false,
+      "standardYears": [],
+      "commonSourceId": "f3a0a32d9388a775",
+      "coverageComplete": false
+    },
+    {
+      "id": "snu-5a69913c129b49fe",
+      "college": "농업생명과학대학",
+      "department": "산림과학부",
+      "major": "산림환경학전공",
+      "name": "산림과학부(산림환경학전공)",
+      "historical": false,
+      "baselineRows": [
+        {
+          "college": "농업생명과학대학",
+          "doubleCredits": 48,
+          "minorCredits": 24,
+          "scope": "표의 예외 전공 외"
+        }
+      ],
+      "variants": [],
+      "requiresStandardYear": false,
+      "standardYears": [],
+      "commonSourceId": "f3a0a32d9388a775",
+      "coverageComplete": false
+    },
+    {
+      "id": "snu-c269150d2baaf20d",
+      "college": "농업생명과학대학",
+      "department": "산림과학부",
+      "major": "환경재료과학전공",
+      "name": "산림과학부(환경재료과학전공)",
+      "historical": false,
+      "baselineRows": [
+        {
+          "college": "농업생명과학대학",
+          "doubleCredits": 48,
+          "minorCredits": 24,
+          "scope": "표의 예외 전공 외"
+        }
+      ],
+      "variants": [],
+      "requiresStandardYear": false,
+      "standardYears": [],
+      "commonSourceId": "f3a0a32d9388a775",
+      "coverageComplete": false
+    },
+    {
+      "id": "snu-2e853205aa442c99",
+      "college": "농업생명과학대학",
+      "department": "응용생물화학부",
+      "major": "응용생명화학전공",
+      "name": "응용생물화학부(응용생명화학전공)",
+      "historical": false,
+      "baselineRows": [
+        {
+          "college": "농업생명과학대학",
+          "doubleCredits": 48,
+          "minorCredits": 30,
+          "major": "응용생명화학전공",
+          "approvalTermFrom": "2024-1",
+          "sourceConditionVerbatim": "2024학년도 1학기 이수자부터 적용 (진입시기 기준)"
+        }
+      ],
+      "variants": [],
+      "requiresStandardYear": false,
+      "standardYears": [],
+      "commonSourceId": "f3a0a32d9388a775",
+      "coverageComplete": false
+    },
+    {
+      "id": "snu-4a0340c484aecee2",
+      "college": "농업생명과학대학",
+      "department": "응용생물화학부",
+      "major": "응용생물학전공",
+      "name": "응용생물화학부(응용생물학전공)",
+      "historical": false,
+      "baselineRows": [
+        {
+          "college": "농업생명과학대학",
+          "doubleCredits": 52,
+          "minorCredits": 24,
+          "major": "응용생물학전공"
+        }
+      ],
+      "variants": [],
+      "requiresStandardYear": false,
+      "standardYears": [],
+      "commonSourceId": "f3a0a32d9388a775",
+      "coverageComplete": false
+    },
+    {
+      "id": "snu-5edb5e43ea1429bd",
+      "college": "농업생명과학대학",
+      "department": "식품·동물생명공학부",
+      "major": "식품생명공학전공",
+      "name": "식품·동물생명공학부(식품생명공학전공)",
+      "historical": false,
+      "baselineRows": [
+        {
+          "college": "농업생명과학대학",
+          "doubleCredits": 48,
+          "minorCredits": 24,
+          "scope": "표의 예외 전공 외"
+        }
+      ],
+      "variants": [],
+      "requiresStandardYear": false,
+      "standardYears": [],
+      "commonSourceId": "f3a0a32d9388a775",
+      "coverageComplete": false
+    },
+    {
+      "id": "snu-d96ac5aabe8d5b93",
+      "college": "농업생명과학대학",
+      "department": "식품·동물생명공학부",
+      "major": "동물생명공학전공",
+      "name": "식품·동물생명공학부(동물생명공학전공)",
+      "historical": false,
+      "baselineRows": [
+        {
+          "college": "농업생명과학대학",
+          "doubleCredits": 48,
+          "minorCredits": 24,
+          "scope": "표의 예외 전공 외"
+        }
+      ],
+      "variants": [],
+      "requiresStandardYear": false,
+      "standardYears": [],
+      "commonSourceId": "f3a0a32d9388a775",
+      "coverageComplete": false
+    },
+    {
+      "id": "snu-abfd78e9703b8308",
+      "college": "농업생명과학대학",
+      "department": "바이오시스템·소재학부",
+      "major": "바이오시스템공학전공",
+      "name": "바이오시스템·소재학부(바이오시스템공학전공)",
+      "historical": false,
+      "baselineRows": [
+        {
+          "college": "농업생명과학대학",
+          "doubleCredits": 48,
+          "minorCredits": 24,
+          "scope": "표의 예외 전공 외"
+        }
+      ],
+      "variants": [],
+      "requiresStandardYear": false,
+      "standardYears": [],
+      "commonSourceId": "f3a0a32d9388a775",
+      "coverageComplete": false
+    },
+    {
+      "id": "snu-18712793bbfef75f",
+      "college": "농업생명과학대학",
+      "department": "바이오시스템·소재학부",
+      "major": "바이오소재공학전공",
+      "name": "바이오시스템·소재학부(바이오소재공학전공)",
+      "historical": false,
+      "baselineRows": [
+        {
+          "college": "농업생명과학대학",
+          "doubleCredits": 48,
+          "minorCredits": 24,
+          "scope": "표의 예외 전공 외"
+        }
+      ],
+      "variants": [],
+      "requiresStandardYear": false,
+      "standardYears": [],
+      "commonSourceId": "f3a0a32d9388a775",
+      "coverageComplete": false
+    },
+    {
+      "id": "snu-892785ff466602ca",
+      "college": "농업생명과학대학",
+      "department": "조경·지역시스템공학부",
+      "major": "조경학전공",
+      "name": "조경·지역시스템공학부(조경학전공)",
+      "historical": false,
+      "baselineRows": [
+        {
+          "college": "농업생명과학대학",
+          "doubleCredits": 48,
+          "minorCredits": 24,
+          "scope": "표의 예외 전공 외"
+        }
+      ],
+      "variants": [],
+      "requiresStandardYear": false,
+      "standardYears": [],
+      "commonSourceId": "f3a0a32d9388a775",
+      "coverageComplete": false
+    },
+    {
+      "id": "snu-70b6afe067627f7a",
+      "college": "농업생명과학대학",
+      "department": "조경·지역시스템공학부",
+      "major": "지역시스템공학전공",
+      "name": "조경·지역시스템공학부(지역시스템공학전공)",
+      "historical": false,
+      "baselineRows": [
+        {
+          "college": "농업생명과학대학",
+          "doubleCredits": 48,
+          "minorCredits": 24,
+          "scope": "표의 예외 전공 외"
+        }
+      ],
+      "variants": [],
+      "requiresStandardYear": false,
+      "standardYears": [],
+      "commonSourceId": "f3a0a32d9388a775",
+      "coverageComplete": false
+    },
+    {
+      "id": "snu-0d4c252abe1a0cf5",
+      "college": "농업생명과학대학",
+      "department": "농경제사회학부",
+      "major": "농업·자원경제학전공",
+      "name": "농경제사회학부(농업·자원경제학전공)",
+      "historical": false,
+      "baselineRows": [
+        {
+          "college": "농업생명과학대학",
+          "doubleCredits": 39,
+          "minorCredits": 21,
+          "major": "농업·자원경제학전공"
+        }
+      ],
+      "variants": [],
+      "requiresStandardYear": false,
+      "standardYears": [],
+      "commonSourceId": "f3a0a32d9388a775",
+      "coverageComplete": false
+    },
+    {
+      "id": "snu-5a8b15edbc929de4",
+      "college": "농업생명과학대학",
+      "department": "농경제사회학부",
+      "major": "지역정보학전공",
+      "name": "농경제사회학부(지역정보학전공)",
+      "historical": false,
+      "baselineRows": [
+        {
+          "college": "농업생명과학대학",
+          "doubleCredits": 48,
+          "minorCredits": 24,
+          "scope": "표의 예외 전공 외"
+        }
+      ],
+      "variants": [],
+      "requiresStandardYear": false,
+      "standardYears": [],
+      "commonSourceId": "f3a0a32d9388a775",
+      "coverageComplete": false
+    },
+    {
+      "id": "snu-48c69077513c1023",
+      "college": "미술대학",
+      "department": "공예과",
+      "major": "도자공예전공",
+      "name": "공예과(도자공예전공)",
+      "historical": false,
+      "baselineRows": [
+        {
+          "college": "미술대학",
+          "doubleCredits": 57,
+          "minorCredits": 21,
+          "department": "공예과",
+          "approvalTermFrom": "2017-1",
+          "conditionAppliesTo": "double"
+        }
+      ],
+      "variants": [],
+      "requiresStandardYear": false,
+      "standardYears": [],
+      "commonSourceId": "f3a0a32d9388a775",
+      "coverageComplete": false
+    },
+    {
+      "id": "snu-a10de795803076f3",
+      "college": "미술대학",
+      "department": "공예과",
+      "major": "금속공예전공",
+      "name": "공예과(금속공예전공)",
+      "historical": false,
+      "baselineRows": [
+        {
+          "college": "미술대학",
+          "doubleCredits": 57,
+          "minorCredits": 21,
+          "department": "공예과",
+          "approvalTermFrom": "2017-1",
+          "conditionAppliesTo": "double"
+        }
+      ],
+      "variants": [],
+      "requiresStandardYear": false,
+      "standardYears": [],
+      "commonSourceId": "f3a0a32d9388a775",
+      "coverageComplete": false
+    },
+    {
+      "id": "snu-6c8af2ffd4a75946",
+      "college": "미술대학",
+      "department": "디자인과",
+      "major": "시각디자인전공",
+      "name": "디자인과(시각디자인전공)",
+      "historical": false,
+      "baselineRows": [
+        {
+          "college": "미술대학",
+          "doubleCredits": 57,
+          "minorCredits": 21,
+          "department": "디자인과",
+          "approvalTermFrom": "2017-1",
+          "conditionAppliesTo": "double"
+        }
+      ],
+      "variants": [],
+      "requiresStandardYear": false,
+      "standardYears": [],
+      "commonSourceId": "f3a0a32d9388a775",
+      "coverageComplete": false
+    },
+    {
+      "id": "snu-572804cf52b27420",
+      "college": "미술대학",
+      "department": "디자인과",
+      "major": "산업디자인전공",
+      "name": "디자인과(산업디자인전공)",
+      "historical": false,
+      "baselineRows": [
+        {
+          "college": "미술대학",
+          "doubleCredits": 57,
+          "minorCredits": 21,
+          "department": "디자인과",
+          "approvalTermFrom": "2017-1",
+          "conditionAppliesTo": "double"
+        }
+      ],
+      "variants": [],
+      "requiresStandardYear": false,
+      "standardYears": [],
+      "commonSourceId": "f3a0a32d9388a775",
+      "coverageComplete": false
+    },
+    {
+      "id": "snu-b159f3f45993797a",
+      "college": "음악대학",
+      "department": "관현악과",
+      "major": "현악전공",
+      "name": "관현악과(현악전공)",
+      "historical": false,
+      "baselineRows": [
+        {
+          "college": "음악대학",
+          "doubleCredits": 72,
+          "minorCredits": 30,
+          "major": "현악전공",
+          "entryYearFrom": 2022
+        }
+      ],
+      "variants": [],
+      "requiresStandardYear": false,
+      "standardYears": [],
+      "commonSourceId": "f3a0a32d9388a775",
+      "coverageComplete": false
+    },
+    {
+      "id": "snu-8fd8e4e7c0855012",
+      "college": "음악대학",
+      "department": "관현악과",
+      "major": "관악전공",
+      "name": "관현악과(관악전공)",
+      "historical": false,
+      "baselineRows": [
+        {
+          "college": "음악대학",
+          "doubleCredits": 62,
+          "minorCredits": 30,
+          "major": "관악전공",
+          "entryYearFrom": 2023
+        }
+      ],
+      "variants": [],
+      "requiresStandardYear": false,
+      "standardYears": [],
+      "commonSourceId": "f3a0a32d9388a775",
+      "coverageComplete": false
+    },
+    {
+      "id": "snu-2f19f486ea592481",
+      "college": "음악대학",
+      "department": "국악과",
+      "major": "국악기악전공",
+      "name": "국악과(국악기악전공)",
+      "historical": false,
+      "baselineRows": [
+        {
+          "college": "음악대학",
+          "doubleCredits": 39,
+          "minorCredits": 32,
+          "department": "국악과",
+          "submajorVariationsMustBeChecked": true
+        }
+      ],
+      "variants": [],
+      "requiresStandardYear": false,
+      "standardYears": [],
+      "commonSourceId": "f3a0a32d9388a775",
+      "coverageComplete": false
+    },
+    {
+      "id": "snu-3703b61b79036bb2",
+      "college": "음악대학",
+      "department": "국악과",
+      "major": "국악성악전공",
+      "name": "국악과(국악성악전공)",
+      "historical": false,
+      "baselineRows": [
+        {
+          "college": "음악대학",
+          "doubleCredits": 39,
+          "minorCredits": 32,
+          "department": "국악과",
+          "submajorVariationsMustBeChecked": true
+        }
+      ],
+      "variants": [],
+      "requiresStandardYear": false,
+      "standardYears": [],
+      "commonSourceId": "f3a0a32d9388a775",
+      "coverageComplete": false
+    },
+    {
+      "id": "snu-88e044b4b3e55af8",
+      "college": "음악대학",
+      "department": "국악과",
+      "major": "국악지휘전공",
+      "name": "국악과(국악지휘전공)",
+      "historical": false,
+      "baselineRows": [
+        {
+          "college": "음악대학",
+          "doubleCredits": 39,
+          "minorCredits": 32,
+          "department": "국악과",
+          "submajorVariationsMustBeChecked": true
+        }
+      ],
+      "variants": [],
+      "requiresStandardYear": false,
+      "standardYears": [],
+      "commonSourceId": "f3a0a32d9388a775",
+      "coverageComplete": false
+    },
+    {
+      "id": "snu-58c5870b76919c44",
+      "college": "음악대학",
+      "department": "국악과",
+      "major": "국악작곡전공",
+      "name": "국악과(국악작곡전공)",
+      "historical": false,
+      "baselineRows": [
+        {
+          "college": "음악대학",
+          "doubleCredits": 39,
+          "minorCredits": 32,
+          "department": "국악과",
+          "submajorVariationsMustBeChecked": true
+        }
+      ],
+      "variants": [],
+      "requiresStandardYear": false,
+      "standardYears": [],
+      "commonSourceId": "f3a0a32d9388a775",
+      "coverageComplete": false
+    },
+    {
+      "id": "snu-626dd9c326f1063f",
+      "college": "음악대학",
+      "department": "국악과",
+      "major": "국악이론전공",
+      "name": "국악과(국악이론전공)",
+      "historical": false,
+      "baselineRows": [
+        {
+          "college": "음악대학",
+          "doubleCredits": 39,
+          "minorCredits": 32,
+          "department": "국악과",
+          "submajorVariationsMustBeChecked": true
+        }
+      ],
+      "variants": [],
+      "requiresStandardYear": false,
+      "standardYears": [],
+      "commonSourceId": "f3a0a32d9388a775",
+      "coverageComplete": false
+    },
+    {
+      "id": "snu-8baabaac2a98bd94",
+      "college": "첨단융합학부",
+      "department": "첨단융합학부",
+      "major": "디지털헬스케어전공",
+      "name": "첨단융합학부(디지털헬스케어전공)",
+      "historical": false,
+      "baselineRows": [
+        {
+          "college": "첨단융합학부",
+          "doubleCredits": 39,
+          "minorCredits": 24,
+          "scope": "5개 세부전공의 별도 내규와 함께 확인"
+        }
+      ],
+      "variants": [],
+      "requiresStandardYear": false,
+      "standardYears": [],
+      "commonSourceId": "f3a0a32d9388a775",
+      "coverageComplete": false
+    },
+    {
+      "id": "snu-065abe3504d902d6",
+      "college": "첨단융합학부",
+      "department": "첨단융합학부",
+      "major": "융합데이터과학전공",
+      "name": "첨단융합학부(융합데이터과학전공)",
+      "historical": false,
+      "baselineRows": [
+        {
+          "college": "첨단융합학부",
+          "doubleCredits": 39,
+          "minorCredits": 24,
+          "scope": "5개 세부전공의 별도 내규와 함께 확인"
+        }
+      ],
+      "variants": [],
+      "requiresStandardYear": false,
+      "standardYears": [],
+      "commonSourceId": "f3a0a32d9388a775",
+      "coverageComplete": false
+    },
+    {
+      "id": "snu-8ba0d009d41a016c",
+      "college": "첨단융합학부",
+      "department": "첨단융합학부",
+      "major": "지속가능기술전공",
+      "name": "첨단융합학부(지속가능기술전공)",
+      "historical": false,
+      "baselineRows": [
+        {
+          "college": "첨단융합학부",
+          "doubleCredits": 39,
+          "minorCredits": 24,
+          "scope": "5개 세부전공의 별도 내규와 함께 확인"
+        }
+      ],
+      "variants": [],
+      "requiresStandardYear": false,
+      "standardYears": [],
+      "commonSourceId": "f3a0a32d9388a775",
+      "coverageComplete": false
+    },
+    {
+      "id": "snu-5c344b6fdbae389a",
+      "college": "첨단융합학부",
+      "department": "첨단융합학부",
+      "major": "차세대지능형반도체전공",
+      "name": "첨단융합학부(차세대지능형반도체전공)",
+      "historical": false,
+      "baselineRows": [
+        {
+          "college": "첨단융합학부",
+          "doubleCredits": 39,
+          "minorCredits": 24,
+          "scope": "5개 세부전공의 별도 내규와 함께 확인"
+        }
+      ],
+      "variants": [],
+      "requiresStandardYear": false,
+      "standardYears": [],
+      "commonSourceId": "f3a0a32d9388a775",
+      "coverageComplete": false
+    },
+    {
+      "id": "snu-fa0bc681a0acdeff",
+      "college": "첨단융합학부",
+      "department": "첨단융합학부",
+      "major": "혁신신약전공",
+      "name": "첨단융합학부(혁신신약전공)",
+      "historical": false,
+      "baselineRows": [
+        {
+          "college": "첨단융합학부",
+          "doubleCredits": 39,
+          "minorCredits": 24,
+          "scope": "5개 세부전공의 별도 내규와 함께 확인"
+        }
+      ],
+      "variants": [],
+      "requiresStandardYear": false,
+      "standardYears": [],
+      "commonSourceId": "f3a0a32d9388a775",
+      "coverageComplete": false
+    },
+    {
+      "id": "snu-cc159d5709f86309",
+      "college": "연합전공",
+      "department": "연합전공",
+      "major": "계산과학",
+      "name": "계산과학",
+      "historical": true,
+      "baselineRows": [],
+      "variants": [],
+      "requiresStandardYear": false,
+      "standardYears": [],
+      "commonSourceId": "f3a0a32d9388a775",
+      "coverageComplete": false
+    },
+    {
+      "id": "snu-1b3c0032fe2e0db5",
+      "college": "연계전공",
+      "department": "연계전공",
+      "major": "정치-경제-철학",
+      "name": "정치-경제-철학",
+      "historical": true,
+      "baselineRows": [],
+      "variants": [],
+      "requiresStandardYear": false,
+      "standardYears": [],
+      "commonSourceId": "f3a0a32d9388a775",
+      "coverageComplete": false
+    },
+    {
+      "id": "snu-93530e83eeee70a3",
+      "college": "연계전공",
+      "department": "연계전공",
+      "major": "학습과학",
+      "name": "학습과학",
+      "historical": true,
+      "baselineRows": [],
+      "variants": [],
+      "requiresStandardYear": false,
+      "standardYears": [],
+      "commonSourceId": "f3a0a32d9388a775",
+      "coverageComplete": false
+    },
+    {
+      "id": "snu-07e2aa3a50b9e950",
+      "college": "연계전공",
+      "department": "연계전공",
+      "major": "중국학",
+      "name": "중국학",
+      "historical": true,
+      "baselineRows": [],
+      "variants": [],
+      "requiresStandardYear": false,
+      "standardYears": [],
+      "commonSourceId": "f3a0a32d9388a775",
+      "coverageComplete": false
+    },
+    {
+      "id": "snu-9df0f1077fa7fc18",
+      "college": "연계전공",
+      "department": "연계전공",
+      "major": "미국학",
+      "name": "미국학",
+      "historical": true,
+      "baselineRows": [],
+      "variants": [],
+      "requiresStandardYear": false,
+      "standardYears": [],
+      "commonSourceId": "f3a0a32d9388a775",
+      "coverageComplete": false
+    },
+    {
+      "id": "snu-32e53c1813257c1a",
+      "college": "연계전공",
+      "department": "연계전공",
+      "major": "통합창의 디자인",
+      "name": "통합창의 디자인",
+      "historical": true,
+      "baselineRows": [],
+      "variants": [],
+      "requiresStandardYear": false,
+      "standardYears": [],
+      "commonSourceId": "f3a0a32d9388a775",
+      "coverageComplete": false
+    }
+  ],
+  "scope": "지구과학교육과 학생의 다전공. 학과별 미검증 요건은 충족으로 추정하지 않음.",
+  "version": "eacf00e42ca6ce3d"
+}
