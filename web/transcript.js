@@ -130,7 +130,9 @@
  function merge(existing,incoming){
   const rows=existing.map(c=>({...c}));let added=0,updated=0;
   for(const fresh of incoming){
-   let index=rows.findIndex(c=>c.transcriptKey===fresh.transcriptKey||(!c.transcriptKey&&c.term===fresh.term&&norm(c.code)===norm(fresh.code)&&norm(c.name)===norm(fresh.name)&&(!c.subtitle||c.subtitle===fresh.subtitle)));
+   let index=rows.findIndex(c=>(fresh.transcriptKey&&c.transcriptKey===fresh.transcriptKey)||(!c.transcriptKey&&c.term===fresh.term&&norm(c.code)===norm(fresh.code)&&norm(c.name)===norm(fresh.name)&&(!c.subtitle||c.subtitle===fresh.subtitle)));
+   // PDF subnumbers and app lecture sections can differ for the same semester subject.
+   if(index<0&&fresh.code){const sameCourse=rows.map((c,i)=>({c,i})).filter(({c})=>c.term===fresh.term&&norm(c.code)===norm(fresh.code));if(sameCourse.length===1)index=sameCourse[0].i;}
    if(index<0)index=rows.findIndex(c=>!c.term&&norm(c.name)===norm(fresh.name)&&c.credits===fresh.credits&&c.grade===fresh.grade);
    if(index<0){rows.push(fresh);added++;continue;}
    const old=rows[index],overrides=old.transcriptOverrides||{};

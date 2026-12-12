@@ -29,7 +29,7 @@ with ZipFile(target,'w',ZIP_DEFLATED) as archive:
         for file in sorted((root/directory).rglob('*')):
             if file.is_file():
                 archive.write(file,file.relative_to(root))
-    for name in ('scripts/configure_accounts.py','scripts/package_site.py','scripts/read_publish_blob.py','docs/ACCOUNTS.md','docs/DEPLOYMENT.md','docs/DEPARTMENT.md','docs/BRANDING.md','tests/test_department_timetable_refresh.py','tests/general-elective.test.cjs','tests/recommended-general.test.cjs','tests/maintenance.test.cjs','tests/test_alpha_security.py','tests/test_daily_maintenance.py','tests/polling.test.cjs','tests/helpers/mock-supabase.cjs','tests/notices.test.cjs','tests/test_update_notices.py','docs/NOTICES.md','docs/MULTI_MAJOR_RULES.md','docs/OPERATIONS.md','docs/OPTIMIZATION.md','docs/ALPHA_TEST_REPORT.md','docs/ALPHA_SOURCE_CHECKS.md'):
+    for name in ('scripts/configure_accounts.py','scripts/package_site.py','scripts/read_publish_blob.py','docs/ACCOUNTS.md','docs/DEPLOYMENT.md','docs/DEPARTMENT.md','docs/BRANDING.md','tests/test_department_timetable_refresh.py','tests/general-elective.test.cjs','tests/recommended-general.test.cjs','tests/maintenance.test.cjs','tests/test_alpha_security.py','tests/test_daily_maintenance.py','tests/polling.test.cjs','tests/helpers/mock-supabase.cjs','tests/notices.test.cjs','tests/test_update_notices.py','docs/NOTICES.md','docs/MULTI_MAJOR_RULES.md','docs/MULTI_MAJOR_REVIEW.md','docs/SCREENSHOT_IMPORT.md','docs/OPERATIONS.md','docs/OPTIMIZATION.md','docs/ALPHA_TEST_REPORT.md','docs/ALPHA_SOURCE_CHECKS.md'):
         file=root/name
         archive.write(file,file.relative_to(root))
     # Publish only self-contained regression tests; research/archive tests stay local.

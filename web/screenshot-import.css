@@ -1,0 +1,9 @@
+.semester-import-actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+.screenshot-review{margin:0 20px 20px;padding:18px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+.screenshot-review>.panel-head{padding:0;margin:0 0 12px}.screenshot-review h3{font-size:15px;margin:0}.screenshot-review>p{font-size:12px;color:var(--muted);line-height:1.8;margin-bottom:18px}
+.screenshot-review-list{display:grid;gap:16px}.screenshot-review-list article{display:grid;grid-template-columns:minmax(0,2fr) minmax(100px,1.2fr) 70px 90px minmax(100px,1.2fr);gap:12px;align-items:end}
+.screenshot-review-list .field{min-width:0}.screenshot-review-list input,.screenshot-review-list select{width:100%;min-width:0}
+@media(max-width:1100px){.screenshot-review-list article{grid-template-columns:repeat(2,minmax(0,1fr))}.screenshot-review-list .field:first-child{grid-column:1/-1}}
+@media(max-width:760px){.semester-toolbar{gap:12px;flex-wrap:wrap}.semester-import-actions{gap:8px}.semester-import-actions button{font-size:12px;padding:10px 12px}.screenshot-review{margin:0 14px 16px;padding:14px}.screenshot-review-list article{grid-template-columns:repeat(2,minmax(0,1fr));padding-bottom:16px;border-bottom:1px solid var(--line)}.screenshot-review-list .field:first-child{grid-column:1/-1}.screenshot-review-list input,.screenshot-review-list select{font-size:16px;min-height:42px}}
+
+.screenshot-row-warning{grid-column:1/-1;margin:0;color:var(--muted);font-size:12px;line-height:1.7}

@@ -39,7 +39,7 @@ def audit(root=ROOT):
             findings.extend((relative,reason) for reason in issues(raw))
         if path.suffix=='.json':
             approved=(relative in {'data/'+name for name in ROOT_JSON}
-                or relative in {'vendor/pdfjs/version.json','data/courses/manifest.json','data/courses/metadata.json','data/department/faculty.json','data/department/timetable.json','data/campus/buildings.json','data/campus/summary.json','data/campus/travel-matrix.json'}
+                or relative in {'vendor/pdfjs/version.json','vendor/tesseract/version.json','data/courses/manifest.json','data/courses/metadata.json','data/department/faculty.json','data/department/timetable.json','data/campus/buildings.json','data/campus/summary.json','data/campus/travel-matrix.json'}
                 or re.fullmatch(r'data/courses/20\d{2}-(?:1|2|summer|winter)\.json',relative))
             if not approved:findings.append((relative,'unreviewed JSON destination'))
             data=json.loads(raw)

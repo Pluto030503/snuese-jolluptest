@@ -1,0 +1,86 @@
+/* Local OCR only. No image upload, persistent file storage or remote inference. */
+(function(root){
+ 'use strict';
+ const T=root.Transcript||(typeof require==='function'?require('./transcript.js'):null);
+ const base=typeof document!=='undefined'?new URL('.',document.currentScript.src):null;
+ let libraryPromise=null,cancelActive=null;
+ const clean=s=>String(s||'').normalize('NFKC').replace(/[−–—]/g,'-').replace(/\s+/g,' ').trim();
+ function grade(raw){const value=clean(raw).replace(/\s/g,'').toUpperCase().replace(/([ABCD])[OＯ°]/,'$10');return T.grades.includes(value)?value:['※','미확정','미입력','-'].includes(value)?'':null;}
+ function layoutLines(data){
+  const words=[];
+  for(const block of data.blocks||[])for(const paragraph of block.paragraphs||[])for(const line of paragraph.lines||[])for(const w of line.words||[])if(w.text?.trim()&&w.bbox)words.push(w);
+  if(!words.length)return String(data.text||'').split('\n');
+  const rows=[];
+  for(const w of words.sort((a,b)=>(a.bbox.y0+a.bbox.y1)-(b.bbox.y0+b.bbox.y1)||a.bbox.x0-b.bbox.x0)){
+   const y=(w.bbox.y0+w.bbox.y1)/2,h=w.bbox.y1-w.bbox.y0;
+   let row=rows.find(r=>Math.abs(r.y-y)<Math.max(7,Math.min(r.height,h)*.65));
+   if(!row){row={y,height:h,words:[]};rows.push(row);}row.words.push(w);
+  }
+  return rows.sort((a,b)=>a.y-b.y).map(r=>r.words.sort((a,b)=>a.bbox.x0-b.bbox.x0).map(w=>w.text).join(' '));
+ }
+ function parse(data,term){
+  if(!/^20\d{2}-(1|2|summer|winter)$/.test(term))throw new Error('성적을 넣을 학기를 먼저 선택해 주세요.');
+  const lines=layoutLines(data).map(clean),text=lines.join('\n'),courses=[],seen=new Set();
+  const expected=Number(text.match(/건\s*수\s*[:：]?\s*(\d+)/)?.[1])||null;
+  const summary={credits:Number(text.match(/취득\s*학점\s*[:：]?\s*(\d+(?:\.\d+)?)/)?.[1]),gpa:Number(text.match(/평점\s*평균\s*[:：]?\s*(\d(?:\.\d+)?)/)?.[1])};
+  const starts=/^(교\s*양|전\s*필|전\s*선|교\s*직|일\s*선|일반\s*선택)\s*[(（]?\s*(\d+(?:\.\d+)?)\s*학\s*점\s*[)）]?\s*/;
+  for(let i=0;i<lines.length;i++){
+   let line=lines[i],prefix=line.match(starts);if(!prefix)continue;
+   // Long subject names may wrap onto the next visual line.
+   if(!/\s(?:[ABCD]\s*[+0Oo°-]|F|S|U|※|미확정|미입력)\s*$/i.test(line)&&i+1<lines.length&&!starts.test(lines[i+1])&&!/취득|평점|건\s*수/.test(lines[i+1]))line+=' '+lines[i+1];
+   const body=line.replace(starts,''),rawCode=body.match(/([A-Z]?\d{2,4})\s*[.,]\s*([\dA-Z&]{3,8})\s*[.,]\s*(\d{3})/i),code=rawCode&&/^\d{3,6}[A-Z]?$/i.test(rawCode[2])?rawCode:null;
+   const last=body.match(/(?:^|\s)([ABCD]\s*[+0Oo°-]|F|S|U|※|미확정|미입력)\s*$/i);
+   const mark=last?grade(last[1]):null,type=T.normalizeType(prefix[1]),credits=Number(prefix[2]);
+   const name=clean(body.slice(0,rawCode?.index??last?.index??body.length));
+   if(!name||!Number.isFinite(credits)||credits<=0||credits>6)throw new Error('학점이나 과목명을 읽지 못한 행이 있어요. 수강목록 전체가 선명하게 보이도록 다시 캡처해 주세요.');
+   const key=(code?code[1]+'.'+code[2]:'name:'+T.norm(name))+'|'+(rawCode?.[3]||'');
+   if(seen.has(key))throw new Error('같은 과목이 여러 번 읽혔어요. 중복된 부분이 없는 스크린샷을 골라 주세요.');seen.add(key);
+   courses.push({id:'screenshot-'+term+'-'+key,name,code:code?code[1].toUpperCase()+'.'+code[2].toUpperCase():'',subtitle:rawCode?.[3]||'',term,credits,grade:mark??'',pending:mark===null||mark==='',courseType:type,category:T.category(type),provider:'unknown',assignments:[],englishTaught:null,transcriptKey:term+'|'+key,ocrGradeUnclear:mark===null});
+  }
+  if(!courses.length)throw new Error('수강목록을 읽지 못했어요. ‘교양 (3학점) 과목명 … 성적’이 보이는 서울대 앱 화면을 골라 주세요.');
+  if(expected!==null&&expected!==courses.length)throw new Error(`${expected}과목 중 ${courses.length}과목만 읽혔어요. 수강목록 전체가 포함된 선명한 이미지를 다시 골라 주세요.`);
+  return {courses,expected,summary};
+ }
+ function matchCatalog(course,rows){
+  let options=T.find(course,rows);
+  if(course.code)options=options.filter(r=>T.norm(r.code)===T.norm(course.code));
+  const section=options.filter(r=>r.section===course.subtitle),selected=section.length===1?section[0]:options.length===1?options[0]:null;
+  const names=[...new Set(options.map(r=>r.name))];
+  return {...course,...(names.length===1?{name:names[0]}:{}),...(selected?{code:selected.code,offeringId:selected.id}:{}),ocrCatalogMatched:options.length>0};
+ }
+ function library(){
+  if(root.Tesseract)return Promise.resolve(root.Tesseract);
+  if(!libraryPromise)libraryPromise=new Promise((resolve,reject)=>{const script=document.createElement('script');script.src=new URL('vendor/tesseract/tesseract.min.js',base).href;script.onload=()=>resolve(root.Tesseract);script.onerror=()=>{script.remove();libraryPromise=null;reject(new Error('이미지 인식 도구를 불러오지 못했어요. 연결을 확인하고 다시 시도해 주세요.'));};document.head.append(script);});
+  return libraryPromise;
+ }
+ async function read(file,term,onProgress=()=>{}){
+  if(!file||!file.size||file.size>20*1024*1024)throw new Error('20MB 이하의 스크린샷을 골라 주세요.');
+  const header=new Uint8Array(await file.slice(0,16).arrayBuffer());
+  const png=header[0]===137&&header[1]===80&&header[2]===78&&header[3]===71,jpeg=header[0]===255&&header[1]===216,webp=String.fromCharCode(...header.slice(0,4))==='RIFF'&&String.fromCharCode(...header.slice(8,12))==='WEBP';
+  if(!png&&!jpeg&&!webp)throw new Error('PNG·JPG·WEBP 형식의 스크린샷을 골라 주세요.');
+  let bitmap,canvas,worker,creation,timer,cancelled=false,rejectCancel;
+  const cancelPromise=new Promise((_,reject)=>{rejectCancel=reject;});
+  const stop=()=>{cancelled=true;rejectCancel(new Error('이미지 분석을 중단했어요. 다시 시도해 주세요.'));};cancelActive=stop;
+  async function analyze(){
+   onProgress('이미지를 읽고 있어요.');bitmap=await createImageBitmap(file);if(cancelled){bitmap.close();bitmap=null;throw new Error('이미지 분석을 중단했어요.');}
+   if(bitmap.width*bitmap.height>24000000||bitmap.width<200||bitmap.height<200)throw new Error('이미지 크기를 확인해 주세요. 2,400만 화소 이하의 스크린샷을 골라 주세요.');
+   const scale=Math.min(1,1600/bitmap.width,5000/bitmap.height);canvas=document.createElement('canvas');canvas.width=Math.round(bitmap.width*scale);canvas.height=Math.round(bitmap.height*scale);
+   const ctx=canvas.getContext('2d',{willReadFrequently:true});ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(bitmap,0,0,canvas.width,canvas.height);
+   bitmap.close();bitmap=null;
+   // Convert text colors to luminance without sending pixels anywhere.
+   const pixels=ctx.getImageData(0,0,canvas.width,canvas.height);
+   for(let i=0;i<pixels.data.length;i+=4){const v=.299*pixels.data[i]+.587*pixels.data[i+1]+.114*pixels.data[i+2];pixels.data[i]=pixels.data[i+1]=pixels.data[i+2]=v;}
+   ctx.putImageData(pixels,0,0);pixels.data.fill(0);
+   const api=await library();if(cancelled)throw new Error('이미지 분석을 중단했어요.');
+   onProgress('글자를 읽을 준비를 하고 있어요. 처음에는 조금 걸릴 수 있어요.');
+   creation=api.createWorker('kor+eng',1,{workerPath:new URL('vendor/tesseract/safe-worker.js',base).href,corePath:new URL('vendor/tesseract/',base).href,langPath:new URL('vendor/tesseract/',base).href,workerBlobURL:false,cacheMethod:'none',gzip:true,logger:message=>{if(message.status==='recognizing text')onProgress(`성적을 읽고 있어요. ${Math.round((message.progress||0)*100)}%`);},errorHandler:()=>{}});
+   worker=await creation;if(cancelled){await worker.terminate();throw new Error('이미지 분석을 중단했어요.');}
+   await worker.setParameters({tessedit_pageseg_mode:'11',preserve_interword_spaces:'1'});
+   const result=await worker.recognize(canvas,{}, {text:true,blocks:true});return parse(result.data,term);
+  }
+  timer=setTimeout(stop,150000);
+  try{return await Promise.race([analyze(),cancelPromise]);}
+  finally{clearTimeout(timer);cancelled=true;if(cancelActive===stop)cancelActive=null;bitmap?.close();if(canvas){canvas.width=0;canvas.height=0;}if(worker)await worker.terminate().catch(()=>{});else creation?.then(w=>w.terminate()).catch(()=>{});file=null;}
+ }
+ const api={parse,layoutLines,grade,matchCatalog,read,cancel:()=>cancelActive?.()};root.ScreenshotImport=api;if(typeof module==='object'&&module.exports)module.exports=api;
+})(globalThis);

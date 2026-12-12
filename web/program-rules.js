@@ -9,10 +9,15 @@
  const regular=t=>/^\d{4}-[12]$/.test(String(t));
  const same=(a,b)=>norm(a)===norm(b);
  const validSource=id=>!!DATA.sources[id];
+ const itemById=new Map(DATA.items.map(item=>[item.id,item]));
+ const departmentMajors=new Map();
+ for(const item of DATA.items){const key=norm(item.department);if(!departmentMajors.has(key))departmentMajors.set(key,new Set());departmentMajors.get(key).add(norm(item.major));}
  function departmentOwners(department,programs){
   const name=norm(department);if(!name)return [];
   const exact=programs.filter(p=>[p.major,p.name].some(value=>value&&norm(value)===name));
   if(exact.length)return exact;
+  // A shared school is not proof of a specific sub-major, even when only one is selected.
+  if(departmentMajors.get(name)?.size>1)return [];
   return programs.filter(p=>{const item=lookup(p);return [p.department,item?.mismatch?null:item?.department,item?.mismatch?null:item?.major].some(value=>value&&norm(value)===name);});
  }
  function linkCourse(course,programs=[]){
@@ -50,7 +55,7 @@
  function lookup(p){
   if(p.manualEntry||p.type==='designed'||p.type==='commonScience')return null;
   if(p.catalogId){
-   const item=DATA.items.find(x=>x.id===p.catalogId);
+   const item=itemById.get(p.catalogId);
    if(!item)return null;
    if((p.major&&!same(p.major,item.major))||(p.department&&!same(p.department,item.department))||(p.college&&!same(p.college,item.college)))return {mismatch:true};
    return item;
