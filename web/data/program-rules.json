@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "reviewedAt": "2026-12-11",
+  "reviewedAt": "2026-12-13",
   "supportedEntryYears": [
     2020,
     2021,
@@ -11,45 +11,20 @@
     2026
   ],
   "sources": {
-    "da1334162e4d76ab": {
-      "url": "https://aerospace.snu.ac.kr/download?ac=accz517z7d5zb24z4d2ze2bz7b6z4b6za22z959z4a",
-      "sha256": "b88f285932604931d05c990cfe6fd4c4427f0fb219418a38da9953708fadb8a5",
-      "title": "항공우주공학과 복수 및 부전공 이수규정(2020학번_2026.1학기 선발 자 부터)"
-    },
-    "46a3bf8b08bc8fde": {
-      "url": "https://aerospace.snu.ac.kr/download?ac=4d4z882ze7fzecbzf80z902zcf2zf62z16dzd43zf4",
-      "sha256": "17c3231a51f346b38bda8c1f4dc86dd2da06d69996e699e3970173fef983f153",
-      "title": "항공우주공학과 복수 및 부전공 이수규정(2021학번 이후_2025.1학기 이전 선발자)"
-    },
     "160ec324381cc4fe": {
       "url": "https://stat.snu.ac.kr/교과과정/학사과정/교과목-이수규정/2023~2024학번/",
       "sha256": "1865a0e6ae512a5d75d85c39426bf703fb693349687fadd21ebae3ef2aafc1b7",
       "title": "2023~2024학번"
     },
-    "fab09be783191c46": {
-      "url": "https://cse.snu.ac.kr/api/v1/file/1767846103557_%EB%B3%B5%EC%88%98%EC%A0%84%EA%B3%B5.pdf",
-      "sha256": "cedbbe7822a302c9a573b87df17ea4377601d24ada033e3ecbd19927fb42f711",
-      "title": "복수전공.pdf ( 788.53KiB )"
+    "a1bcf98385c0f419": {
+      "url": "https://me.snu.ac.kr/%ED%95%99%EB%B6%80-%EC%A1%B8%EC%97%85%EA%B7%9C%EC%A0%95/?mod=document&uid=16185",
+      "sha256": "635b55bbf66dadcda56cab287cbe247ef31f32b99f98980c1f2aae930b07cfc9",
+      "title": "2020학번부터 2022학번까지 [20210831업데이트]"
     },
-    "bbe517741f999dd3": {
-      "url": "https://aerospace.snu.ac.kr/download?ac=ff8z40czb85z469zdd8zed9z820z1f3z128zf83z1c",
-      "sha256": "3a4010c61316842bf8024f4dce5f152492732634619a19c5c766c54e5990f08f",
-      "title": "항공우주공학과 복수 및 부전공 이수규정(2021학번 이후_2025.1학기 선발자 부터)"
-    },
-    "156dab41ef548b23": {
-      "url": "https://me.snu.ac.kr/%ED%95%99%EB%B6%80-%EC%A1%B8%EC%97%85%EA%B7%9C%EC%A0%95/?mod=document&category1=%EB%8B%A4%EC%A0%84%EA%B3%B5+%EC%A1%B8%EC%97%85%EC%9D%B4%EC%88%98%EA%B7%9C%EC%A0%95&uid=16185&action=kboard_file_download&kboard-file-download-nonce=c65eb6ec47&file=file1",
-      "sha256": "0dcf70d25610d97ad6bf5a1c646693e8425369a6bcaeb1882b760d4a41ee957f",
-      "title": "기계공학부-복수-및-부전공-이수규정2020_2022학번_20210831.pdf"
-    },
-    "53a9d733f00f188d": {
-      "url": "https://cba.snu.ac.kr/download/844zbeaz9e6zdfezbe1zfeczfb7z3d5zacez5f6z3f",
-      "sha256": "32dcf024b948f513e38cc5a7c60fa760655a51976a63ebfc71c0ea23d4217b77",
-      "title": "졸업기준(연합전공 벤처경영 2025-2학기 진입생부터)"
-    },
-    "88bf6fc74b7cbad6": {
-      "url": "https://ece.snu.ac.kr/academics/undergraduate/requirements?md=download&seqidx=22",
-      "sha256": "f19cfca8e3dd5fddaaeea1003a20b6a17a79db7a18c9bd14c2c55da8bfd64df9",
-      "title": "복수(부)전공 교과목이수규정 내려받기"
+    "ad667cf8dca98854": {
+      "url": "https://cse.snu.ac.kr/api/v1/file/1767846103577_%EB%B6%80%EC%A0%84%EA%B3%B5.pdf",
+      "sha256": "7545216200471162bc1fffe7e82cd83b16c040c72e3178f4f352eaad61fc9808",
+      "title": "부전공.pdf ( 247.91KiB )"
     },
     "1c4241b068c35f83": {
       "url": "https://me.snu.ac.kr/%ED%95%99%EB%B6%80-%EC%A1%B8%EC%97%85%EA%B7%9C%EC%A0%95/?mod=document&uid=16186",
@@ -61,55 +36,192 @@
       "sha256": "1e1b58b6e47b05549b4261e16623ac7173d8fae940152712b65b39e6e1cf02ff",
       "title": "다전공 졸업이수규정"
     },
-    "0c1c601a7c352bd6": {
-      "url": "https://cba.snu.ac.kr/download/8cezc7bz81dz8a4z7a5z864z7cez92dz014z2a0za2",
-      "sha256": "3ed4a29fe4fd9533360fc5edeb4f9aeff0a11d948386dcf1ea50fdb59b22ce66",
-      "title": "졸업기준(복수전공.부전공)"
-    },
-    "1cde41bceed18ff0": {
-      "url": "https://aerospace.snu.ac.kr/download?ac=591z720z1dez757zc1dzc47zde2za6dzb9dz483z97",
-      "sha256": "4ecbec43975dcfd962f2b175d2c0e329c17cd5ace49a7bcc755ca1968df0e283",
-      "title": "항공우주공학과 복수 및 부전공 이수규정(2020학번_2026.1학기 이전 선발자)"
-    },
-    "ad667cf8dca98854": {
-      "url": "https://cse.snu.ac.kr/api/v1/file/1767846103577_%EB%B6%80%EC%A0%84%EA%B3%B5.pdf",
-      "sha256": "7545216200471162bc1fffe7e82cd83b16c040c72e3178f4f352eaad61fc9808",
-      "title": "부전공.pdf ( 247.91KiB )"
-    },
-    "f3a0a32d9388a775": {
-      "url": "https://ie.snu.ac.kr/wp-content/uploads/sites/307/2025/07/2024-서울대학교-교과과정-해설.pdf",
-      "sha256": "9d259f6441c04227cfb058195be29735ab677eca9b589cc3af2723968966fb2e",
-      "title": "교과과정해설"
-    },
-    "7f82031845d93ddf": {
-      "url": "https://stat.snu.ac.kr/교과과정/학사과정/교과목-이수규정/2025학번_이후/",
-      "sha256": "b554c75ef11bd13d034e9b7eaf6b087cdf0159dc1b939dc13aba0e8e1a91c953",
-      "title": "2025학번 이후"
-    },
-    "5096d686efa25eaf": {
-      "url": "https://stat.snu.ac.kr/교과과정/학사과정/교과목-이수규정/2026학번/",
-      "sha256": "71a6c964f5465c22326bd630b03d5b7fa22e7e4d8845ebaba6a66513a9c3e5c1",
-      "title": "2026학번"
+    "bbe517741f999dd3": {
+      "url": "https://aerospace.snu.ac.kr/download?ac=ff8z40czb85z469zdd8zed9z820z1f3z128zf83z1c",
+      "sha256": "3a4010c61316842bf8024f4dce5f152492732634619a19c5c766c54e5990f08f",
+      "title": "항공우주공학과 복수 및 부전공 이수규정(2021학번 이후_2025.1학기 선발자 부터)"
     },
     "8a79a9b7769a7dfc": {
       "url": "https://stat.snu.ac.kr/교과과정/학사과정/교과목-이수규정/2021~2022학번/",
       "sha256": "672edf65430f8278b5b98a68a3fbc037d4b874d3a1e7d9421fefcd64a1f66db5",
       "title": "2021~2022학번"
     },
-    "7170dc80bd38f0fd": {
-      "url": "https://ece.snu.ac.kr/academics/undergraduate/requirements?md=download&seqidx=30",
-      "sha256": "46b3c86d4bb4446e8d8636a25b1b323cddd99da9dbe6e79ab8602eda0f6022b2",
-      "title": "2026년 교과목이수규정 내려받기"
+    "88bf6fc74b7cbad6": {
+      "url": "https://ece.snu.ac.kr/academics/undergraduate/requirements?md=download&seqidx=22",
+      "sha256": "f19cfca8e3dd5fddaaeea1003a20b6a17a79db7a18c9bd14c2c55da8bfd64df9",
+      "title": "복수(부)전공 교과목이수규정 내려받기"
+    },
+    "f3a0a32d9388a775": {
+      "url": "https://ie.snu.ac.kr/wp-content/uploads/sites/307/2025/07/2024-서울대학교-교과과정-해설.pdf",
+      "sha256": "9d259f6441c04227cfb058195be29735ab677eca9b589cc3af2723968966fb2e",
+      "title": "교과과정해설"
     },
     "f3488900bfbeb0e8": {
       "url": "https://me.snu.ac.kr/%ED%95%99%EB%B6%80-%EC%A1%B8%EC%97%85%EA%B7%9C%EC%A0%95/?mod=document&uid=16186&action=kboard_file_download&kboard-file-download-nonce=c65eb6ec47&file=file1",
       "sha256": "78479bc7ad3394a5bf727a5e3ea7937cade550fe8bcc159e557cfdd1bdbf5486",
       "title": "기계공학부-복수-및-부전공-이수규정2023학번_20230103.pdf"
     },
-    "a1bcf98385c0f419": {
-      "url": "https://me.snu.ac.kr/%ED%95%99%EB%B6%80-%EC%A1%B8%EC%97%85%EA%B7%9C%EC%A0%95/?mod=document&uid=16185",
-      "sha256": "635b55bbf66dadcda56cab287cbe247ef31f32b99f98980c1f2aae930b07cfc9",
-      "title": "2020학번부터 2022학번까지 [20210831업데이트]"
+    "7170dc80bd38f0fd": {
+      "url": "https://ece.snu.ac.kr/academics/undergraduate/requirements?md=download&seqidx=30",
+      "sha256": "46b3c86d4bb4446e8d8636a25b1b323cddd99da9dbe6e79ab8602eda0f6022b2",
+      "title": "2026년 교과목이수규정 내려받기"
+    },
+    "7f82031845d93ddf": {
+      "url": "https://stat.snu.ac.kr/교과과정/학사과정/교과목-이수규정/2025학번_이후/",
+      "sha256": "b554c75ef11bd13d034e9b7eaf6b087cdf0159dc1b939dc13aba0e8e1a91c953",
+      "title": "2025학번 이후"
+    },
+    "53a9d733f00f188d": {
+      "url": "https://cba.snu.ac.kr/download/844zbeaz9e6zdfezbe1zfeczfb7z3d5zacez5f6z3f",
+      "sha256": "32dcf024b948f513e38cc5a7c60fa760655a51976a63ebfc71c0ea23d4217b77",
+      "title": "졸업기준(연합전공 벤처경영 2025-2학기 진입생부터)"
+    },
+    "156dab41ef548b23": {
+      "url": "https://me.snu.ac.kr/%ED%95%99%EB%B6%80-%EC%A1%B8%EC%97%85%EA%B7%9C%EC%A0%95/?mod=document&category1=%EB%8B%A4%EC%A0%84%EA%B3%B5+%EC%A1%B8%EC%97%85%EC%9D%B4%EC%88%98%EA%B7%9C%EC%A0%95&uid=16185&action=kboard_file_download&kboard-file-download-nonce=c65eb6ec47&file=file1",
+      "sha256": "0dcf70d25610d97ad6bf5a1c646693e8425369a6bcaeb1882b760d4a41ee957f",
+      "title": "기계공학부-복수-및-부전공-이수규정2020_2022학번_20210831.pdf"
+    },
+    "0c1c601a7c352bd6": {
+      "url": "https://cba.snu.ac.kr/download/8cezc7bz81dz8a4z7a5z864z7cez92dz014z2a0za2",
+      "sha256": "3ed4a29fe4fd9533360fc5edeb4f9aeff0a11d948386dcf1ea50fdb59b22ce66",
+      "title": "졸업기준(복수전공.부전공)"
+    },
+    "da1334162e4d76ab": {
+      "url": "https://aerospace.snu.ac.kr/download?ac=accz517z7d5zb24z4d2ze2bz7b6z4b6za22z959z4a",
+      "sha256": "b88f285932604931d05c990cfe6fd4c4427f0fb219418a38da9953708fadb8a5",
+      "title": "항공우주공학과 복수 및 부전공 이수규정(2020학번_2026.1학기 선발 자 부터)"
+    },
+    "fab09be783191c46": {
+      "url": "https://cse.snu.ac.kr/api/v1/file/1767846103557_%EB%B3%B5%EC%88%98%EC%A0%84%EA%B3%B5.pdf",
+      "sha256": "cedbbe7822a302c9a573b87df17ea4377601d24ada033e3ecbd19927fb42f711",
+      "title": "복수전공.pdf ( 788.53KiB )"
+    },
+    "1cde41bceed18ff0": {
+      "url": "https://aerospace.snu.ac.kr/download?ac=591z720z1dez757zc1dzc47zde2za6dzb9dz483z97",
+      "sha256": "4ecbec43975dcfd962f2b175d2c0e329c17cd5ace49a7bcc755ca1968df0e283",
+      "title": "항공우주공학과 복수 및 부전공 이수규정(2020학번_2026.1학기 이전 선발자)"
+    },
+    "5096d686efa25eaf": {
+      "url": "https://stat.snu.ac.kr/교과과정/학사과정/교과목-이수규정/2026학번/",
+      "sha256": "71a6c964f5465c22326bd630b03d5b7fa22e7e4d8845ebaba6a66513a9c3e5c1",
+      "title": "2026학번"
+    },
+    "46a3bf8b08bc8fde": {
+      "url": "https://aerospace.snu.ac.kr/download?ac=4d4z882ze7fzecbzf80z902zcf2zf62z16dzd43zf4",
+      "sha256": "17c3231a51f346b38bda8c1f4dc86dd2da06d69996e699e3970173fef983f153",
+      "title": "항공우주공학과 복수 및 부전공 이수규정(2021학번 이후_2025.1학기 이전 선발자)"
+    },
+    "review-20261213-aeed4be136b9c392": {
+      "url": "https://korean.snu.ac.kr/%ec%a1%b8%ec%97%85%ec%9a%94%ea%b1%b4/",
+      "sha256": "79a42f063fb17fca245b6a6a76224e133066fa7419fb47433865790fce5e2e37",
+      "title": "국어국문학과 졸업요건",
+      "reviewedAt": "2026-12-13"
+    },
+    "review-20261213-c636aa2492e88ed2": {
+      "url": "https://english.snu.ac.kr/undergraduate/english-second-major-and-minor/",
+      "sha256": "1e75fc3709faf876b2e36f9764217915c8e35fb607a713f0a98903cec9ccc0cc",
+      "title": "영어영문학과 복수·부전공",
+      "reviewedAt": "2026-12-13"
+    },
+    "review-20261213-94e2dde4391e5cad": {
+      "url": "https://german.snu.ac.kr/%EA%B3%B5%EC%A7%80%EC%82%AC%ED%95%AD/list/?category1=%EC%A1%B8%EC%97%85&mod=document&uid=1186",
+      "sha256": "691c908b2ddbe2a5e4ec3415a9b47b89d914414c143f23b1cd47f29dd5f52959",
+      "title": "독어독문학과 학번별 졸업규정",
+      "reviewedAt": "2026-12-13"
+    },
+    "review-20261213-d8f53bbd3702ca66": {
+      "url": "https://linguist.snu.ac.kr/%ea%b5%90%ec%9c%a1/%ed%95%99%eb%b6%80/%ec%9d%b4%ec%88%98%ea%b7%9c%ec%a0%95/",
+      "sha256": "82e9b5003c1fb0a76124d706c981bb06f9bfd10f9984297d054665a33dbd616e",
+      "title": "언어학과 학부 이수규정",
+      "reviewedAt": "2026-12-13"
+    },
+    "review-20261213-12a3f0d970c906eb": {
+      "url": "https://www.anthropology.or.kr/02_depart/depart0201.htm",
+      "sha256": "0ab2ef99b2151e5e0a26598c3ecdc2ad7afe332e590192c8b55d9f5ed5397b6a",
+      "title": "인류학과 학부 복수·부전공 이수규정",
+      "reviewedAt": "2026-12-13"
+    },
+    "review-20261213-2d66ed195c2eb802": {
+      "url": "https://psych.snu.ac.kr/undergrad/curriculum/",
+      "sha256": "85890a212441fe07aa0cb5989ad64aeb6f0be2b9f98c83400a453c5715135f82",
+      "title": "심리학과 복수·부전공 이수규정",
+      "reviewedAt": "2026-12-13"
+    },
+    "review-20261213-22813607235ebf0c": {
+      "url": "https://psir.snu.ac.kr/view/undergraduate/major",
+      "sha256": "8fdb8db0ae36cf276baf0366ba6c83963ccf89f747e2c3b7314f1a1cecf30f55",
+      "title": "정치외교학부 복수·부전공 규정",
+      "reviewedAt": "2026-12-13"
+    },
+    "review-20261213-96199f3b3bf061b4": {
+      "url": "https://physics.snu.ac.kr/academics/undergraduate/curriculum",
+      "sha256": "271e14f9b9e422b261706f9543856e1273c97fed9feece582b4278b39a86698b",
+      "title": "물리학전공 학번별 이수규정",
+      "reviewedAt": "2026-12-13"
+    },
+    "review-20261213-8bec5b748ac358c0": {
+      "url": "https://histoedu.snu.ac.kr/%eb%8b%a4%ec%a0%84%ea%b3%b5/",
+      "sha256": "a239be798b65a9e736be737bd8aa4eeb679b4d62cc10ebe6ec1baf1a42bcf9d9",
+      "title": "역사교육과 타과 복수·부전공 진입시기별 규정",
+      "reviewedAt": "2026-12-13"
+    },
+    "review-20261213-1d31f3bb22ffbd58": {
+      "url": "https://astron.snu.ac.kr/%ec%9d%b4%ec%88%98%ea%b7%9c%ec%a0%95_2019-2020%ed%95%99%eb%b2%88/",
+      "sha256": "e6ef0347e2386d1b3c9b9c3150eb36c7455357a7ca3fc7fa6654bcc007d2693b",
+      "title": "천문학전공 2020~2020학번 이수규정",
+      "reviewedAt": "2026-12-13",
+      "archivedSource": true
+    },
+    "review-20261213-d3b37afa0c5afd6e": {
+      "url": "https://astron.snu.ac.kr/%ec%9d%b4%ec%88%98%ea%b7%9c%ec%a0%95_2021-2024%ed%95%99%eb%b2%88/",
+      "sha256": "51bd8000f0ee905136cac0b494495a1c9576f43f3d60aa82419e05e1d5c5190b",
+      "title": "천문학전공 2021~2024학번 이수규정",
+      "reviewedAt": "2026-12-13",
+      "archivedSource": true
+    },
+    "review-20261213-8bff42d1240a3045": {
+      "url": "https://astron.snu.ac.kr/%ec%9d%b4%ec%88%98%ea%b7%9c%ec%a0%95_2025%ed%95%99%eb%b2%88/",
+      "sha256": "d5f036b4fbf38aa7fa5418e99b5df9ae3b95f03c1b362c6b59ef37e56889b8a4",
+      "title": "천문학전공 2025~2025학번 이수규정",
+      "reviewedAt": "2026-12-13",
+      "archivedSource": true
+    },
+    "review-20261213-f116347a423e1034": {
+      "url": "https://astron.snu.ac.kr/%ec%9d%b4%ec%88%98%ea%b7%9c%ec%a0%95_2026%ed%95%99%eb%b2%88/",
+      "sha256": "3cc4b5bad1369e936bbf88f26a1dae83eeb461a6a1333c7a841eafbc8c68faaf",
+      "title": "천문학전공 2026학번 이수규정",
+      "reviewedAt": "2026-12-13"
+    },
+    "review-20261213-93549a9540bf6ccb": {
+      "url": "https://ppe.snu.ac.kr/curriculum/",
+      "sha256": "a6bfbc9dc76b89a2e65122d3d532440b5d3facfec7173a53d40f8eb2280ab430",
+      "title": "정치경제철학 연합·기존 연계전공 이수규정",
+      "reviewedAt": "2026-12-13"
+    },
+    "review-20261213-816fb31ecf9ef27f": {
+      "url": "https://sts.snu.ac.kr/%ec%a0%84%ec%b2%b4-%ea%b5%90%ea%b3%bc%eb%aa%a9-%eb%b0%8f-%ec%9d%b4%ec%88%98-%ea%b7%9c%ec%a0%95/",
+      "sha256": "d33f5d9d21370f12bca284dcc236d8fd2b85030ece40b383fd5aed0eeeec453e",
+      "title": "과학기술학 연계전공 2023~2026 선발연도별 이수규정",
+      "reviewedAt": "2026-12-13"
+    },
+    "review-20261213-54dc9ff6e2f23c3a": {
+      "url": "https://isc.snu.ac.kr/%ec%a1%b8%ec%97%85%ec%9a%94%ea%b1%b4%ec%9d%b4%ec%88%98%ea%b7%9c%ec%a0%95/",
+      "sha256": "94b6bb9c17d1ef840e5e0208eb151b95e3470dfd6207f8a9404b550603188398",
+      "title": "정보문화학 연합전공 졸업 이수규정",
+      "reviewedAt": "2026-12-13"
+    },
+    "review-20261213-3fcdea92f11d57ef": {
+      "url": "https://foodnutrition.snu.ac.kr/%ec%a0%84%ea%b3%b5-%ec%9d%b4%ec%88%98-%ea%b7%9c%ec%a0%95/",
+      "sha256": "ab79ecb81de97afe7e0672630fde5e219376c41aa9fccae873f40bb0f7f8551b",
+      "title": "식품영양학과 전공 이수규정",
+      "reviewedAt": "2026-12-13",
+      "archivedSource": true
+    },
+    "review-20261213-42e767d991702911": {
+      "url": "https://clothing.snu.ac.kr/%ec%a1%b8%ec%97%85%ec%9a%94%ea%b1%b4/",
+      "sha256": "badd552d2a9275affa1450a493be048fdbfa31b173cc2bd9fb2c676c2ac0fed3",
+      "title": "의류학과 복수·부전공 졸업요건",
+      "reviewedAt": "2026-12-13"
     }
   },
   "items": [
@@ -127,7 +239,118 @@
           "minorCredits": 21
         }
       ],
-      "variants": [],
+      "variants": [
+        {
+          "id": "korean-double",
+          "types": [
+            "double"
+          ],
+          "conditions": {
+            "entryMin": 2020,
+            "entryMax": 2026
+          },
+          "sourceId": "review-20261213-aeed4be136b9c392",
+          "coverageComplete": false,
+          "minimumGpa": 2,
+          "minimumCredits": 39,
+          "groups": [
+            {
+              "id": "required",
+              "courses": [
+                {
+                  "name": "한국어연구입문"
+                },
+                {
+                  "name": "한국어의 역사"
+                },
+                {
+                  "name": "한국고전문학사"
+                },
+                {
+                  "name": "한국현대문학사"
+                }
+              ]
+            }
+          ],
+          "supplementalGroups": [
+            {
+              "id": "classics",
+              "courses": [
+                {
+                  "name": "소그룹 고전원전읽기 1"
+                },
+                {
+                  "name": "소그룹 고전원전읽기 2"
+                }
+              ],
+              "minimumCount": 1
+            }
+          ],
+          "minimumForeignLanguageCourses": 3,
+          "minimumSecondForeignCourses": 1,
+          "milestones": [
+            {
+              "id": "second-language",
+              "label": "영어 외 제2외국어 교양 1과목 C- 이상 이수"
+            },
+            {
+              "id": "thesis",
+              "label": "졸업논문 제출·발표 심사 통과"
+            },
+            {
+              "id": "fieldtrip",
+              "label": "학술답사 1회 참여"
+            }
+          ],
+          "foreignLanguageExcludeExchange": true,
+          "notes": [
+            "고전문헌번역연습 1의 번역과제로 논문 대체 시 학과 승인 여부를 확인해 주세요."
+          ],
+          "minimumRequiredCredits": 12,
+          "minimumElectiveCredits": 27
+        },
+        {
+          "id": "korean-minor",
+          "types": [
+            "minor"
+          ],
+          "conditions": {
+            "entryMin": 2020,
+            "entryMax": 2026
+          },
+          "sourceId": "review-20261213-aeed4be136b9c392",
+          "coverageComplete": false,
+          "minimumGpa": 2,
+          "minimumCredits": 21,
+          "groups": [
+            {
+              "id": "required",
+              "courses": [
+                {
+                  "name": "한국어연구입문"
+                },
+                {
+                  "name": "한국어의 역사"
+                },
+                {
+                  "name": "한국고전문학사"
+                },
+                {
+                  "name": "한국현대문학사"
+                }
+              ]
+            }
+          ],
+          "milestones": [
+            {
+              "id": "fieldtrip",
+              "label": "학술답사 1회 참여"
+            }
+          ],
+          "minimumRequiredCredits": 12,
+          "minimumElectiveCredits": 9
+        }
+      ],
       "requiresStandardYear": false,
       "standardYears": [],
       "commonSourceId": "f3a0a32d9388a775",
@@ -167,7 +390,29 @@
           "minorCredits": 21
         }
       ],
-      "variants": [],
+      "variants": [
+        {
+          "id": "english-minor",
+          "types": [
+            "minor"
+          ],
+          "conditions": {
+            "entryMin": 2020,
+            "entryMax": 2026
+          },
+          "sourceId": "review-20261213-c636aa2492e88ed2",
+          "coverageComplete": false,
+          "minimumGpa": 2,
+          "minimumCredits": 21,
+          "noRequiredCoursesConfirmed": true,
+          "groups": [],
+          "notes": [
+            "학과는 부전공 21학점·평점 2.0 외 별도 요건이 없다고 명시합니다."
+          ],
+          "minimumRequiredCredits": 0,
+          "minimumElectiveCredits": 21
+        }
+      ],
       "requiresStandardYear": false,
       "standardYears": [],
       "commonSourceId": "f3a0a32d9388a775",
@@ -207,7 +452,218 @@
           "minorCredits": 21
         }
       ],
-      "variants": [],
+      "variants": [
+        {
+          "id": "german-double-2020",
+          "types": [
+            "double"
+          ],
+          "conditions": {
+            "entryMin": 2020,
+            "entryMax": 2025
+          },
+          "sourceId": "review-20261213-94e2dde4391e5cad",
+          "coverageComplete": false,
+          "minimumGpa": 2,
+          "minimumCredits": 39,
+          "groups": [
+            {
+              "id": "required",
+              "courses": [
+                {
+                  "name": "독문번역연습 1"
+                },
+                {
+                  "name": "독문법 및 작문"
+                },
+                {
+                  "name": "고급독일어 1"
+                }
+              ]
+            },
+            {
+              "id": "thesis-seminar",
+              "courses": [
+                {
+                  "name": "독어독문학특강"
+                }
+              ]
+            }
+          ],
+          "supplementalGroups": [
+            {
+              "id": "classics",
+              "courses": [
+                {
+                  "name": "소그룹 고전원전읽기 1"
+                },
+                {
+                  "name": "소그룹 고전원전읽기 2"
+                }
+              ],
+              "minimumCount": 1
+            }
+          ],
+          "minimumForeignLanguageCourses": 3,
+          "minimumSecondForeignCourses": 1,
+          "milestones": [
+            {
+              "id": "second-language",
+              "label": "영어 외 제2외국어 교양 1과목 C- 이상 이수"
+            },
+            {
+              "id": "thesis",
+              "label": "졸업논문 제출·발표 심사 통과"
+            },
+            {
+              "id": "german-qualification",
+              "label": "독일어 B2 이상 자격·학번별 세부점수 충족 및 졸업 직전 학기까지 제출"
+            },
+            {
+              "id": "german-lecture",
+              "label": "외국어진행 3과목 중 독일어진행 1과목 이상 이수"
+            }
+          ],
+          "notes": [
+            "2021학번부터 B2는 평균 70·영역별 하한, TestDaF는 영역별 3·총 14 기준을 확인해 주세요. B2 이하는 대학 입학 후 취득한 성적이어야 합니다."
+          ]
+        },
+        {
+          "id": "german-minor-2020",
+          "types": [
+            "minor"
+          ],
+          "conditions": {
+            "entryMin": 2020,
+            "entryMax": 2025
+          },
+          "sourceId": "review-20261213-94e2dde4391e5cad",
+          "coverageComplete": false,
+          "minimumGpa": 2,
+          "minimumCredits": 21,
+          "groups": [
+            {
+              "id": "required",
+              "courses": [
+                {
+                  "name": "독문번역연습 1"
+                },
+                {
+                  "name": "독문법 및 작문"
+                },
+                {
+                  "name": "고급독일어 1"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "german-double-2026",
+          "types": [
+            "double"
+          ],
+          "conditions": {
+            "entryMin": 2026,
+            "entryMax": 2026
+          },
+          "sourceId": "review-20261213-94e2dde4391e5cad",
+          "coverageComplete": false,
+          "minimumGpa": 2,
+          "minimumCredits": 39,
+          "groups": [
+            {
+              "id": "required",
+              "courses": [
+                {
+                  "name": "독문학이란 무엇인가"
+                },
+                {
+                  "name": "독어학이란 무엇인가"
+                },
+                {
+                  "name": "고급독일어 1"
+                }
+              ]
+            },
+            {
+              "id": "thesis-seminar",
+              "courses": [
+                {
+                  "name": "독어독문학특강"
+                }
+              ]
+            }
+          ],
+          "supplementalGroups": [
+            {
+              "id": "classics",
+              "courses": [
+                {
+                  "name": "소그룹 고전원전읽기 1"
+                },
+                {
+                  "name": "소그룹 고전원전읽기 2"
+                }
+              ],
+              "minimumCount": 1
+            }
+          ],
+          "minimumForeignLanguageCourses": 3,
+          "minimumSecondForeignCourses": 1,
+          "milestones": [
+            {
+              "id": "second-language",
+              "label": "영어 외 제2외국어 교양 1과목 C- 이상 이수"
+            },
+            {
+              "id": "thesis",
+              "label": "졸업논문 제출·발표 심사 통과"
+            },
+            {
+              "id": "german-qualification",
+              "label": "독일어 B2 이상 자격·학번별 세부점수 충족 및 졸업 직전 학기까지 제출"
+            },
+            {
+              "id": "german-lecture",
+              "label": "외국어진행 3과목 중 독일어진행 1과목 이상 이수"
+            }
+          ],
+          "notes": [
+            "2021학번부터 B2는 평균 70·영역별 하한, TestDaF는 영역별 3·총 14 기준을 확인해 주세요. B2 이하는 대학 입학 후 취득한 성적이어야 합니다."
+          ]
+        },
+        {
+          "id": "german-minor-2026",
+          "types": [
+            "minor"
+          ],
+          "conditions": {
+            "entryMin": 2026,
+            "entryMax": 2026
+          },
+          "sourceId": "review-20261213-94e2dde4391e5cad",
+          "coverageComplete": false,
+          "minimumGpa": 2,
+          "minimumCredits": 21,
+          "groups": [
+            {
+              "id": "required",
+              "courses": [
+                {
+                  "name": "독문학이란 무엇인가"
+                },
+                {
+                  "name": "독어학이란 무엇인가"
+                },
+                {
+                  "name": "고급독일어 1"
+                }
+              ]
+            }
+          ]
+        }
+      ],
       "requiresStandardYear": false,
       "standardYears": [],
       "commonSourceId": "f3a0a32d9388a775",
@@ -267,7 +723,114 @@
           "minorCredits": 21
         }
       ],
-      "variants": [],
+      "variants": [
+        {
+          "id": "linguistics-double",
+          "types": [
+            "double"
+          ],
+          "conditions": {
+            "entryMin": 2020,
+            "entryMax": 2026
+          },
+          "sourceId": "review-20261213-d8f53bbd3702ca66",
+          "coverageComplete": false,
+          "minimumGpa": 2,
+          "minimumCredits": 39,
+          "groups": [
+            {
+              "id": "required",
+              "courses": [
+                {
+                  "name": "말소리의 세계",
+                  "code": "100.131"
+                },
+                {
+                  "name": "컴퓨터언어학",
+                  "code": "108.413A"
+                },
+                {
+                  "name": "역사비교언어학",
+                  "code": "108.312"
+                },
+                {
+                  "name": "통사론",
+                  "code": "108.315"
+                }
+              ]
+            }
+          ],
+          "maximumExternalCredits": 6,
+          "supplementalGroups": [
+            {
+              "id": "classics",
+              "courses": [
+                {
+                  "name": "소그룹 고전원전읽기 1"
+                },
+                {
+                  "name": "소그룹 고전원전읽기 2"
+                }
+              ],
+              "minimumCount": 1
+            }
+          ],
+          "minimumForeignLanguageCourses": 3,
+          "minimumSecondForeignCourses": 1,
+          "milestones": [
+            {
+              "id": "second-language",
+              "label": "영어 외 제2외국어 교양 1과목 C- 이상 이수"
+            },
+            {
+              "id": "thesis",
+              "label": "졸업논문 제출·발표 심사 통과"
+            }
+          ],
+          "minimumRequiredCredits": 12,
+          "minimumElectiveCredits": 27
+        },
+        {
+          "id": "linguistics-minor",
+          "types": [
+            "minor"
+          ],
+          "conditions": {
+            "entryMin": 2020,
+            "entryMax": 2026
+          },
+          "sourceId": "review-20261213-d8f53bbd3702ca66",
+          "coverageComplete": false,
+          "minimumGpa": 2,
+          "minimumCredits": 21,
+          "groups": [
+            {
+              "id": "required",
+              "courses": [
+                {
+                  "name": "말소리의 세계",
+                  "code": "100.131"
+                },
+                {
+                  "name": "컴퓨터언어학",
+                  "code": "108.413A"
+                },
+                {
+                  "name": "역사비교언어학",
+                  "code": "108.312"
+                },
+                {
+                  "name": "통사론",
+                  "code": "108.315"
+                }
+              ]
+            }
+          ],
+          "maximumExternalCredits": 3,
+          "minimumRequiredCredits": 12,
+          "minimumElectiveCredits": 9
+        }
+      ],
       "requiresStandardYear": false,
       "standardYears": [],
       "commonSourceId": "f3a0a32d9388a775",
@@ -347,7 +910,49 @@
           "minorCredits": 21
         }
       ],
-      "variants": [],
+      "variants": [
+        {
+          "id": "정치학전공-minor",
+          "types": [
+            "minor"
+          ],
+          "conditions": {
+            "entryMin": 2020,
+            "entryMax": 2026
+          },
+          "sourceId": "review-20261213-22813607235ebf0c",
+          "coverageComplete": false,
+          "minimumGpa": 2,
+          "minimumCredits": 21,
+          "groups": [
+            {
+              "id": "required",
+              "courses": [
+                {
+                  "name": "정치학원론",
+                  "code": "200.103"
+                },
+                {
+                  "name": "국제정치학개론",
+                  "code": "200.104"
+                }
+              ]
+            }
+          ],
+          "maximumExternalCredits": 0,
+          "minimumOwnCredits": 21,
+          "maximumExchangeCredits": 7,
+          "incompatibleMajors": [
+            "정치학전공",
+            "외교학전공"
+          ],
+          "notes": [
+            "정치학전공과 외교학전공은 복수·부전공 유형과 무관하게 동시에 이수할 수 없습니다. 전공주임 승인을 받은 해외수학 과목은 7학점까지 별도 인정됩니다."
+          ],
+          "minimumRequiredCredits": 6,
+          "minimumElectiveCredits": 15
+        }
+      ],
       "requiresStandardYear": false,
       "standardYears": [],
       "commonSourceId": "f3a0a32d9388a775",
@@ -367,7 +972,49 @@
           "minorCredits": 21
         }
       ],
-      "variants": [],
+      "variants": [
+        {
+          "id": "외교학전공-minor",
+          "types": [
+            "minor"
+          ],
+          "conditions": {
+            "entryMin": 2020,
+            "entryMax": 2026
+          },
+          "sourceId": "review-20261213-22813607235ebf0c",
+          "coverageComplete": false,
+          "minimumGpa": 2,
+          "minimumCredits": 21,
+          "groups": [
+            {
+              "id": "required",
+              "courses": [
+                {
+                  "name": "정치학원론",
+                  "code": "200.103"
+                },
+                {
+                  "name": "국제정치학개론",
+                  "code": "200.104"
+                }
+              ]
+            }
+          ],
+          "maximumExternalCredits": 0,
+          "minimumOwnCredits": 21,
+          "maximumExchangeCredits": 7,
+          "incompatibleMajors": [
+            "정치학전공",
+            "외교학전공"
+          ],
+          "notes": [
+            "정치학전공과 외교학전공은 복수·부전공 유형과 무관하게 동시에 이수할 수 없습니다. 전공주임 승인을 받은 해외수학 과목은 7학점까지 별도 인정됩니다."
+          ],
+          "minimumRequiredCredits": 6,
+          "minimumElectiveCredits": 15
+        }
+      ],
       "requiresStandardYear": false,
       "standardYears": [],
       "commonSourceId": "f3a0a32d9388a775",
@@ -427,7 +1074,84 @@
           "minorCredits": 21
         }
       ],
-      "variants": [],
+      "variants": [
+        {
+          "id": "anthropology-double",
+          "types": [
+            "double"
+          ],
+          "conditions": {
+            "entryMin": 2020,
+            "entryMax": 2026
+          },
+          "sourceId": "review-20261213-12a3f0d970c906eb",
+          "coverageComplete": false,
+          "minimumGpa": 2,
+          "minimumCredits": 39,
+          "groups": [
+            {
+              "id": "required",
+              "courses": [
+                {
+                  "name": "인류학사"
+                },
+                {
+                  "name": "인류학연구방법실습"
+                }
+              ]
+            }
+          ],
+          "minimumOwnCredits": 30,
+          "supplementalGroups": [
+            {
+              "id": "intro",
+              "courses": [
+                {
+                  "name": "인류학개론"
+                },
+                {
+                  "name": "인류학의 이해"
+                }
+              ],
+              "minimumCount": 1
+            }
+          ],
+          "milestones": [
+            {
+              "id": "thesis",
+              "label": "지도교수 배정·졸업논문 심사 통과 및 제출"
+            }
+          ],
+          "minimumRequiredCredits": 6,
+          "minimumElectiveCredits": 33
+        },
+        {
+          "id": "anthropology-minor",
+          "types": [
+            "minor"
+          ],
+          "conditions": {
+            "entryMin": 2020,
+            "entryMax": 2026
+          },
+          "sourceId": "review-20261213-12a3f0d970c906eb",
+          "coverageComplete": false,
+          "minimumGpa": 2,
+          "minimumCredits": 21,
+          "groups": [
+            {
+              "id": "required",
+              "courses": [
+                {
+                  "name": "인류학연구방법실습"
+                }
+              ]
+            }
+          ],
+          "minimumRequiredCredits": 3,
+          "minimumElectiveCredits": 18
+        }
+      ],
       "requiresStandardYear": false,
       "standardYears": [],
       "commonSourceId": "f3a0a32d9388a775",
@@ -447,7 +1171,86 @@
           "minorCredits": 21
         }
       ],
-      "variants": [],
+      "variants": [
+        {
+          "id": "psychology-double",
+          "types": [
+            "double"
+          ],
+          "conditions": {
+            "entryMin": 2020,
+            "entryMax": 2026
+          },
+          "sourceId": "review-20261213-2d66ed195c2eb802",
+          "coverageComplete": false,
+          "minimumGpa": 2,
+          "minimumCredits": 39,
+          "groups": [
+            {
+              "id": "required",
+              "courses": [
+                {
+                  "name": "심리통계학",
+                  "code": "207.202"
+                },
+                {
+                  "name": "실험심리입문 및 실험",
+                  "code": "207.214"
+                }
+              ]
+            }
+          ],
+          "maximumExternalCredits": 9,
+          "externalSuExcludedFrom": "2022-1",
+          "milestones": [
+            {
+              "id": "thesis",
+              "label": "지도교수 승인 졸업논문 제출"
+            }
+          ],
+          "notes": [
+            "타과 인정 3과목의 2023-1 이전 이수분 인정 여부는 별도 확인해 주세요."
+          ],
+          "minimumRequiredCredits": 6,
+          "minimumElectiveCredits": 33
+        },
+        {
+          "id": "psychology-minor",
+          "types": [
+            "minor"
+          ],
+          "conditions": {
+            "entryMin": 2020,
+            "entryMax": 2026
+          },
+          "sourceId": "review-20261213-2d66ed195c2eb802",
+          "coverageComplete": false,
+          "minimumGpa": 2,
+          "minimumCredits": 21,
+          "groups": [],
+          "noRequiredCoursesConfirmed": true,
+          "maximumExternalCredits": 0,
+          "externalLimitExemptCodes": [
+            "M2170.007100"
+          ],
+          "supplementalGroups": [
+            {
+              "id": "intro",
+              "courses": [
+                {
+                  "name": "심리학개론",
+                  "code": "E11.146"
+                }
+              ]
+            }
+          ],
+          "notes": [
+            "심리학개론 3학점은 전공 21학점과 별도입니다. 사회과학 고전강독 6은 학과가 별도 인정한 공통과목입니다."
+          ],
+          "minimumRequiredCredits": 0,
+          "minimumElectiveCredits": 21
+        }
+      ],
       "requiresStandardYear": false,
       "standardYears": [],
       "commonSourceId": "f3a0a32d9388a775",
@@ -906,7 +1709,558 @@
           "minorCredits": 21
         }
       ],
-      "variants": [],
+      "variants": [
+        {
+          "id": "physics-double-2020",
+          "types": [
+            "double"
+          ],
+          "conditions": {
+            "entryMin": 2020,
+            "entryMax": 2023
+          },
+          "sourceId": "review-20261213-96199f3b3bf061b4",
+          "coverageComplete": false,
+          "minimumGpa": 2,
+          "minimumCredits": 39,
+          "minimumRequiredCredits": 25,
+          "minimumElectiveCredits": 14,
+          "groups": [
+            {
+              "id": "core",
+              "courses": [
+                {
+                  "name": "역학 1",
+                  "credits": 3,
+                  "code": "300.211"
+                },
+                {
+                  "name": "전기와 자기",
+                  "credits": 3,
+                  "code": "300.214"
+                },
+                {
+                  "name": "양자물리 1",
+                  "credits": 3,
+                  "code": "884.303"
+                },
+                {
+                  "name": "열과 통계물리",
+                  "credits": 3,
+                  "code": "884.302"
+                }
+              ]
+            },
+            {
+              "id": "practice",
+              "courses": [
+                {
+                  "name": "역학 1 연습",
+                  "credits": 1,
+                  "code": "3348.215"
+                },
+                {
+                  "name": "전기와 자기 연습",
+                  "credits": 1,
+                  "code": "3348.217"
+                },
+                {
+                  "name": "양자물리 1 연습",
+                  "credits": 1,
+                  "code": "3348.310"
+                },
+                {
+                  "name": "양자물리 2",
+                  "credits": 3,
+                  "code": "884.304"
+                },
+                {
+                  "name": "양자물리 2 연습",
+                  "credits": 1,
+                  "code": "3348.311"
+                },
+                {
+                  "name": "중급물리실험 1",
+                  "credits": 3,
+                  "code": "884.307A"
+                }
+              ]
+            }
+          ],
+          "maximumExternalCredits": 15,
+          "notes": [
+            "2020~2023 표와 본문 사이의 중급물리실험 2·전자학 및 계측론 표기 및 전기와 자기 연습 번호가 상충하여 나머지 필수 3학점의 인정과 대체과목을 확인해야 합니다."
+          ],
+          "milestones": [
+            {
+              "id": "thesis",
+              "label": "졸업논문 지도·심사 통과 및 제출"
+            }
+          ]
+        },
+        {
+          "id": "physics-minor-2020",
+          "types": [
+            "minor"
+          ],
+          "conditions": {
+            "entryMin": 2020,
+            "entryMax": 2023
+          },
+          "sourceId": "review-20261213-96199f3b3bf061b4",
+          "coverageComplete": false,
+          "minimumGpa": 2,
+          "minimumCredits": 21,
+          "minimumRequiredCredits": 12,
+          "minimumElectiveCredits": 9,
+          "groups": [
+            {
+              "id": "mechanics",
+              "courses": [
+                {
+                  "name": "역학 1",
+                  "credits": 3,
+                  "code": "300.211"
+                },
+                {
+                  "name": "단학기 역학",
+                  "credits": 3,
+                  "code": "300.209C"
+                }
+              ],
+              "minimumCount": 1
+            },
+            {
+              "id": "electricity",
+              "courses": [
+                {
+                  "name": "전기와 자기",
+                  "credits": 3,
+                  "code": "300.214"
+                },
+                {
+                  "name": "단학기 전자기학",
+                  "credits": 3,
+                  "code": "3342.002A"
+                }
+              ],
+              "minimumCount": 1
+            },
+            {
+              "id": "quantum",
+              "courses": [
+                {
+                  "name": "양자물리 1",
+                  "credits": 3,
+                  "code": "884.303"
+                },
+                {
+                  "name": "단학기 양자물리",
+                  "credits": 3,
+                  "code": "3342.305A"
+                }
+              ],
+              "minimumCount": 1
+            },
+            {
+              "id": "thermal",
+              "courses": [
+                {
+                  "name": "열과 통계물리",
+                  "credits": 3,
+                  "code": "884.302"
+                }
+              ]
+            }
+          ],
+          "maximumExternalCredits": 15,
+          "notes": []
+        },
+        {
+          "id": "physics-double-2024",
+          "types": [
+            "double"
+          ],
+          "conditions": {
+            "entryMin": 2024,
+            "entryMax": 2024
+          },
+          "sourceId": "review-20261213-96199f3b3bf061b4",
+          "coverageComplete": false,
+          "minimumGpa": 2,
+          "minimumCredits": 39,
+          "minimumRequiredCredits": 25,
+          "minimumElectiveCredits": 14,
+          "groups": [
+            {
+              "id": "core",
+              "courses": [
+                {
+                  "name": "역학",
+                  "credits": 3,
+                  "code": "M2173.004300"
+                },
+                {
+                  "name": "전기와 자기",
+                  "credits": 3,
+                  "code": "300.214"
+                },
+                {
+                  "name": "양자물리",
+                  "credits": 3,
+                  "code": "M1419.001300"
+                },
+                {
+                  "name": "열과 통계물리",
+                  "credits": 3,
+                  "code": "884.302"
+                }
+              ]
+            },
+            {
+              "id": "advanced",
+              "courses": [
+                {
+                  "name": "고급 양자물리",
+                  "credits": 3,
+                  "code": "M1419.001800"
+                },
+                {
+                  "name": "역학 연습",
+                  "credits": 1,
+                  "code": "M1419.001400"
+                },
+                {
+                  "name": "전기와 자기 연습",
+                  "credits": 1,
+                  "code": "3348.217"
+                },
+                {
+                  "name": "양자물리 연습",
+                  "credits": 1,
+                  "code": "M1419.001500"
+                },
+                {
+                  "name": "고급 양자물리 연습",
+                  "credits": 1,
+                  "code": "M1419.001900"
+                },
+                {
+                  "name": "중급물리실험 1",
+                  "credits": 3,
+                  "code": "884.307A"
+                },
+                {
+                  "name": "중급물리실험 2",
+                  "credits": 3,
+                  "code": "884.308A"
+                }
+              ]
+            }
+          ],
+          "maximumExternalCredits": 15,
+          "notes": [],
+          "milestones": [
+            {
+              "id": "thesis",
+              "label": "졸업논문 지도·심사 통과 및 제출"
+            }
+          ]
+        },
+        {
+          "id": "physics-minor-2024",
+          "types": [
+            "minor"
+          ],
+          "conditions": {
+            "entryMin": 2024,
+            "entryMax": 2024
+          },
+          "sourceId": "review-20261213-96199f3b3bf061b4",
+          "coverageComplete": false,
+          "minimumGpa": 2,
+          "minimumCredits": 21,
+          "minimumRequiredCredits": 12,
+          "minimumElectiveCredits": 9,
+          "groups": [
+            {
+              "id": "core",
+              "courses": [
+                {
+                  "name": "역학",
+                  "credits": 3,
+                  "code": "M2173.004300"
+                },
+                {
+                  "name": "양자물리",
+                  "credits": 3,
+                  "code": "M1419.001300"
+                },
+                {
+                  "name": "열과 통계물리",
+                  "credits": 3,
+                  "code": "884.302"
+                }
+              ]
+            },
+            {
+              "id": "electricity",
+              "courses": [
+                {
+                  "name": "전기와 자기",
+                  "credits": 3,
+                  "code": "300.214"
+                },
+                {
+                  "name": "단학기 전자기학",
+                  "credits": 3,
+                  "code": "3342.002A"
+                }
+              ],
+              "minimumCount": 1
+            }
+          ],
+          "maximumExternalCredits": 15,
+          "notes": []
+        },
+        {
+          "id": "physics-double-2025",
+          "types": [
+            "double"
+          ],
+          "conditions": {
+            "entryMin": 2025,
+            "entryMax": 2025
+          },
+          "sourceId": "review-20261213-96199f3b3bf061b4",
+          "coverageComplete": false,
+          "minimumGpa": 2,
+          "minimumCredits": 39,
+          "minimumRequiredCredits": 15,
+          "minimumElectiveCredits": 24,
+          "groups": [
+            {
+              "id": "core",
+              "courses": [
+                {
+                  "name": "역학",
+                  "credits": 3,
+                  "code": "M2173.004300"
+                },
+                {
+                  "name": "전기와 자기",
+                  "credits": 3,
+                  "code": "300.214"
+                },
+                {
+                  "name": "양자물리",
+                  "credits": 3,
+                  "code": "M1419.001300"
+                },
+                {
+                  "name": "열과 통계물리",
+                  "credits": 3,
+                  "code": "884.302"
+                }
+              ]
+            },
+            {
+              "id": "lab",
+              "courses": [
+                {
+                  "name": "중급물리실험 1",
+                  "credits": 3,
+                  "code": "884.307A"
+                },
+                {
+                  "name": "중급물리실험 2",
+                  "credits": 3,
+                  "code": "884.308A"
+                }
+              ],
+              "minimumCount": 1,
+              "minimumCredits": 3
+            }
+          ],
+          "maximumExternalCredits": 15,
+          "notes": [],
+          "milestones": [
+            {
+              "id": "thesis",
+              "label": "졸업논문 지도·심사 통과 및 제출"
+            }
+          ]
+        },
+        {
+          "id": "physics-minor-2025",
+          "types": [
+            "minor"
+          ],
+          "conditions": {
+            "entryMin": 2025,
+            "entryMax": 2025
+          },
+          "sourceId": "review-20261213-96199f3b3bf061b4",
+          "coverageComplete": false,
+          "minimumGpa": 2,
+          "minimumCredits": 21,
+          "minimumRequiredCredits": 12,
+          "minimumElectiveCredits": 9,
+          "groups": [
+            {
+              "id": "core",
+              "courses": [
+                {
+                  "name": "역학",
+                  "credits": 3,
+                  "code": "M2173.004300"
+                },
+                {
+                  "name": "양자물리",
+                  "credits": 3,
+                  "code": "M1419.001300"
+                },
+                {
+                  "name": "열과 통계물리",
+                  "credits": 3,
+                  "code": "884.302"
+                }
+              ]
+            },
+            {
+              "id": "electricity",
+              "courses": [
+                {
+                  "name": "전기와 자기",
+                  "credits": 3,
+                  "code": "300.214"
+                },
+                {
+                  "name": "단학기 전자기학",
+                  "credits": 3,
+                  "code": "3342.002A"
+                }
+              ],
+              "minimumCount": 1
+            }
+          ],
+          "maximumExternalCredits": 15,
+          "notes": []
+        },
+        {
+          "id": "physics-double-2026",
+          "types": [
+            "double"
+          ],
+          "conditions": {
+            "entryMin": 2026,
+            "entryMax": 2026
+          },
+          "sourceId": "review-20261213-96199f3b3bf061b4",
+          "coverageComplete": false,
+          "minimumGpa": 2,
+          "minimumCredits": 39,
+          "minimumRequiredCredits": 15,
+          "minimumElectiveCredits": 24,
+          "groups": [
+            {
+              "id": "core",
+              "courses": [
+                {
+                  "name": "역학",
+                  "credits": 3,
+                  "code": "M2173.004300"
+                },
+                {
+                  "name": "전기와 자기",
+                  "credits": 3,
+                  "code": "300.214"
+                },
+                {
+                  "name": "양자물리",
+                  "credits": 3,
+                  "code": "M1419.001300"
+                },
+                {
+                  "name": "열과 통계물리",
+                  "credits": 3,
+                  "code": "884.302"
+                }
+              ]
+            },
+            {
+              "id": "lab",
+              "courses": [
+                {
+                  "name": "중급물리실험 1",
+                  "credits": 3,
+                  "code": "884.307A"
+                },
+                {
+                  "name": "중급물리실험 2",
+                  "credits": 3,
+                  "code": "884.308A"
+                }
+              ],
+              "minimumCount": 1,
+              "minimumCredits": 3
+            }
+          ],
+          "maximumExternalCredits": 15,
+          "notes": [],
+          "milestones": [
+            {
+              "id": "thesis",
+              "label": "졸업논문 지도·심사 통과 및 제출"
+            }
+          ]
+        },
+        {
+          "id": "physics-minor-2026",
+          "types": [
+            "minor"
+          ],
+          "conditions": {
+            "entryMin": 2026,
+            "entryMax": 2026
+          },
+          "sourceId": "review-20261213-96199f3b3bf061b4",
+          "coverageComplete": false,
+          "minimumGpa": 2,
+          "minimumCredits": 21,
+          "minimumRequiredCredits": 12,
+          "minimumElectiveCredits": 9,
+          "groups": [
+            {
+              "id": "core",
+              "courses": [
+                {
+                  "name": "역학",
+                  "credits": 3,
+                  "code": "M2173.004300"
+                },
+                {
+                  "name": "전기와 자기",
+                  "credits": 3,
+                  "code": "300.214"
+                },
+                {
+                  "name": "양자물리",
+                  "credits": 3,
+                  "code": "M1419.001300"
+                },
+                {
+                  "name": "열과 통계물리",
+                  "credits": 3,
+                  "code": "884.302"
+                }
+              ]
+            }
+          ],
+          "maximumExternalCredits": 15,
+          "notes": []
+        }
+      ],
       "requiresStandardYear": false,
       "standardYears": [],
       "commonSourceId": "f3a0a32d9388a775",
@@ -926,7 +2280,570 @@
           "minorCredits": 21
         }
       ],
-      "variants": [],
+      "variants": [
+        {
+          "id": "astronomy-double-2020",
+          "types": [
+            "double"
+          ],
+          "conditions": {
+            "entryMin": 2020,
+            "entryMax": 2020
+          },
+          "sourceId": "review-20261213-1d31f3bb22ffbd58",
+          "coverageComplete": false,
+          "minimumGpa": 2,
+          "minimumCredits": 39,
+          "minimumRequiredCredits": 12,
+          "minimumElectiveCredits": 27,
+          "groups": [
+            {
+              "id": "required",
+              "courses": [
+                {
+                  "name": "천문관측 및 실험 1",
+                  "credits": 3,
+                  "code": "3345.319"
+                },
+                {
+                  "name": "천문관측 및 실험 2",
+                  "credits": 3,
+                  "code": "3345.320"
+                },
+                {
+                  "name": "천체물리학개론 1",
+                  "credits": 3,
+                  "code": "3345.322"
+                },
+                {
+                  "name": "천체물리학개론 2",
+                  "credits": 3,
+                  "code": "3345.420"
+                }
+              ]
+            },
+            {
+              "id": "astronomy-choice",
+              "courses": [
+                {
+                  "name": "항성과 항성계",
+                  "credits": 3,
+                  "code": "300.215"
+                },
+                {
+                  "name": "은하와 우주",
+                  "credits": 3,
+                  "code": "300.218"
+                },
+                {
+                  "name": "태양계천문학 및 실험",
+                  "credits": 3,
+                  "code": "3345.321"
+                },
+                {
+                  "name": "항성대기개론",
+                  "credits": 3,
+                  "code": "3345.421"
+                },
+                {
+                  "name": "현대우주론",
+                  "credits": 3,
+                  "code": "3348.454"
+                },
+                {
+                  "name": "개인천문연구",
+                  "credits": 3,
+                  "code": "3345.419",
+                  "countAs": "astronomy-research"
+                }
+              ],
+              "minimumCount": 2,
+              "elective": true,
+              "label": "지정 전공선택 2과목"
+            }
+          ],
+          "milestones": [
+            {
+              "id": "thesis",
+              "label": "졸업논문 제출·심사 통과"
+            }
+          ],
+          "notes": [
+            "개인천문연구와 졸업논문 교과목의 중복·대체 인정 범위는 학과 확인이 필요합니다."
+          ]
+        },
+        {
+          "id": "astronomy-minor-2020",
+          "types": [
+            "minor"
+          ],
+          "conditions": {
+            "entryMin": 2020,
+            "entryMax": 2020
+          },
+          "sourceId": "review-20261213-1d31f3bb22ffbd58",
+          "coverageComplete": false,
+          "minimumGpa": 2,
+          "minimumCredits": 21,
+          "minimumRequiredCredits": 12,
+          "minimumElectiveCredits": 9,
+          "groups": [
+            {
+              "id": "required",
+              "courses": [
+                {
+                  "name": "천문관측 및 실험 1",
+                  "credits": 3,
+                  "code": "3345.319"
+                },
+                {
+                  "name": "천문관측 및 실험 2",
+                  "credits": 3,
+                  "code": "3345.320"
+                },
+                {
+                  "name": "천체물리학개론 1",
+                  "credits": 3,
+                  "code": "3345.322"
+                },
+                {
+                  "name": "천체물리학개론 2",
+                  "credits": 3,
+                  "code": "3345.420"
+                }
+              ]
+            }
+          ],
+          "notes": [
+            "개인천문연구와 졸업논문 교과목의 중복·대체 인정 범위는 학과 확인이 필요합니다."
+          ]
+        },
+        {
+          "id": "astronomy-double-2021",
+          "types": [
+            "double"
+          ],
+          "conditions": {
+            "entryMin": 2021,
+            "entryMax": 2024
+          },
+          "sourceId": "review-20261213-d3b37afa0c5afd6e",
+          "coverageComplete": false,
+          "minimumGpa": 2,
+          "minimumCredits": 39,
+          "minimumRequiredCredits": 12,
+          "minimumElectiveCredits": 27,
+          "groups": [
+            {
+              "id": "required",
+              "courses": [
+                {
+                  "name": "천문관측 및 실험 1",
+                  "credits": 3,
+                  "code": "3345.319"
+                },
+                {
+                  "name": "천문관측 및 실험 2",
+                  "credits": 3,
+                  "code": "3345.320"
+                },
+                {
+                  "name": "천체물리학개론 1",
+                  "credits": 3,
+                  "code": "3345.322"
+                },
+                {
+                  "name": "천체물리학개론 2",
+                  "credits": 3,
+                  "code": "3345.420"
+                }
+              ]
+            },
+            {
+              "id": "astronomy-choice",
+              "courses": [
+                {
+                  "name": "항성과 항성계",
+                  "credits": 3,
+                  "code": "300.215"
+                },
+                {
+                  "name": "은하와 우주",
+                  "credits": 3,
+                  "code": "300.218"
+                },
+                {
+                  "name": "태양계천문학 및 실험",
+                  "credits": 3,
+                  "code": "3345.321"
+                },
+                {
+                  "name": "항성대기개론",
+                  "credits": 3,
+                  "code": "3345.421"
+                },
+                {
+                  "name": "현대우주론",
+                  "credits": 3,
+                  "code": "3348.454"
+                },
+                {
+                  "name": "개인천문연구",
+                  "credits": 3,
+                  "code": "3345.419",
+                  "countAs": "astronomy-research"
+                },
+                {
+                  "name": "졸업논문",
+                  "credits": 3,
+                  "code": "M1420.000400",
+                  "countAs": "astronomy-research"
+                },
+                {
+                  "name": "전산천문학",
+                  "credits": 3,
+                  "code": "3348.455"
+                },
+                {
+                  "name": "천문기기개론",
+                  "credits": 3,
+                  "code": "3348.456"
+                },
+                {
+                  "name": "우주환경",
+                  "credits": 3,
+                  "code": "3348.457"
+                }
+              ],
+              "minimumCount": 2,
+              "elective": true,
+              "label": "지정 전공선택 2과목"
+            }
+          ],
+          "milestones": [
+            {
+              "id": "thesis",
+              "label": "졸업논문 제출·심사 통과"
+            }
+          ],
+          "notes": [
+            "개인천문연구와 졸업논문 교과목의 중복·대체 인정 범위는 학과 확인이 필요합니다."
+          ]
+        },
+        {
+          "id": "astronomy-minor-2021",
+          "types": [
+            "minor"
+          ],
+          "conditions": {
+            "entryMin": 2021,
+            "entryMax": 2024
+          },
+          "sourceId": "review-20261213-d3b37afa0c5afd6e",
+          "coverageComplete": false,
+          "minimumGpa": 2,
+          "minimumCredits": 21,
+          "minimumRequiredCredits": 12,
+          "minimumElectiveCredits": 9,
+          "groups": [
+            {
+              "id": "required",
+              "courses": [
+                {
+                  "name": "천문관측 및 실험 1",
+                  "credits": 3,
+                  "code": "3345.319"
+                },
+                {
+                  "name": "천문관측 및 실험 2",
+                  "credits": 3,
+                  "code": "3345.320"
+                },
+                {
+                  "name": "천체물리학개론 1",
+                  "credits": 3,
+                  "code": "3345.322"
+                },
+                {
+                  "name": "천체물리학개론 2",
+                  "credits": 3,
+                  "code": "3345.420"
+                }
+              ]
+            }
+          ],
+          "notes": [
+            "개인천문연구와 졸업논문 교과목의 중복·대체 인정 범위는 학과 확인이 필요합니다."
+          ]
+        },
+        {
+          "id": "astronomy-double-2025",
+          "types": [
+            "double"
+          ],
+          "conditions": {
+            "entryMin": 2025,
+            "entryMax": 2025
+          },
+          "sourceId": "review-20261213-8bff42d1240a3045",
+          "coverageComplete": false,
+          "minimumGpa": 2,
+          "minimumCredits": 39,
+          "minimumRequiredCredits": 12,
+          "minimumElectiveCredits": 27,
+          "groups": [
+            {
+              "id": "required",
+              "courses": [
+                {
+                  "name": "천문관측 및 실험 1",
+                  "credits": 3,
+                  "code": "3345.319"
+                },
+                {
+                  "name": "천문관측 및 실험 2",
+                  "credits": 3,
+                  "code": "3345.320"
+                },
+                {
+                  "name": "천체물리학개론 1",
+                  "credits": 3,
+                  "code": "3345.322"
+                },
+                {
+                  "name": "천체물리학개론 2",
+                  "credits": 3,
+                  "code": "3345.420"
+                }
+              ]
+            },
+            {
+              "id": "astronomy-choice",
+              "courses": [
+                {
+                  "name": "항성과 항성계",
+                  "credits": 3,
+                  "code": "300.215"
+                },
+                {
+                  "name": "은하와 우주",
+                  "credits": 3,
+                  "code": "300.218"
+                },
+                {
+                  "name": "태양계천문학 및 실험",
+                  "credits": 3,
+                  "code": "3345.321"
+                },
+                {
+                  "name": "항성대기개론",
+                  "credits": 3,
+                  "code": "3345.421"
+                },
+                {
+                  "name": "현대우주론",
+                  "credits": 3,
+                  "code": "3348.454"
+                },
+                {
+                  "name": "개인천문연구",
+                  "credits": 3,
+                  "code": "3345.419",
+                  "countAs": "astronomy-research"
+                },
+                {
+                  "name": "졸업논문",
+                  "credits": 3,
+                  "code": "M1420.000400",
+                  "countAs": "astronomy-research"
+                },
+                {
+                  "name": "전산천문학",
+                  "credits": 3,
+                  "code": "3348.455"
+                },
+                {
+                  "name": "천문기기개론",
+                  "credits": 3,
+                  "code": "3348.456"
+                },
+                {
+                  "name": "우주환경",
+                  "credits": 3,
+                  "code": "3348.457"
+                }
+              ],
+              "minimumCount": 2,
+              "elective": true,
+              "label": "지정 전공선택 2과목"
+            }
+          ],
+          "milestones": [
+            {
+              "id": "thesis",
+              "label": "졸업논문 제출·심사 통과"
+            }
+          ],
+          "notes": [
+            "개인천문연구와 졸업논문 교과목의 중복·대체 인정 범위는 학과 확인이 필요합니다."
+          ]
+        },
+        {
+          "id": "astronomy-minor-2025",
+          "types": [
+            "minor"
+          ],
+          "conditions": {
+            "entryMin": 2025,
+            "entryMax": 2025
+          },
+          "sourceId": "review-20261213-8bff42d1240a3045",
+          "coverageComplete": false,
+          "minimumGpa": 2,
+          "minimumCredits": 21,
+          "minimumRequiredCredits": 12,
+          "minimumElectiveCredits": 9,
+          "groups": [
+            {
+              "id": "required",
+              "courses": [
+                {
+                  "name": "천문관측 및 실험 1",
+                  "credits": 3,
+                  "code": "3345.319"
+                },
+                {
+                  "name": "천문관측 및 실험 2",
+                  "credits": 3,
+                  "code": "3345.320"
+                },
+                {
+                  "name": "천체물리학개론 1",
+                  "credits": 3,
+                  "code": "3345.322"
+                },
+                {
+                  "name": "천체물리학개론 2",
+                  "credits": 3,
+                  "code": "3345.420"
+                }
+              ]
+            }
+          ],
+          "notes": [
+            "개인천문연구와 졸업논문 교과목의 중복·대체 인정 범위는 학과 확인이 필요합니다."
+          ]
+        },
+        {
+          "id": "astronomy-double-2026",
+          "types": [
+            "double"
+          ],
+          "conditions": {
+            "entryMin": 2026,
+            "entryMax": 2026
+          },
+          "sourceId": "review-20261213-f116347a423e1034",
+          "coverageComplete": false,
+          "minimumGpa": 2,
+          "minimumCredits": 39,
+          "minimumRequiredCredits": 18,
+          "minimumElectiveCredits": 21,
+          "groups": [
+            {
+              "id": "required",
+              "courses": [
+                {
+                  "name": "항성과 항성계",
+                  "credits": 3,
+                  "code": "300.215"
+                },
+                {
+                  "name": "은하와 우주",
+                  "credits": 3,
+                  "code": "300.218"
+                },
+                {
+                  "name": "천문관측 및 실험 1",
+                  "credits": 3,
+                  "code": "3345.319"
+                },
+                {
+                  "name": "천문관측 및 실험 2",
+                  "credits": 3,
+                  "code": "3345.320"
+                },
+                {
+                  "name": "천체물리학개론 1",
+                  "credits": 3,
+                  "code": "3345.322"
+                },
+                {
+                  "name": "천체물리학개론 2",
+                  "credits": 3,
+                  "code": "3345.420"
+                }
+              ]
+            }
+          ],
+          "minimumOwnElectiveCourses": 2,
+          "milestones": [
+            {
+              "id": "thesis",
+              "label": "졸업논문 제출·심사 통과"
+            }
+          ],
+          "notes": [
+            "2026학번부터 항성과 항성계·은하와 우주가 필수과목에 포함되고, 자체 개설 전공선택 2과목 이수 조건을 적용합니다."
+          ]
+        },
+        {
+          "id": "astronomy-minor-2026",
+          "types": [
+            "minor"
+          ],
+          "conditions": {
+            "entryMin": 2026,
+            "entryMax": 2026
+          },
+          "sourceId": "review-20261213-f116347a423e1034",
+          "coverageComplete": false,
+          "minimumGpa": 2,
+          "minimumCredits": 21,
+          "minimumRequiredCredits": 12,
+          "minimumElectiveCredits": 9,
+          "groups": [
+            {
+              "id": "required",
+              "courses": [
+                {
+                  "name": "항성과 항성계",
+                  "credits": 3,
+                  "code": "300.215"
+                },
+                {
+                  "name": "은하와 우주",
+                  "credits": 3,
+                  "code": "300.218"
+                },
+                {
+                  "name": "천문관측 및 실험 1",
+                  "credits": 3,
+                  "code": "3345.319"
+                },
+                {
+                  "name": "천문관측 및 실험 2",
+                  "credits": 3,
+                  "code": "3345.320"
+                }
+              ]
+            }
+          ],
+          "notes": [
+            "2026학번부터 항성과 항성계·은하와 우주가 필수과목에 포함되고, 자체 개설 전공선택 2과목 이수 조건을 적용합니다."
+          ]
+        }
+      ],
       "requiresStandardYear": false,
       "standardYears": [],
       "commonSourceId": "f3a0a32d9388a775",
@@ -3061,7 +4978,846 @@
           "major": "역사교육과"
         }
       ],
-      "variants": [],
+      "variants": [
+        {
+          "id": "history-education-double-2019",
+          "types": [
+            "double"
+          ],
+          "conditions": {
+            "entryMin": 2020,
+            "entryMax": 2026,
+            "approvalFrom": "2019-1",
+            "approvalBefore": "2023-1"
+          },
+          "sourceId": "review-20261213-8bec5b748ac358c0",
+          "coverageComplete": false,
+          "minimumGpa": 2,
+          "minimumCredits": 53,
+          "minimumRequiredCredits": 29,
+          "minimumElectiveCredits": 24,
+          "groups": [
+            {
+              "id": "required",
+              "courses": [
+                {
+                  "name": "서양사교육강독",
+                  "credits": 3,
+                  "code": "712.201"
+                },
+                {
+                  "name": "국사교육강독",
+                  "credits": 3,
+                  "code": "712.202"
+                },
+                {
+                  "name": "한국고대사",
+                  "credits": 3,
+                  "code": "712.211"
+                },
+                {
+                  "name": "서양고대사",
+                  "credits": 3,
+                  "code": "712.231"
+                },
+                {
+                  "name": "역사교육론",
+                  "credits": 3,
+                  "code": "712.301"
+                },
+                {
+                  "name": "한국근세사",
+                  "credits": 3,
+                  "code": "712.312"
+                },
+                {
+                  "name": "아시아사교육강독",
+                  "credits": 3,
+                  "code": "M1858.000200"
+                },
+                {
+                  "name": "동아시아근대사",
+                  "credits": 3,
+                  "code": "M1858.000300"
+                },
+                {
+                  "name": "역사적 사고와 논술",
+                  "credits": 2,
+                  "code": "712.303"
+                },
+                {
+                  "name": "역사논문세미나",
+                  "credits": 3,
+                  "code": "M1858.001100"
+                }
+              ]
+            },
+            {
+              "id": "teaching-materials",
+              "courses": [
+                {
+                  "name": "세계사교재연구 및 지도법",
+                  "credits": 3,
+                  "code": "712.401"
+                },
+                {
+                  "name": "국사교재연구 및 지도법",
+                  "credits": 3,
+                  "code": "712.402"
+                }
+              ],
+              "minimumCount": 2,
+              "elective": true,
+              "label": "교재연구 과목"
+            },
+            {
+              "id": "history-eras",
+              "courses": [
+                {
+                  "name": "한국근대사",
+                  "credits": 3,
+                  "code": "712.215"
+                },
+                {
+                  "name": "서양중세사",
+                  "credits": 3,
+                  "code": "712.232"
+                },
+                {
+                  "name": "서양근대사",
+                  "credits": 3,
+                  "code": "712.233B"
+                },
+                {
+                  "name": "한국중세사",
+                  "credits": 3,
+                  "code": "712.311"
+                },
+                {
+                  "name": "한국현대사",
+                  "credits": 3,
+                  "code": "712.317"
+                },
+                {
+                  "name": "20세기현대사",
+                  "credits": 3,
+                  "code": "712.332A"
+                },
+                {
+                  "name": "동아시아중세사",
+                  "credits": 3,
+                  "code": "M1858.000100"
+                },
+                {
+                  "name": "동아시아현대사",
+                  "credits": 3,
+                  "code": "M1858.000500"
+                }
+              ],
+              "minimumCount": 3,
+              "elective": true,
+              "label": "시대사 선택과목"
+            },
+            {
+              "id": "history-topics",
+              "courses": [
+                {
+                  "name": "한국문화사",
+                  "credits": 3,
+                  "code": "700.322A"
+                },
+                {
+                  "name": "아시아지역사특강",
+                  "credits": 3,
+                  "code": "712.223"
+                },
+                {
+                  "name": "역사와 역사교육",
+                  "credits": 3,
+                  "code": "712.302A"
+                },
+                {
+                  "name": "한국사회경제사",
+                  "credits": 3,
+                  "code": "712.316"
+                },
+                {
+                  "name": "세계사의 이해",
+                  "credits": 3,
+                  "code": "M0000.028700"
+                },
+                {
+                  "name": "동아시아사상사",
+                  "credits": 3,
+                  "code": "M1858.000700"
+                },
+                {
+                  "name": "한국의 정치사상과 제도",
+                  "credits": 3,
+                  "code": "M1858.000900"
+                },
+                {
+                  "name": "한국사 자료탐구",
+                  "credits": 3,
+                  "code": "M1858.001000"
+                }
+              ],
+              "minimumCount": 2,
+              "elective": true,
+              "label": "주제사 선택과목"
+            },
+            {
+              "id": "new-trends",
+              "courses": [
+                {
+                  "name": "역사연구의 새로운 동향",
+                  "credits": 3,
+                  "code": "M1858.000800"
+                }
+              ],
+              "elective": true,
+              "label": "역사연구의 새로운 동향"
+            }
+          ],
+          "supplementalGroups": [
+            {
+              "id": "classical-chinese",
+              "courses": [
+                {
+                  "name": "초급한문 1"
+                },
+                {
+                  "name": "초급한문 2"
+                }
+              ],
+              "minimumCount": 1
+            }
+          ],
+          "milestones": [
+            {
+              "id": "chinese-prerequisite",
+              "label": "국사교육강독 수강 전에 초급한문 1 또는 2 이수"
+            },
+            {
+              "id": "thesis",
+              "label": "졸업학기 졸업논문 제출"
+            }
+          ],
+          "notes": [
+            "교원자격 기본이수·영역별 대응과 진입 후 신설과목 인정은 별도 확인이 필요합니다."
+          ]
+        },
+        {
+          "id": "history-education-minor-2019",
+          "types": [
+            "minor"
+          ],
+          "conditions": {
+            "entryMin": 2020,
+            "entryMax": 2026,
+            "approvalFrom": "2019-1",
+            "approvalBefore": "2023-1"
+          },
+          "sourceId": "review-20261213-8bec5b748ac358c0",
+          "coverageComplete": false,
+          "minimumGpa": 2,
+          "minimumCredits": 36,
+          "minimumRequiredCredits": 24,
+          "minimumElectiveCredits": 12,
+          "groups": [
+            {
+              "id": "required",
+              "courses": [
+                {
+                  "name": "서양사교육강독",
+                  "credits": 3,
+                  "code": "712.201"
+                },
+                {
+                  "name": "국사교육강독",
+                  "credits": 3,
+                  "code": "712.202"
+                },
+                {
+                  "name": "한국고대사",
+                  "credits": 3,
+                  "code": "712.211"
+                },
+                {
+                  "name": "서양고대사",
+                  "credits": 3,
+                  "code": "712.231"
+                },
+                {
+                  "name": "역사교육론",
+                  "credits": 3,
+                  "code": "712.301"
+                },
+                {
+                  "name": "한국근세사",
+                  "credits": 3,
+                  "code": "712.312"
+                },
+                {
+                  "name": "아시아사교육강독",
+                  "credits": 3,
+                  "code": "M1858.000200"
+                },
+                {
+                  "name": "동아시아근대사",
+                  "credits": 3,
+                  "code": "M1858.000300"
+                }
+              ]
+            },
+            {
+              "id": "teaching-materials",
+              "courses": [
+                {
+                  "name": "세계사교재연구 및 지도법",
+                  "credits": 3,
+                  "code": "712.401"
+                },
+                {
+                  "name": "국사교재연구 및 지도법",
+                  "credits": 3,
+                  "code": "712.402"
+                }
+              ],
+              "minimumCount": 1,
+              "elective": true,
+              "label": "교재연구 과목"
+            },
+            {
+              "id": "history-eras",
+              "courses": [
+                {
+                  "name": "한국근대사",
+                  "credits": 3,
+                  "code": "712.215"
+                },
+                {
+                  "name": "서양중세사",
+                  "credits": 3,
+                  "code": "712.232"
+                },
+                {
+                  "name": "서양근대사",
+                  "credits": 3,
+                  "code": "712.233B"
+                },
+                {
+                  "name": "한국중세사",
+                  "credits": 3,
+                  "code": "712.311"
+                },
+                {
+                  "name": "한국현대사",
+                  "credits": 3,
+                  "code": "712.317"
+                },
+                {
+                  "name": "20세기현대사",
+                  "credits": 3,
+                  "code": "712.332A"
+                },
+                {
+                  "name": "동아시아중세사",
+                  "credits": 3,
+                  "code": "M1858.000100"
+                },
+                {
+                  "name": "동아시아현대사",
+                  "credits": 3,
+                  "code": "M1858.000500"
+                }
+              ],
+              "minimumCount": 2,
+              "elective": true,
+              "label": "시대사 선택과목"
+            },
+            {
+              "id": "history-topics",
+              "courses": [
+                {
+                  "name": "한국문화사",
+                  "credits": 3,
+                  "code": "700.322A"
+                },
+                {
+                  "name": "아시아지역사특강",
+                  "credits": 3,
+                  "code": "712.223"
+                },
+                {
+                  "name": "역사와 역사교육",
+                  "credits": 3,
+                  "code": "712.302A"
+                },
+                {
+                  "name": "한국사회경제사",
+                  "credits": 3,
+                  "code": "712.316"
+                },
+                {
+                  "name": "세계사의 이해",
+                  "credits": 3,
+                  "code": "M0000.028700"
+                },
+                {
+                  "name": "동아시아사상사",
+                  "credits": 3,
+                  "code": "M1858.000700"
+                },
+                {
+                  "name": "한국의 정치사상과 제도",
+                  "credits": 3,
+                  "code": "M1858.000900"
+                },
+                {
+                  "name": "한국사 자료탐구",
+                  "credits": 3,
+                  "code": "M1858.001000"
+                },
+                {
+                  "name": "역사연구의 새로운 동향",
+                  "credits": 3,
+                  "code": "M1858.000800"
+                }
+              ],
+              "minimumCount": 1,
+              "elective": true,
+              "label": "주제사 선택과목"
+            }
+          ],
+          "notes": [
+            "교원자격 기본이수·영역별 대응과 진입 후 신설과목 인정은 별도 확인이 필요합니다."
+          ]
+        },
+        {
+          "id": "history-education-double-2023",
+          "types": [
+            "double"
+          ],
+          "conditions": {
+            "entryMin": 2020,
+            "entryMax": 2026,
+            "approvalFrom": "2023-1"
+          },
+          "sourceId": "review-20261213-8bec5b748ac358c0",
+          "coverageComplete": false,
+          "minimumGpa": 2,
+          "minimumCredits": 53,
+          "minimumRequiredCredits": 29,
+          "minimumElectiveCredits": 24,
+          "groups": [
+            {
+              "id": "required",
+              "courses": [
+                {
+                  "name": "서양사교육강독",
+                  "credits": 3,
+                  "code": "712.201"
+                },
+                {
+                  "name": "국사교육강독",
+                  "credits": 3,
+                  "code": "712.202"
+                },
+                {
+                  "name": "한국고대사",
+                  "credits": 3,
+                  "code": "712.211"
+                },
+                {
+                  "name": "서양고대사",
+                  "credits": 3,
+                  "code": "712.231"
+                },
+                {
+                  "name": "역사교육론",
+                  "credits": 3,
+                  "code": "712.301"
+                },
+                {
+                  "name": "한국근세사",
+                  "credits": 3,
+                  "code": "712.312"
+                },
+                {
+                  "name": "아시아사교육강독",
+                  "credits": 3,
+                  "code": "M1858.000200"
+                },
+                {
+                  "name": "동아시아고중세사",
+                  "credits": 3,
+                  "code": "M1858.001200"
+                },
+                {
+                  "name": "역사적 사고와 논술",
+                  "credits": 2,
+                  "code": "712.303"
+                },
+                {
+                  "name": "역사논문세미나",
+                  "credits": 3,
+                  "code": "M1858.001100"
+                }
+              ]
+            },
+            {
+              "id": "teaching-materials",
+              "courses": [
+                {
+                  "name": "세계사교재연구 및 지도법",
+                  "credits": 3,
+                  "code": "712.401"
+                },
+                {
+                  "name": "국사교재연구 및 지도법",
+                  "credits": 3,
+                  "code": "712.402"
+                }
+              ],
+              "minimumCount": 2,
+              "elective": true,
+              "label": "교재연구 과목"
+            },
+            {
+              "id": "history-eras",
+              "courses": [
+                {
+                  "name": "한국근대사",
+                  "credits": 3,
+                  "code": "712.215"
+                },
+                {
+                  "name": "서양중세사",
+                  "credits": 3,
+                  "code": "712.232"
+                },
+                {
+                  "name": "서양근대사",
+                  "credits": 3,
+                  "code": "712.233B"
+                },
+                {
+                  "name": "한국중세사",
+                  "credits": 3,
+                  "code": "712.311"
+                },
+                {
+                  "name": "한국현대사",
+                  "credits": 3,
+                  "code": "712.317"
+                },
+                {
+                  "name": "20세기현대사",
+                  "credits": 3,
+                  "code": "712.332A"
+                },
+                {
+                  "name": "동아시아근세사",
+                  "credits": 3,
+                  "code": "M1858.001300"
+                },
+                {
+                  "name": "동아시아근현대사",
+                  "credits": 3,
+                  "code": "M1858.001400"
+                }
+              ],
+              "minimumCount": 3,
+              "elective": true,
+              "label": "시대사 선택과목"
+            },
+            {
+              "id": "history-topics",
+              "courses": [
+                {
+                  "name": "한국문화사",
+                  "credits": 3,
+                  "code": "700.322A"
+                },
+                {
+                  "name": "아시아지역사특강",
+                  "credits": 3,
+                  "code": "712.223"
+                },
+                {
+                  "name": "역사와 역사교육",
+                  "credits": 3,
+                  "code": "712.302A"
+                },
+                {
+                  "name": "한국사회경제사",
+                  "credits": 3,
+                  "code": "712.316"
+                },
+                {
+                  "name": "세계사의 이해",
+                  "credits": 3,
+                  "code": "M0000.028700"
+                },
+                {
+                  "name": "동아시아사상사",
+                  "credits": 3,
+                  "code": "M1858.000700"
+                },
+                {
+                  "name": "한국의 정치사상과 제도",
+                  "credits": 3,
+                  "code": "M1858.000900"
+                },
+                {
+                  "name": "통합사회교육론",
+                  "credits": 3,
+                  "code": "M1858.001500"
+                },
+                {
+                  "name": "한국사교육자료탐구",
+                  "credits": 3,
+                  "code": "M1858.001600"
+                }
+              ],
+              "minimumCount": 2,
+              "elective": true,
+              "label": "주제사 선택과목"
+            },
+            {
+              "id": "new-trends",
+              "courses": [
+                {
+                  "name": "역사연구의 새로운 동향",
+                  "credits": 3,
+                  "code": "M1858.000800"
+                }
+              ],
+              "elective": true,
+              "label": "역사연구의 새로운 동향"
+            }
+          ],
+          "supplementalGroups": [
+            {
+              "id": "classical-chinese",
+              "courses": [
+                {
+                  "name": "초급한문 1"
+                },
+                {
+                  "name": "초급한문 2"
+                }
+              ],
+              "minimumCount": 1
+            }
+          ],
+          "milestones": [
+            {
+              "id": "chinese-prerequisite",
+              "label": "국사교육강독 수강 전에 초급한문 1 또는 2 이수"
+            },
+            {
+              "id": "thesis",
+              "label": "졸업학기 졸업논문 제출"
+            }
+          ],
+          "notes": [
+            "교원자격 기본이수·영역별 대응과 진입 후 신설과목 인정은 별도 확인이 필요합니다."
+          ]
+        },
+        {
+          "id": "history-education-minor-2023",
+          "types": [
+            "minor"
+          ],
+          "conditions": {
+            "entryMin": 2020,
+            "entryMax": 2026,
+            "approvalFrom": "2023-1"
+          },
+          "sourceId": "review-20261213-8bec5b748ac358c0",
+          "coverageComplete": false,
+          "minimumGpa": 2,
+          "minimumCredits": 36,
+          "minimumRequiredCredits": 24,
+          "minimumElectiveCredits": 12,
+          "groups": [
+            {
+              "id": "required",
+              "courses": [
+                {
+                  "name": "서양사교육강독",
+                  "credits": 3,
+                  "code": "712.201"
+                },
+                {
+                  "name": "국사교육강독",
+                  "credits": 3,
+                  "code": "712.202"
+                },
+                {
+                  "name": "한국고대사",
+                  "credits": 3,
+                  "code": "712.211"
+                },
+                {
+                  "name": "서양고대사",
+                  "credits": 3,
+                  "code": "712.231"
+                },
+                {
+                  "name": "역사교육론",
+                  "credits": 3,
+                  "code": "712.301"
+                },
+                {
+                  "name": "한국근세사",
+                  "credits": 3,
+                  "code": "712.312"
+                },
+                {
+                  "name": "아시아사교육강독",
+                  "credits": 3,
+                  "code": "M1858.000200"
+                },
+                {
+                  "name": "동아시아고중세사",
+                  "credits": 3,
+                  "code": "M1858.001200"
+                }
+              ]
+            },
+            {
+              "id": "teaching-materials",
+              "courses": [
+                {
+                  "name": "세계사교재연구 및 지도법",
+                  "credits": 3,
+                  "code": "712.401"
+                },
+                {
+                  "name": "국사교재연구 및 지도법",
+                  "credits": 3,
+                  "code": "712.402"
+                }
+              ],
+              "minimumCount": 1,
+              "elective": true,
+              "label": "교재연구 과목"
+            },
+            {
+              "id": "history-eras",
+              "courses": [
+                {
+                  "name": "한국근대사",
+                  "credits": 3,
+                  "code": "712.215"
+                },
+                {
+                  "name": "서양중세사",
+                  "credits": 3,
+                  "code": "712.232"
+                },
+                {
+                  "name": "서양근대사",
+                  "credits": 3,
+                  "code": "712.233B"
+                },
+                {
+                  "name": "한국중세사",
+                  "credits": 3,
+                  "code": "712.311"
+                },
+                {
+                  "name": "한국현대사",
+                  "credits": 3,
+                  "code": "712.317"
+                },
+                {
+                  "name": "20세기현대사",
+                  "credits": 3,
+                  "code": "712.332A"
+                },
+                {
+                  "name": "동아시아근세사",
+                  "credits": 3,
+                  "code": "M1858.001300"
+                },
+                {
+                  "name": "동아시아근현대사",
+                  "credits": 3,
+                  "code": "M1858.001400"
+                }
+              ],
+              "minimumCount": 2,
+              "elective": true,
+              "label": "시대사 선택과목"
+            },
+            {
+              "id": "history-topics",
+              "courses": [
+                {
+                  "name": "한국문화사",
+                  "credits": 3,
+                  "code": "700.322A"
+                },
+                {
+                  "name": "아시아지역사특강",
+                  "credits": 3,
+                  "code": "712.223"
+                },
+                {
+                  "name": "역사와 역사교육",
+                  "credits": 3,
+                  "code": "712.302A"
+                },
+                {
+                  "name": "한국사회경제사",
+                  "credits": 3,
+                  "code": "712.316"
+                },
+                {
+                  "name": "세계사의 이해",
+                  "credits": 3,
+                  "code": "M0000.028700"
+                },
+                {
+                  "name": "동아시아사상사",
+                  "credits": 3,
+                  "code": "M1858.000700"
+                },
+                {
+                  "name": "한국의 정치사상과 제도",
+                  "credits": 3,
+                  "code": "M1858.000900"
+                },
+                {
+                  "name": "통합사회교육론",
+                  "credits": 3,
+                  "code": "M1858.001500"
+                },
+                {
+                  "name": "한국사교육자료탐구",
+                  "credits": 3,
+                  "code": "M1858.001600"
+                },
+                {
+                  "name": "역사연구의 새로운 동향",
+                  "credits": 3,
+                  "code": "M1858.000800"
+                }
+              ],
+              "minimumCount": 1,
+              "elective": true,
+              "label": "주제사 선택과목"
+            }
+          ],
+          "notes": [
+            "교원자격 기본이수·영역별 대응과 진입 후 신설과목 인정은 별도 확인이 필요합니다."
+          ]
+        }
+      ],
       "requiresStandardYear": false,
       "standardYears": [],
       "commonSourceId": "f3a0a32d9388a775",
@@ -3282,7 +6038,74 @@
           "minorCredits": 24
         }
       ],
-      "variants": [],
+      "variants": [
+        {
+          "id": "food-nutrition-double",
+          "types": [
+            "double"
+          ],
+          "conditions": {
+            "entryMin": 2020,
+            "entryMax": 2026
+          },
+          "sourceId": "review-20261213-3fcdea92f11d57ef",
+          "coverageComplete": false,
+          "minimumGpa": 2,
+          "minimumCredits": 39,
+          "groups": [],
+          "maximumExternalCredits": 9,
+          "forbiddenCourses": [
+            {
+              "name": "생활과학신입생세미나",
+              "aliases": [
+                "생활과학의 이해"
+              ]
+            },
+            {
+              "name": "현대인의 식생활"
+            },
+            {
+              "name": "현대사회와 패션"
+            }
+          ],
+          "notes": [
+            "해당 학번·전산 기준연도에 따른 필수과목 목록과 외국어진행강좌 3과목의 적용 범위를 확인해야 합니다. 타과 인정에는 학과장 승인이 필요합니다."
+          ]
+        },
+        {
+          "id": "food-nutrition-minor",
+          "types": [
+            "minor"
+          ],
+          "conditions": {
+            "entryMin": 2020,
+            "entryMax": 2026
+          },
+          "sourceId": "review-20261213-3fcdea92f11d57ef",
+          "coverageComplete": false,
+          "minimumGpa": 2,
+          "minimumCredits": 24,
+          "groups": [],
+          "maximumExternalCredits": 9,
+          "forbiddenCourses": [
+            {
+              "name": "생활과학신입생세미나",
+              "aliases": [
+                "생활과학의 이해"
+              ]
+            },
+            {
+              "name": "현대인의 식생활"
+            },
+            {
+              "name": "현대사회와 패션"
+            }
+          ],
+          "notes": [
+            "해당 학번·전산 기준연도에 따른 필수과목 목록과 외국어진행강좌 3과목의 적용 범위를 확인해야 합니다. 타과 인정에는 학과장 승인이 필요합니다."
+          ]
+        }
+      ],
       "requiresStandardYear": false,
       "standardYears": [],
       "commonSourceId": "f3a0a32d9388a775",
@@ -3302,7 +6125,76 @@
           "minorCredits": 24
         }
       ],
-      "variants": [],
+      "variants": [
+        {
+          "id": "clothing-double",
+          "types": [
+            "double"
+          ],
+          "conditions": {
+            "entryMin": 2020,
+            "entryMax": 2026
+          },
+          "sourceId": "review-20261213-42e767d991702911",
+          "coverageComplete": false,
+          "minimumGpa": 2,
+          "minimumCredits": 39,
+          "groups": [],
+          "noRequiredCoursesConfirmed": true,
+          "forbiddenCourses": [
+            {
+              "name": "생활과학신입생세미나",
+              "aliases": [
+                "생활과학의 이해"
+              ]
+            }
+          ],
+          "milestones": [
+            {
+              "id": "thesis-application",
+              "label": "전공 24학점 이수 후 졸업 한 학기 전까지 논문 신청"
+            },
+            {
+              "id": "thesis",
+              "label": "졸업논문 또는 승인된 대체과제 제출·심사"
+            }
+          ],
+          "notes": [
+            "생활과학신입생세미나는 복수·부전공자의 전공선택에도 포함되지 않습니다. 외국어진행 3과목·자체 전공 1과목의 다전공 적용 범위는 확인이 필요합니다."
+          ],
+          "minimumRequiredCredits": 0,
+          "minimumElectiveCredits": 39
+        },
+        {
+          "id": "clothing-minor",
+          "types": [
+            "minor"
+          ],
+          "conditions": {
+            "entryMin": 2020,
+            "entryMax": 2026
+          },
+          "sourceId": "review-20261213-42e767d991702911",
+          "coverageComplete": false,
+          "minimumGpa": 2,
+          "minimumCredits": 24,
+          "groups": [],
+          "noRequiredCoursesConfirmed": true,
+          "forbiddenCourses": [
+            {
+              "name": "생활과학신입생세미나",
+              "aliases": [
+                "생활과학의 이해"
+              ]
+            }
+          ],
+          "notes": [
+            "생활과학신입생세미나는 복수·부전공자의 전공선택에도 포함되지 않습니다. 외국어진행 3과목·자체 전공 1과목의 다전공 적용 범위는 확인이 필요합니다."
+          ],
+          "minimumRequiredCredits": 0,
+          "minimumElectiveCredits": 24
+        }
+      ],
       "requiresStandardYear": false,
       "standardYears": [],
       "commonSourceId": "f3a0a32d9388a775",
@@ -3586,7 +6478,52 @@
       "name": "정보문화학",
       "historical": false,
       "baselineRows": [],
-      "variants": [],
+      "variants": [
+        {
+          "id": "information-culture-current",
+          "types": [
+            "combined"
+          ],
+          "conditions": {
+            "entryMin": 2020,
+            "entryMax": 2026
+          },
+          "sourceId": "review-20261213-54dc9ff6e2f23c3a",
+          "coverageComplete": false,
+          "minimumGpa": 2,
+          "minimumCredits": 39,
+          "minimumRequiredCredits": 12,
+          "minimumElectiveCredits": 27,
+          "minimumRequiredCourseCount": 4,
+          "minimumElectiveCourseCount": 9,
+          "requiredClassificationComplete": false,
+          "groups": [
+            {
+              "id": "thesis-practice",
+              "courses": [
+                {
+                  "name": "산학연구실습"
+                },
+                {
+                  "name": "창의연구실습"
+                }
+              ],
+              "minimumCount": 1,
+              "elective": true,
+              "label": "졸업논문 대체 실습과목"
+            }
+          ],
+          "milestones": [
+            {
+              "id": "audit",
+              "label": "정보문화학 졸업사정·이수확인서 제출"
+            }
+          ],
+          "notes": [
+            "전공필수 4과목의 전체 목록과 학번별 변경·동일대체과목을 추가 확인해야 합니다. 지학과와의 중복인정은 지학과 제한도 함께 적용합니다."
+          ]
+        }
+      ],
       "requiresStandardYear": false,
       "standardYears": [],
       "commonSourceId": "f3a0a32d9388a775",
@@ -3726,7 +6663,206 @@
       "name": "정치-경제-철학",
       "historical": false,
       "baselineRows": [],
-      "variants": [],
+      "variants": [
+        {
+          "id": "ppe-combined-2024-2",
+          "types": [
+            "combined"
+          ],
+          "conditions": {
+            "entryMin": 2020,
+            "entryMax": 2026,
+            "approvalFrom": "2024-2"
+          },
+          "sourceId": "review-20261213-93549a9540bf6ccb",
+          "coverageComplete": false,
+          "minimumGpa": 2,
+          "minimumCredits": 39,
+          "minimumRequiredCredits": 3,
+          "minimumElectiveCredits": 36,
+          "groups": [
+            {
+              "id": "required",
+              "courses": [
+                {
+                  "name": "정치학원론",
+                  "credits": 3,
+                  "code": "200.103"
+                }
+              ],
+              "crossDepartment": true
+            },
+            {
+              "id": "convergence",
+              "courses": [
+                {
+                  "name": "정치경제철학 개론",
+                  "credits": 3,
+                  "code": "M3659.000100"
+                },
+                {
+                  "name": "정치경제철학을 위한 경제적 분석",
+                  "credits": 3,
+                  "code": "M3659.000300"
+                },
+                {
+                  "name": "시장과 윤리",
+                  "credits": 3,
+                  "code": "M3659.000200"
+                },
+                {
+                  "name": "자유주의 리더십",
+                  "credits": 3,
+                  "code": "M3659.000400"
+                }
+              ],
+              "minimumCredits": 6,
+              "minimumCount": 2,
+              "crossDepartment": true,
+              "elective": true,
+              "label": "정경철 융합 영역"
+            },
+            {
+              "id": "philosophy",
+              "courses": [
+                {
+                  "name": "윤리학",
+                  "credits": 3,
+                  "code": "113.343"
+                },
+                {
+                  "name": "사회철학",
+                  "credits": 3,
+                  "code": "113.345"
+                },
+                {
+                  "name": "기호논리학",
+                  "credits": 3,
+                  "code": "113.227"
+                },
+                {
+                  "name": "서양고대철학",
+                  "credits": 3,
+                  "code": "100.177"
+                },
+                {
+                  "name": "서양근대철학",
+                  "credits": 3,
+                  "code": "113.360"
+                },
+                {
+                  "name": "중국고대철학",
+                  "credits": 3,
+                  "code": "100.178"
+                }
+              ],
+              "minimumCredits": 6,
+              "minimumCount": 2,
+              "crossDepartment": true,
+              "elective": true,
+              "label": "철학 영역"
+            },
+            {
+              "id": "politics",
+              "courses": [
+                {
+                  "name": "정치학원론",
+                  "credits": 3,
+                  "code": "200.103"
+                },
+                {
+                  "name": "정치철학",
+                  "credits": 3,
+                  "code": "216A.405"
+                },
+                {
+                  "name": "비교정치론",
+                  "credits": 3,
+                  "code": "216A.202"
+                },
+                {
+                  "name": "국제정치경제론",
+                  "credits": 3,
+                  "code": "216B.223"
+                },
+                {
+                  "name": "외교론",
+                  "credits": 3,
+                  "code": "216B.340"
+                },
+                {
+                  "name": "국제정치학개론",
+                  "credits": 3,
+                  "code": "200.104"
+                }
+              ],
+              "minimumCredits": 6,
+              "minimumCount": 2,
+              "crossDepartment": true,
+              "elective": true,
+              "allowReuse": true,
+              "label": "정치외교학 영역"
+            },
+            {
+              "id": "microeconomics",
+              "courses": [
+                {
+                  "name": "경제원론 1",
+                  "credits": 3,
+                  "code": "200.105"
+                },
+                {
+                  "name": "미시경제이론",
+                  "credits": 3,
+                  "code": "212.201"
+                }
+              ],
+              "minimumCredits": 3,
+              "minimumCount": 1,
+              "crossDepartment": true,
+              "elective": true,
+              "label": "미시경제 영역"
+            },
+            {
+              "id": "macroeconomics",
+              "courses": [
+                {
+                  "name": "경제원론 2",
+                  "credits": 3,
+                  "code": "200.106"
+                },
+                {
+                  "name": "거시경제이론",
+                  "credits": 3,
+                  "code": "212.202"
+                }
+              ],
+              "minimumCredits": 3,
+              "minimumCount": 1,
+              "crossDepartment": true,
+              "elective": true,
+              "label": "거시경제 영역"
+            }
+          ],
+          "milestones": [
+            {
+              "id": "thesis-plan",
+              "label": "졸업학기 논문계획서 제출·지도교수 배정"
+            },
+            {
+              "id": "thesis",
+              "label": "졸업논문 발표·심사 통과 및 제출"
+            },
+            {
+              "id": "audit",
+              "label": "교과구분 변경·연합전공 이수확인서 제출"
+            }
+          ],
+          "notes": [
+            "인문대학 소그룹고전·제2외국어·외국어진행 의무는 이 연합전공에 적용하지 않습니다. 기존 연계에서 전환한 학생은 전환 승인 학기와 적용규정을 확인해 주세요."
+          ]
+        }
+      ],
       "requiresStandardYear": false,
       "standardYears": [],
       "commonSourceId": "f3a0a32d9388a775",
@@ -3838,7 +6974,1099 @@
       "name": "과학기술학",
       "historical": false,
       "baselineRows": [],
-      "variants": [],
+      "variants": [
+        {
+          "id": "sts-2023",
+          "types": [
+            "linked"
+          ],
+          "conditions": {
+            "entryMin": 2020,
+            "entryMax": 2026,
+            "approvalFrom": "2023-1",
+            "approvalBefore": "2024-1",
+            "regulationChoice": ""
+          },
+          "sourceId": "review-20261213-816fb31ecf9ef27f",
+          "coverageComplete": false,
+          "minimumGpa": 2,
+          "minimumCredits": 21,
+          "minimumRequiredCredits": 9,
+          "minimumElectiveCredits": 12,
+          "groups": [
+            {
+              "id": "exploration",
+              "courses": [
+                {
+                  "name": "과학혁명과 근대과학의 탄생",
+                  "credits": 3,
+                  "code": "300.301A"
+                },
+                {
+                  "name": "과학과 근대사회",
+                  "credits": 3,
+                  "code": "300.302"
+                },
+                {
+                  "name": "테크노사이언스의 역사와 철학",
+                  "credits": 3,
+                  "code": "300.306"
+                },
+                {
+                  "name": "과학기술과 법",
+                  "credits": 3,
+                  "code": "300.307"
+                },
+                {
+                  "name": "과학철학",
+                  "credits": 3,
+                  "code": "113.463"
+                },
+                {
+                  "name": "과학기술정책",
+                  "credits": 3,
+                  "code": "M2888.000100"
+                },
+                {
+                  "name": "과학기술학의 이해",
+                  "credits": 3,
+                  "code": "M2888.000700"
+                }
+              ],
+              "minimumCount": 3,
+              "minimumCredits": 9,
+              "crossDepartment": true,
+              "label": "탐색 교과목"
+            },
+            {
+              "id": "advanced",
+              "courses": [
+                {
+                  "name": "동아시아의 과학, 전통과 현대",
+                  "credits": 3,
+                  "code": "300.308"
+                },
+                {
+                  "name": "과학과 예술의 상호작용의 역사",
+                  "credits": 3,
+                  "code": "M2173.000200"
+                },
+                {
+                  "name": "과학기술과 젠더",
+                  "credits": 3,
+                  "code": "M2888.000200"
+                },
+                {
+                  "name": "과학기술과 환경",
+                  "credits": 3,
+                  "code": "M2888.000300"
+                },
+                {
+                  "name": "과학커뮤니케이션",
+                  "credits": 3,
+                  "code": "M2888.000400"
+                },
+                {
+                  "name": "한국현대과학기술발전사",
+                  "credits": 3,
+                  "code": "M2888.000600"
+                },
+                {
+                  "name": "미래 에너지 시스템과 과학정책",
+                  "credits": 3,
+                  "code": "M2888.000800"
+                },
+                {
+                  "name": "생명과학과 사회",
+                  "credits": 3,
+                  "code": "M2888.000900"
+                },
+                {
+                  "name": "과학기술과 연구윤리",
+                  "credits": 3,
+                  "code": "M2888.000500"
+                }
+              ],
+              "minimumCount": 3,
+              "minimumCredits": 9,
+              "crossDepartment": true,
+              "elective": true,
+              "label": "심화 선택 교과목"
+            }
+          ],
+          "exchangeCreditsExcluded": true,
+          "notes": [
+            "해외수학 교과목은 연계전공 졸업에 필요한 21학점에서 제외합니다. 기타 선택 3학점의 인정 범위와 지속가능한 AI 리더십 교과인증과정 중복금지를 확인해 주세요."
+          ]
+        },
+        {
+          "id": "sts-adopt-2023",
+          "types": [
+            "linked"
+          ],
+          "conditions": {
+            "entryMin": 2020,
+            "entryMax": 2026,
+            "approvalBefore": "2023-1",
+            "regulationChoice": "sts-2023"
+          },
+          "sourceId": "review-20261213-816fb31ecf9ef27f",
+          "coverageComplete": false,
+          "minimumGpa": 2,
+          "choiceLabel": "선택권에 따라 2023년 기준 적용",
+          "minimumCredits": 21,
+          "minimumRequiredCredits": 9,
+          "minimumElectiveCredits": 12,
+          "groups": [
+            {
+              "id": "exploration",
+              "courses": [
+                {
+                  "name": "과학혁명과 근대과학의 탄생",
+                  "credits": 3,
+                  "code": "300.301A"
+                },
+                {
+                  "name": "과학과 근대사회",
+                  "credits": 3,
+                  "code": "300.302"
+                },
+                {
+                  "name": "테크노사이언스의 역사와 철학",
+                  "credits": 3,
+                  "code": "300.306"
+                },
+                {
+                  "name": "과학기술과 법",
+                  "credits": 3,
+                  "code": "300.307"
+                },
+                {
+                  "name": "과학철학",
+                  "credits": 3,
+                  "code": "113.463"
+                },
+                {
+                  "name": "과학기술정책",
+                  "credits": 3,
+                  "code": "M2888.000100"
+                },
+                {
+                  "name": "과학기술학의 이해",
+                  "credits": 3,
+                  "code": "M2888.000700"
+                }
+              ],
+              "minimumCount": 3,
+              "minimumCredits": 9,
+              "crossDepartment": true,
+              "label": "탐색 교과목"
+            },
+            {
+              "id": "advanced",
+              "courses": [
+                {
+                  "name": "동아시아의 과학, 전통과 현대",
+                  "credits": 3,
+                  "code": "300.308"
+                },
+                {
+                  "name": "과학과 예술의 상호작용의 역사",
+                  "credits": 3,
+                  "code": "M2173.000200"
+                },
+                {
+                  "name": "과학기술과 젠더",
+                  "credits": 3,
+                  "code": "M2888.000200"
+                },
+                {
+                  "name": "과학기술과 환경",
+                  "credits": 3,
+                  "code": "M2888.000300"
+                },
+                {
+                  "name": "과학커뮤니케이션",
+                  "credits": 3,
+                  "code": "M2888.000400"
+                },
+                {
+                  "name": "한국현대과학기술발전사",
+                  "credits": 3,
+                  "code": "M2888.000600"
+                },
+                {
+                  "name": "미래 에너지 시스템과 과학정책",
+                  "credits": 3,
+                  "code": "M2888.000800"
+                },
+                {
+                  "name": "생명과학과 사회",
+                  "credits": 3,
+                  "code": "M2888.000900"
+                },
+                {
+                  "name": "과학기술과 연구윤리",
+                  "credits": 3,
+                  "code": "M2888.000500"
+                }
+              ],
+              "minimumCount": 3,
+              "minimumCredits": 9,
+              "crossDepartment": true,
+              "elective": true,
+              "label": "심화 선택 교과목"
+            }
+          ],
+          "exchangeCreditsExcluded": true,
+          "notes": [
+            "해외수학 교과목은 연계전공 졸업에 필요한 21학점에서 제외합니다. 기타 선택 3학점의 인정 범위와 지속가능한 AI 리더십 교과인증과정 중복금지를 확인해 주세요."
+          ]
+        },
+        {
+          "id": "sts-2024",
+          "types": [
+            "linked"
+          ],
+          "conditions": {
+            "entryMin": 2020,
+            "entryMax": 2026,
+            "approvalFrom": "2024-1",
+            "approvalBefore": "2025-1",
+            "regulationChoice": ""
+          },
+          "sourceId": "review-20261213-816fb31ecf9ef27f",
+          "coverageComplete": false,
+          "minimumGpa": 2,
+          "minimumCredits": 21,
+          "minimumRequiredCredits": 9,
+          "minimumElectiveCredits": 12,
+          "groups": [
+            {
+              "id": "exploration",
+              "courses": [
+                {
+                  "name": "과학혁명과 근대과학의 탄생",
+                  "credits": 3,
+                  "code": "300.301A"
+                },
+                {
+                  "name": "과학과 근대사회",
+                  "credits": 3,
+                  "code": "300.302"
+                },
+                {
+                  "name": "테크노사이언스의 역사와 철학",
+                  "credits": 3,
+                  "code": "300.306"
+                },
+                {
+                  "name": "과학기술과 법",
+                  "credits": 3,
+                  "code": "300.307"
+                },
+                {
+                  "name": "과학철학",
+                  "credits": 3,
+                  "code": "113.463"
+                },
+                {
+                  "name": "과학기술정책",
+                  "credits": 3,
+                  "code": "M2888.000100"
+                },
+                {
+                  "name": "과학기술학의 이해",
+                  "credits": 3,
+                  "code": "M2888.000700"
+                }
+              ],
+              "minimumCount": 3,
+              "minimumCredits": 9,
+              "crossDepartment": true,
+              "label": "탐색 교과목"
+            },
+            {
+              "id": "advanced",
+              "courses": [
+                {
+                  "name": "동아시아의 과학, 전통과 현대",
+                  "credits": 3,
+                  "code": "300.308"
+                },
+                {
+                  "name": "과학과 예술의 상호작용의 역사",
+                  "credits": 3,
+                  "code": "M2173.000200"
+                },
+                {
+                  "name": "과학기술과 젠더",
+                  "credits": 3,
+                  "code": "M2888.000200"
+                },
+                {
+                  "name": "과학기술과 환경",
+                  "credits": 3,
+                  "code": "M2888.000300"
+                },
+                {
+                  "name": "과학커뮤니케이션",
+                  "credits": 3,
+                  "code": "M2888.000400"
+                },
+                {
+                  "name": "한국현대과학기술발전사",
+                  "credits": 3,
+                  "code": "M2888.000600"
+                },
+                {
+                  "name": "미래 에너지 시스템과 과학정책",
+                  "credits": 3,
+                  "code": "M2888.000800"
+                },
+                {
+                  "name": "생명과학과 사회",
+                  "credits": 3,
+                  "code": "M2888.000900"
+                },
+                {
+                  "name": "과학기술과 사회정의",
+                  "credits": 3,
+                  "code": "M2888.001000"
+                },
+                {
+                  "name": "인공지능과 데이터 윤리",
+                  "credits": 3,
+                  "code": "M2173.004200"
+                },
+                {
+                  "name": "과학기술과 동아시아 근대사",
+                  "credits": 3,
+                  "code": "M3563.000600"
+                }
+              ],
+              "minimumCount": 3,
+              "minimumCredits": 9,
+              "crossDepartment": true,
+              "elective": true,
+              "label": "심화 선택 교과목"
+            }
+          ],
+          "exchangeCreditsExcluded": true,
+          "notes": [
+            "해외수학 교과목은 연계전공 졸업에 필요한 21학점에서 제외합니다. 기타 선택 3학점의 인정 범위와 지속가능한 AI 리더십 교과인증과정 중복금지를 확인해 주세요."
+          ]
+        },
+        {
+          "id": "sts-adopt-2024",
+          "types": [
+            "linked"
+          ],
+          "conditions": {
+            "entryMin": 2020,
+            "entryMax": 2026,
+            "approvalBefore": "2024-1",
+            "regulationChoice": "sts-2024"
+          },
+          "sourceId": "review-20261213-816fb31ecf9ef27f",
+          "coverageComplete": false,
+          "minimumGpa": 2,
+          "choiceLabel": "선택권에 따라 2024년 기준 적용",
+          "minimumCredits": 21,
+          "minimumRequiredCredits": 9,
+          "minimumElectiveCredits": 12,
+          "groups": [
+            {
+              "id": "exploration",
+              "courses": [
+                {
+                  "name": "과학혁명과 근대과학의 탄생",
+                  "credits": 3,
+                  "code": "300.301A"
+                },
+                {
+                  "name": "과학과 근대사회",
+                  "credits": 3,
+                  "code": "300.302"
+                },
+                {
+                  "name": "테크노사이언스의 역사와 철학",
+                  "credits": 3,
+                  "code": "300.306"
+                },
+                {
+                  "name": "과학기술과 법",
+                  "credits": 3,
+                  "code": "300.307"
+                },
+                {
+                  "name": "과학철학",
+                  "credits": 3,
+                  "code": "113.463"
+                },
+                {
+                  "name": "과학기술정책",
+                  "credits": 3,
+                  "code": "M2888.000100"
+                },
+                {
+                  "name": "과학기술학의 이해",
+                  "credits": 3,
+                  "code": "M2888.000700"
+                }
+              ],
+              "minimumCount": 3,
+              "minimumCredits": 9,
+              "crossDepartment": true,
+              "label": "탐색 교과목"
+            },
+            {
+              "id": "advanced",
+              "courses": [
+                {
+                  "name": "동아시아의 과학, 전통과 현대",
+                  "credits": 3,
+                  "code": "300.308"
+                },
+                {
+                  "name": "과학과 예술의 상호작용의 역사",
+                  "credits": 3,
+                  "code": "M2173.000200"
+                },
+                {
+                  "name": "과학기술과 젠더",
+                  "credits": 3,
+                  "code": "M2888.000200"
+                },
+                {
+                  "name": "과학기술과 환경",
+                  "credits": 3,
+                  "code": "M2888.000300"
+                },
+                {
+                  "name": "과학커뮤니케이션",
+                  "credits": 3,
+                  "code": "M2888.000400"
+                },
+                {
+                  "name": "한국현대과학기술발전사",
+                  "credits": 3,
+                  "code": "M2888.000600"
+                },
+                {
+                  "name": "미래 에너지 시스템과 과학정책",
+                  "credits": 3,
+                  "code": "M2888.000800"
+                },
+                {
+                  "name": "생명과학과 사회",
+                  "credits": 3,
+                  "code": "M2888.000900"
+                },
+                {
+                  "name": "과학기술과 사회정의",
+                  "credits": 3,
+                  "code": "M2888.001000"
+                },
+                {
+                  "name": "인공지능과 데이터 윤리",
+                  "credits": 3,
+                  "code": "M2173.004200"
+                },
+                {
+                  "name": "과학기술과 동아시아 근대사",
+                  "credits": 3,
+                  "code": "M3563.000600"
+                }
+              ],
+              "minimumCount": 3,
+              "minimumCredits": 9,
+              "crossDepartment": true,
+              "elective": true,
+              "label": "심화 선택 교과목"
+            }
+          ],
+          "exchangeCreditsExcluded": true,
+          "notes": [
+            "해외수학 교과목은 연계전공 졸업에 필요한 21학점에서 제외합니다. 기타 선택 3학점의 인정 범위와 지속가능한 AI 리더십 교과인증과정 중복금지를 확인해 주세요."
+          ]
+        },
+        {
+          "id": "sts-2025",
+          "types": [
+            "linked"
+          ],
+          "conditions": {
+            "entryMin": 2020,
+            "entryMax": 2026,
+            "approvalFrom": "2025-1",
+            "approvalBefore": "2026-1",
+            "regulationChoice": ""
+          },
+          "sourceId": "review-20261213-816fb31ecf9ef27f",
+          "coverageComplete": false,
+          "minimumGpa": 2,
+          "minimumCredits": 21,
+          "minimumRequiredCredits": 9,
+          "minimumElectiveCredits": 12,
+          "groups": [
+            {
+              "id": "exploration",
+              "courses": [
+                {
+                  "name": "과학혁명과 근대과학의 탄생",
+                  "credits": 3,
+                  "code": "300.301A"
+                },
+                {
+                  "name": "과학과 근대사회",
+                  "credits": 3,
+                  "code": "300.302"
+                },
+                {
+                  "name": "테크노사이언스의 역사와 철학",
+                  "credits": 3,
+                  "code": "300.306"
+                },
+                {
+                  "name": "과학기술과 법",
+                  "credits": 3,
+                  "code": "300.307"
+                },
+                {
+                  "name": "과학철학",
+                  "credits": 3,
+                  "code": "113.463"
+                },
+                {
+                  "name": "과학기술정책",
+                  "credits": 3,
+                  "code": "M2888.000100"
+                },
+                {
+                  "name": "과학기술학의 이해",
+                  "credits": 3,
+                  "code": "M2888.000700"
+                }
+              ],
+              "minimumCount": 3,
+              "minimumCredits": 9,
+              "crossDepartment": true,
+              "label": "탐색 교과목"
+            },
+            {
+              "id": "advanced",
+              "courses": [
+                {
+                  "name": "동아시아의 과학, 전통과 현대",
+                  "credits": 3,
+                  "code": "300.308"
+                },
+                {
+                  "name": "과학과 예술의 상호작용의 역사",
+                  "credits": 3,
+                  "code": "M2173.000200"
+                },
+                {
+                  "name": "과학기술과 젠더",
+                  "credits": 3,
+                  "code": "M2888.000200"
+                },
+                {
+                  "name": "과학기술과 환경",
+                  "credits": 3,
+                  "code": "M2888.000300"
+                },
+                {
+                  "name": "과학커뮤니케이션",
+                  "credits": 3,
+                  "code": "M2888.000400"
+                },
+                {
+                  "name": "한국현대과학기술발전사",
+                  "credits": 3,
+                  "code": "M2888.000600"
+                },
+                {
+                  "name": "미래 에너지 시스템과 과학정책",
+                  "credits": 3,
+                  "code": "M2888.000800"
+                },
+                {
+                  "name": "생명과학과 사회",
+                  "credits": 3,
+                  "code": "M2888.000900"
+                },
+                {
+                  "name": "과학기술과 사회정의",
+                  "credits": 3,
+                  "code": "M2888.001000"
+                },
+                {
+                  "name": "인공지능과 데이터 윤리",
+                  "credits": 3,
+                  "code": "M2173.004200"
+                },
+                {
+                  "name": "과학기술과 동아시아 근대사",
+                  "credits": 3,
+                  "code": "M3563.000600"
+                },
+                {
+                  "name": "데이터와 기술문화",
+                  "credits": 3,
+                  "code": "M1312.004300"
+                }
+              ],
+              "minimumCount": 3,
+              "minimumCredits": 9,
+              "crossDepartment": true,
+              "elective": true,
+              "label": "심화 선택 교과목"
+            }
+          ],
+          "exchangeCreditsExcluded": true,
+          "notes": [
+            "해외수학 교과목은 연계전공 졸업에 필요한 21학점에서 제외합니다. 기타 선택 3학점의 인정 범위와 지속가능한 AI 리더십 교과인증과정 중복금지를 확인해 주세요."
+          ]
+        },
+        {
+          "id": "sts-adopt-2025",
+          "types": [
+            "linked"
+          ],
+          "conditions": {
+            "entryMin": 2020,
+            "entryMax": 2026,
+            "approvalBefore": "2025-1",
+            "regulationChoice": "sts-2025"
+          },
+          "sourceId": "review-20261213-816fb31ecf9ef27f",
+          "coverageComplete": false,
+          "minimumGpa": 2,
+          "choiceLabel": "선택권에 따라 2025년 기준 적용",
+          "minimumCredits": 21,
+          "minimumRequiredCredits": 9,
+          "minimumElectiveCredits": 12,
+          "groups": [
+            {
+              "id": "exploration",
+              "courses": [
+                {
+                  "name": "과학혁명과 근대과학의 탄생",
+                  "credits": 3,
+                  "code": "300.301A"
+                },
+                {
+                  "name": "과학과 근대사회",
+                  "credits": 3,
+                  "code": "300.302"
+                },
+                {
+                  "name": "테크노사이언스의 역사와 철학",
+                  "credits": 3,
+                  "code": "300.306"
+                },
+                {
+                  "name": "과학기술과 법",
+                  "credits": 3,
+                  "code": "300.307"
+                },
+                {
+                  "name": "과학철학",
+                  "credits": 3,
+                  "code": "113.463"
+                },
+                {
+                  "name": "과학기술정책",
+                  "credits": 3,
+                  "code": "M2888.000100"
+                },
+                {
+                  "name": "과학기술학의 이해",
+                  "credits": 3,
+                  "code": "M2888.000700"
+                }
+              ],
+              "minimumCount": 3,
+              "minimumCredits": 9,
+              "crossDepartment": true,
+              "label": "탐색 교과목"
+            },
+            {
+              "id": "advanced",
+              "courses": [
+                {
+                  "name": "동아시아의 과학, 전통과 현대",
+                  "credits": 3,
+                  "code": "300.308"
+                },
+                {
+                  "name": "과학과 예술의 상호작용의 역사",
+                  "credits": 3,
+                  "code": "M2173.000200"
+                },
+                {
+                  "name": "과학기술과 젠더",
+                  "credits": 3,
+                  "code": "M2888.000200"
+                },
+                {
+                  "name": "과학기술과 환경",
+                  "credits": 3,
+                  "code": "M2888.000300"
+                },
+                {
+                  "name": "과학커뮤니케이션",
+                  "credits": 3,
+                  "code": "M2888.000400"
+                },
+                {
+                  "name": "한국현대과학기술발전사",
+                  "credits": 3,
+                  "code": "M2888.000600"
+                },
+                {
+                  "name": "미래 에너지 시스템과 과학정책",
+                  "credits": 3,
+                  "code": "M2888.000800"
+                },
+                {
+                  "name": "생명과학과 사회",
+                  "credits": 3,
+                  "code": "M2888.000900"
+                },
+                {
+                  "name": "과학기술과 사회정의",
+                  "credits": 3,
+                  "code": "M2888.001000"
+                },
+                {
+                  "name": "인공지능과 데이터 윤리",
+                  "credits": 3,
+                  "code": "M2173.004200"
+                },
+                {
+                  "name": "과학기술과 동아시아 근대사",
+                  "credits": 3,
+                  "code": "M3563.000600"
+                },
+                {
+                  "name": "데이터와 기술문화",
+                  "credits": 3,
+                  "code": "M1312.004300"
+                }
+              ],
+              "minimumCount": 3,
+              "minimumCredits": 9,
+              "crossDepartment": true,
+              "elective": true,
+              "label": "심화 선택 교과목"
+            }
+          ],
+          "exchangeCreditsExcluded": true,
+          "notes": [
+            "해외수학 교과목은 연계전공 졸업에 필요한 21학점에서 제외합니다. 기타 선택 3학점의 인정 범위와 지속가능한 AI 리더십 교과인증과정 중복금지를 확인해 주세요."
+          ]
+        },
+        {
+          "id": "sts-2026",
+          "types": [
+            "linked"
+          ],
+          "conditions": {
+            "entryMin": 2020,
+            "entryMax": 2026,
+            "approvalFrom": "2026-1",
+            "regulationChoice": ""
+          },
+          "sourceId": "review-20261213-816fb31ecf9ef27f",
+          "coverageComplete": false,
+          "minimumGpa": 2,
+          "minimumCredits": 21,
+          "minimumRequiredCredits": 9,
+          "minimumElectiveCredits": 12,
+          "groups": [
+            {
+              "id": "exploration",
+              "courses": [
+                {
+                  "name": "과학혁명과 근대과학의 탄생",
+                  "credits": 3,
+                  "code": "300.301A"
+                },
+                {
+                  "name": "과학과 근대사회",
+                  "credits": 3,
+                  "code": "300.302"
+                },
+                {
+                  "name": "테크노사이언스의 역사와 철학",
+                  "credits": 3,
+                  "code": "300.306"
+                },
+                {
+                  "name": "과학기술과 법",
+                  "credits": 3,
+                  "code": "300.307"
+                },
+                {
+                  "name": "과학철학",
+                  "credits": 3,
+                  "code": "113.463"
+                },
+                {
+                  "name": "과학기술정책",
+                  "credits": 3,
+                  "code": "M2888.000100"
+                },
+                {
+                  "name": "과학기술학의 이해",
+                  "credits": 3,
+                  "code": "M2888.000700"
+                }
+              ],
+              "minimumCount": 3,
+              "minimumCredits": 9,
+              "crossDepartment": true,
+              "label": "탐색 교과목"
+            },
+            {
+              "id": "advanced",
+              "courses": [
+                {
+                  "name": "동아시아의 과학, 전통과 현대",
+                  "credits": 3,
+                  "code": "300.308"
+                },
+                {
+                  "name": "과학과 예술의 상호작용의 역사",
+                  "credits": 3,
+                  "code": "M2173.000200"
+                },
+                {
+                  "name": "과학기술과 젠더",
+                  "credits": 3,
+                  "code": "M2888.000200"
+                },
+                {
+                  "name": "과학기술과 환경",
+                  "credits": 3,
+                  "code": "M2888.000300"
+                },
+                {
+                  "name": "과학커뮤니케이션",
+                  "credits": 3,
+                  "code": "M2888.000400"
+                },
+                {
+                  "name": "한국현대과학기술발전사",
+                  "credits": 3,
+                  "code": "M2888.000600"
+                },
+                {
+                  "name": "미래 에너지 시스템과 과학정책",
+                  "credits": 3,
+                  "code": "M2888.000800"
+                },
+                {
+                  "name": "생명과학과 사회",
+                  "credits": 3,
+                  "code": "M2888.000900"
+                },
+                {
+                  "name": "과학기술과 사회정의",
+                  "credits": 3,
+                  "code": "M2888.001000"
+                },
+                {
+                  "name": "인공지능과 데이터 윤리",
+                  "credits": 3,
+                  "code": "M2173.004200"
+                },
+                {
+                  "name": "과학기술과 동아시아 근대사",
+                  "credits": 3,
+                  "code": "M3563.000600"
+                },
+                {
+                  "name": "데이터와 기술문화",
+                  "credits": 3,
+                  "code": "M1312.004300"
+                },
+                {
+                  "name": "과학, 권력, 그리고 돈",
+                  "credits": 3,
+                  "code": "M2173.005000"
+                },
+                {
+                  "name": "정상과 병리: 의학의 인문사회과학적 쟁점들",
+                  "credits": 3,
+                  "code": "M2888.001100"
+                }
+              ],
+              "minimumCount": 3,
+              "minimumCredits": 9,
+              "crossDepartment": true,
+              "elective": true,
+              "label": "심화 선택 교과목"
+            }
+          ],
+          "exchangeCreditsExcluded": true,
+          "notes": [
+            "해외수학 교과목은 연계전공 졸업에 필요한 21학점에서 제외합니다. 기타 선택 3학점의 인정 범위와 지속가능한 AI 리더십 교과인증과정 중복금지를 확인해 주세요."
+          ]
+        },
+        {
+          "id": "sts-adopt-2026",
+          "types": [
+            "linked"
+          ],
+          "conditions": {
+            "entryMin": 2020,
+            "entryMax": 2026,
+            "approvalBefore": "2026-1",
+            "regulationChoice": "sts-2026"
+          },
+          "sourceId": "review-20261213-816fb31ecf9ef27f",
+          "coverageComplete": false,
+          "minimumGpa": 2,
+          "choiceLabel": "선택권에 따라 2026년 기준 적용",
+          "minimumCredits": 21,
+          "minimumRequiredCredits": 9,
+          "minimumElectiveCredits": 12,
+          "groups": [
+            {
+              "id": "exploration",
+              "courses": [
+                {
+                  "name": "과학혁명과 근대과학의 탄생",
+                  "credits": 3,
+                  "code": "300.301A"
+                },
+                {
+                  "name": "과학과 근대사회",
+                  "credits": 3,
+                  "code": "300.302"
+                },
+                {
+                  "name": "테크노사이언스의 역사와 철학",
+                  "credits": 3,
+                  "code": "300.306"
+                },
+                {
+                  "name": "과학기술과 법",
+                  "credits": 3,
+                  "code": "300.307"
+                },
+                {
+                  "name": "과학철학",
+                  "credits": 3,
+                  "code": "113.463"
+                },
+                {
+                  "name": "과학기술정책",
+                  "credits": 3,
+                  "code": "M2888.000100"
+                },
+                {
+                  "name": "과학기술학의 이해",
+                  "credits": 3,
+                  "code": "M2888.000700"
+                }
+              ],
+              "minimumCount": 3,
+              "minimumCredits": 9,
+              "crossDepartment": true,
+              "label": "탐색 교과목"
+            },
+            {
+              "id": "advanced",
+              "courses": [
+                {
+                  "name": "동아시아의 과학, 전통과 현대",
+                  "credits": 3,
+                  "code": "300.308"
+                },
+                {
+                  "name": "과학과 예술의 상호작용의 역사",
+                  "credits": 3,
+                  "code": "M2173.000200"
+                },
+                {
+                  "name": "과학기술과 젠더",
+                  "credits": 3,
+                  "code": "M2888.000200"
+                },
+                {
+                  "name": "과학기술과 환경",
+                  "credits": 3,
+                  "code": "M2888.000300"
+                },
+                {
+                  "name": "과학커뮤니케이션",
+                  "credits": 3,
+                  "code": "M2888.000400"
+                },
+                {
+                  "name": "한국현대과학기술발전사",
+                  "credits": 3,
+                  "code": "M2888.000600"
+                },
+                {
+                  "name": "미래 에너지 시스템과 과학정책",
+                  "credits": 3,
+                  "code": "M2888.000800"
+                },
+                {
+                  "name": "생명과학과 사회",
+                  "credits": 3,
+                  "code": "M2888.000900"
+                },
+                {
+                  "name": "과학기술과 사회정의",
+                  "credits": 3,
+                  "code": "M2888.001000"
+                },
+                {
+                  "name": "인공지능과 데이터 윤리",
+                  "credits": 3,
+                  "code": "M2173.004200"
+                },
+                {
+                  "name": "과학기술과 동아시아 근대사",
+                  "credits": 3,
+                  "code": "M3563.000600"
+                },
+                {
+                  "name": "데이터와 기술문화",
+                  "credits": 3,
+                  "code": "M1312.004300"
+                },
+                {
+                  "name": "과학, 권력, 그리고 돈",
+                  "credits": 3,
+                  "code": "M2173.005000"
+                },
+                {
+                  "name": "정상과 병리: 의학의 인문사회과학적 쟁점들",
+                  "credits": 3,
+                  "code": "M2888.001100"
+                }
+              ],
+              "minimumCount": 3,
+              "minimumCredits": 9,
+              "crossDepartment": true,
+              "elective": true,
+              "label": "심화 선택 교과목"
+            }
+          ],
+          "exchangeCreditsExcluded": true,
+          "notes": [
+            "해외수학 교과목은 연계전공 졸업에 필요한 21학점에서 제외합니다. 기타 선택 3학점의 인정 범위와 지속가능한 AI 리더십 교과인증과정 중복금지를 확인해 주세요."
+          ]
+        }
+      ],
       "requiresStandardYear": false,
       "standardYears": [],
       "commonSourceId": "f3a0a32d9388a775",
@@ -4878,11 +9106,128 @@
       "name": "정치-경제-철학",
       "historical": true,
       "baselineRows": [],
-      "variants": [],
+      "variants": [
+        {
+          "id": "ppe-linked-through-2024-1",
+          "types": [
+            "linked"
+          ],
+          "conditions": {
+            "entryMin": 2020,
+            "entryMax": 2026,
+            "approvalBefore": "2024-2"
+          },
+          "sourceId": "review-20261213-93549a9540bf6ccb",
+          "coverageComplete": false,
+          "minimumGpa": 2,
+          "minimumCredits": 21,
+          "minimumCourseCount": 7,
+          "maximumPreApprovalCredits": 9,
+          "groups": [],
+          "requirementGroups": [
+            {
+              "id": "politics",
+              "courses": [
+                {
+                  "name": "정치철학",
+                  "credits": 3,
+                  "code": "216A.405"
+                },
+                {
+                  "name": "국제정치경제론",
+                  "credits": 3,
+                  "code": "216B.223"
+                },
+                {
+                  "name": "공공선택이론"
+                }
+              ],
+              "minimumCount": 1,
+              "minimumCredits": 3,
+              "crossDepartment": true,
+              "label": "정치외교학 핵심과목"
+            },
+            {
+              "id": "economics",
+              "courses": [
+                {
+                  "name": "경제원론 1",
+                  "credits": 3,
+                  "code": "200.105"
+                },
+                {
+                  "name": "경제원론 2",
+                  "credits": 3,
+                  "code": "200.106"
+                }
+              ],
+              "minimumCount": 1,
+              "minimumCredits": 3,
+              "crossDepartment": true,
+              "label": "경제학 핵심과목"
+            },
+            {
+              "id": "philosophy",
+              "courses": [
+                {
+                  "name": "윤리학",
+                  "credits": 3,
+                  "code": "113.343"
+                },
+                {
+                  "name": "사회철학",
+                  "credits": 3,
+                  "code": "113.345"
+                }
+              ],
+              "minimumCount": 1,
+              "minimumCredits": 3,
+              "crossDepartment": true,
+              "label": "철학 핵심과목"
+            },
+            {
+              "id": "convergence",
+              "courses": [
+                {
+                  "name": "정치경제철학 입문"
+                },
+                {
+                  "name": "정치경제철학을 위한 경제적 분석",
+                  "credits": 3,
+                  "code": "M3659.000300"
+                },
+                {
+                  "name": "시장과 윤리",
+                  "credits": 3,
+                  "code": "M3659.000200"
+                }
+              ],
+              "minimumCount": 1,
+              "minimumCredits": 3,
+              "crossDepartment": true,
+              "label": "신설 융합과목"
+            }
+          ],
+          "milestones": [
+            {
+              "id": "registration",
+              "label": "연계전공 진입 후 최소 3개 학기 등록"
+            },
+            {
+              "id": "audit",
+              "label": "연계전공 이수확인서·누적성적표 제출"
+            }
+          ],
+          "notes": [
+            "기존 연계의 기타 선택과목 9학점 목록 및 필수·선택 분류를 확인해야 합니다. 연계전공 학점은 주전공·복수전공과 중복하지 않습니다."
+          ]
+        }
+      ],
       "requiresStandardYear": false,
       "standardYears": [],
       "commonSourceId": "f3a0a32d9388a775",
-      "coverageComplete": false
+      "coverageComplete": false,
+      "closedToNewApprovalsFrom": "2024-2"
     },
     {
       "id": "snu-93530e83eeee70a3",
@@ -4942,5 +9287,5 @@
     }
   ],
   "scope": "지구과학교육과 학생의 다전공. 학과별 미검증 요건은 충족으로 추정하지 않음.",
-  "version": "eacf00e42ca6ce3d"
+  "version": "819b6ba524c2c93e"
 }

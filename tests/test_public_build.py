@@ -41,5 +41,15 @@ class PublicBuildTests(unittest.TestCase):
   with tempfile.TemporaryDirectory() as temp:
    root=Path(temp);web=self.fixture(root);(web/'program-catalog.js').write_text('globalThis.SNUProgramCatalog={"items":[]};\n')
    with self.assertRaisesRegex(ValueError,'differs'):prepare(root)
+ def test_reviewed_graduation_data_and_javascript_mirrors_stay_equal(self):
+  for name,script,variable,tail in [('earth-2026.json','rules-data.js','EarthGraduationRules','if(typeof module!=="undefined")module.exports=data;else root.EarthGraduationRules=data;'),('program-rules.json','program-rules-data.js','SNUProgramRulesData','root.SNUProgramRulesData=data;if(typeof module!=="undefined")module.exports=data;')]:
+   with self.subTest(name=name),tempfile.TemporaryDirectory() as temp:
+    root=Path(temp);web=self.fixture(root);raw='{\n  "items": [{"name":"검토 규정", "credits":21}]\n}\n'
+    (web/'data'/name).write_text(raw,encoding='utf-8')
+    (web/script).write_text('(function(root){const data='+raw.strip()+';'+tail+'})(globalThis);',encoding='utf-8')
+    output,report=prepare(root)
+    self.assertEqual(read_json((output/'data'/name).read_bytes()),read_json(raw));self.assertIn('data/'+name,report['packed'])
+    (web/'data'/name).write_text('{"items":[]}',encoding='utf-8')
+    with self.assertRaisesRegex(ValueError,'differs'):prepare(root)
 
 if __name__=='__main__':unittest.main()

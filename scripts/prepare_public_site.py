@@ -14,14 +14,17 @@ from audit_public_assets import audit
 ROOT=Path(__file__).resolve().parents[1]
 COMPACT=frozenset({'data/program-catalog.json','data/academic-calendar.json',
  'data/all-source-checks.json','data/source-checks.json','data/notices.json',
- 'data/department/faculty.json','data/department/timetable.json'})
+ 'data/department/faculty.json','data/department/timetable.json',
+ 'data/earth-2026.json','data/program-rules.json'})
 MIRRORS=(('program-catalog.json','program-catalog.js','SNUProgramCatalog'),
  ('academic-calendar.json','academic-calendar-data.js','SNUAcademicCalendarData'),
  ('department/faculty.json','department-faculty-data.js','SNUDepartmentFaculty'),
  ('department/timetable.json','department-timetable-data.js','SNUDepartmentTimetable'),
  ('notices.json','notices-data.js','SNUSiteNotices'),
  ('source-checks.json','source-checks-data.js','SNUSourceChecks'),
- ('database-metadata.json','database-metadata.js','SNUDatabaseMetadata'))
+ ('database-metadata.json','database-metadata.js','SNUDatabaseMetadata'),
+ ('earth-2026.json','rules-data.js','EarthGraduationRules'),
+ ('program-rules.json','program-rules-data.js','SNUProgramRulesData'))
 
 def unique_object(pairs):
     result={}
@@ -77,6 +80,8 @@ def validate(web):
         text=(web/script).read_text(encoding='utf-8')
         match=re.search(r'globalThis\.'+variable+r'\s*=\s*(\{.*\});?\s*$',text,re.S)
         if not match and variable=='SNUProgramCatalog':match=re.search(r'const data=(\{.*\});\s*root\.SNUProgramCatalog=data;',text,re.S)
+        if not match and variable=='EarthGraduationRules':match=re.search(r'const data\s*=\s*(\{.*\});\s*if\(typeof module',text,re.S)
+        if not match and variable=='SNUProgramRulesData':match=re.search(r'const data\s*=\s*(\{.*\});\s*root\.SNUProgramRulesData=data;',text,re.S)
         if not match or semantic(read_json(match[1]))!=semantic(read_json(data.read_bytes())):raise ValueError('Bundled data differs from JSON: '+relative)
         mirrors+=1
     linked=AssetLinks();linked.feed((web/'index.html').read_text(encoding='utf-8'))

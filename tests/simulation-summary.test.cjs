@@ -8,7 +8,9 @@ test('4.3 만점 가중평균은 F를 포함하고 S/U와 제외한 재수강 �
  assert.equal(s.earnedCredits,6);
  assert.ok(Math.abs(s.overallGpa-(3*4.3+3)/6)<1e-9);
  assert.ok(Math.abs(s.programGpas.find(p=>p.id==='home').gpa-(3*4.3+3)/4)<1e-9);
- assert.ok(Math.abs(s.programGpas.find(p=>p.id==='p').gpa-3*4.3/5)<1e-9);
+ assert.equal(s.programGpas.find(p=>p.id==='p').gpa,0); // shared A+ awaits approval; the assigned F remains in the denominator.
+ input.courses[0].overlapApproval={status:'confirmed',evidence:'학과 승인'};input.overlapPolicy='new2026';
+ assert.ok(Math.abs(E.evaluate(input).summary.programGpas.find(p=>p.id==='p').gpa-3*4.3/5)<1e-9);
 });
 test('성적이 없거나 S/U만 있는 전공 평점은 0 대신 미정이다',()=>{
  const s=E.evaluate({profile:{year:2024},courses:[course('s',3,'S',['home'])],programs:[{id:'empty',name:'빈 전공',type:'minor'}]}).summary;
@@ -47,10 +49,10 @@ test('모든 지원 학번의 판단 화면에서 출처 쪽수와 문서 해설
 test('주전공 필수·선택 합계는 학번과 승인된 다전공 유무에 맞고 논술을 두 번 세지 않는다',()=>{
  const def=E.catalog.find(c=>c.key==='scienceEssay');
  const essay={...course('essay',2,'A0',['home']),name:def.name,ruleKey:def.key};
- for(const [year,required,single,multi] of [[2020,47,13,5],[2024,45,15,7],[2025,45,15,7]]){
+ for(const [year,required,single,multi] of [[2020,42,18,10],[2024,42,18,10],[2025,42,18,10]]){
   let s=E.evaluate({profile:{year},courses:[essay]}).summary;
   assert.equal(s.homeRequired.target,required);assert.equal(s.homeElective.target,single);
-  assert.equal(s.homeRequired.current,year===2020?2:0);assert.equal(s.homeElective.current,year===2020?0:2);
+  assert.equal(s.homeRequired.current,0);assert.equal(s.homeElective.current,2);
   s=E.evaluate({profile:{year},courses:[essay],programs:[{id:'p',name:'다른 전공',type:'double',approved:true,approvalTerm:'2026-1'}]}).summary;
   assert.equal(s.homeElective.target,multi);assert.equal(s.homeRequired.target+s.homeElective.target,52);
  }

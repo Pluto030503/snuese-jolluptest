@@ -8,20 +8,29 @@
       "reviewedSha256": "7e6a1393c9825042404e4f0ba2329844a05a9012b37c48fc754fba1910d4b6b4"
     },
     {
-      "id": "earth-6754",
-      "title": "지구과학교육과 이수규정 게시물",
+      "id": "earth-regulations-board",
+      "title": "지구과학교육과 이수규정 게시판",
       "kind": "html",
-      "url": "https://earthedu.snu.ac.kr/6754/",
-      "selector": "article .entry-content, .elementor-widget-theme-post-content",
-      "mayRequireLogin": true
-    },
-    {
-      "id": "earth-6756",
-      "title": "공통과학 운영규정 게시물",
-      "kind": "html",
-      "url": "https://earthedu.snu.ac.kr/6756/",
-      "selector": "article .entry-content, .elementor-widget-theme-post-content",
-      "mayRequireLogin": true
+      "url": "https://earthedu.snu.ac.kr/category/board-251-GN-KSdP665J-20231221140716/",
+      "selector": "main",
+      "mayRequireLogin": true,
+      "reviewedPostIds": [
+        "6754",
+        "6764",
+        "6765",
+        "6776",
+        "6779",
+        "10345",
+        "10842",
+        "11194"
+      ],
+      "pendingPostIds": [
+        "6768",
+        "6763",
+        "6762",
+        "6759"
+      ],
+      "authenticatedDetailReviewRequired": true
     },
     {
       "id": "gender-1",

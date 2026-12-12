@@ -12,11 +12,14 @@
   const sum=rows=>Math.round(rows.reduce((n,c)=>n+c.credits,0)*100)/100;
   const proof=v=>!!(v&&v.status==='confirmed'&&typeof v.evidence==='string'&&v.evidence.trim());
   const isMajorCreditCourse=c=>c.category==='전공'&&(!c.courseType||['전공필수','전공선택'].includes(c.courseType));
-  const graduationProcedures=[['thesisAdvisor','졸업 1년 전 논문지도교수 신청'],['thesisPresentation','졸업논문 발표'],['thesisSubmitted','졸업논문 제출'],['graduationApplication','졸업신청서 제출'],['certificateApplication','교원자격무시험검정원서 제출'],['departmentAudit','학과 조교 졸업사정 확인']];
+  const graduationProcedures=[['thesisAdvisor','논문 발표 9개월 전 논문지도교수 신청'],['thesisPresentation','졸업논문 발표'],['thesisSubmitted','졸업논문 제출'],['graduationApplication','졸업신청서 제출'],['certificateApplication','교원자격무시험검정원서 제출'],['departmentAudit','학과 조교 졸업사정 확인'],['multiMajorAuditRequest','다전공자 졸업사정 요청서 제출']];
   const procedureCompleted=value=>value?.completed===true||proof(value);
   const termIndex=t=>{const m=/^(\d{4})-(1|2|summer|winter)$/.exec(String(t));return m?Number(m[1])*2+({'1':0,summer:.5,'2':1,winter:1.5})[m[2]]:null;};
-  const genderEducationCount=year=>Number(year)>=R.genderEducation.newEntryYear?R.genderEducation.newCount:R.genderEducation.legacyCount;
+  const genderEducationCount=value=>{const profile=typeof value==='object'&&value?value:{year:value};return Number(profile.year)>=R.genderEducation.newEntryYear||profile.completedTwoTermsBy2020===false?R.genderEducation.newCount:R.genderEducation.legacyCount;};
   const homeKinds=['content','education','essay','otherMajor'];
+  const earthElectiveIndex=new Map();
+  for(const spec of R.recognizedEarthElectives||[]){const code=norm(spec.code);if(!earthElectiveIndex.has(code))earthElectiveIndex.set(code,[]);earthElectiveIndex.get(code).push(spec);}
+  const listedEarthElective=c=>c.category==='전공'&&!!c.code&&(earthElectiveIndex.get(norm(c.code))||[]).some(spec=>norm(spec.name)===norm(c.name));
   function identify(c){
     if(c.ruleKey&&catalog.has(c.ruleKey))return c.ruleKey;
     if(c.code){const found=R.catalog.find(k=>k.code===c.code);if(found)return found.key;}
@@ -57,7 +60,7 @@
     function minimum(id,label,current,target,detail='',extras={}){return add(id,label,current>=target?'met':'deficit',detail||`${current} / ${target}`,{current,target,missingCredits:Math.max(0,target-current),...extras});}
     function manual(id,label,value,detail,sourcePage=1){return add(id,label,proof(value)?'met':value?.status==='missing'?'deficit':'unknown',proof(value)?`사용자 확인: ${value.evidence}`:detail,{manual:true,source:{file:R.source.file,page:sourcePage}});}
     if(!cohort){add('unsupportedYear','적용 학번','unknown','자동 판정은 검토한 2020~2026학번만 지원합니다. 이후 학번은 새 규정 확인이 필요합니다.');return {version:R.version,verdict:'review',eligible:null,formalGraduationDecision:false,checks,summary:{totalCredits:0,majorCredits:0,generalCredits:0,teachingCredits:0,unknown:1,deficits:0},source:R.source};}
-    const programs=(Array.isArray(input.programs)?input.programs:[]).filter(p=>p&&typeof p==='object').map(p=>{const {autoRule,...clean}=p;const next={...clean,type:norm(p.name).includes('공통과학')?'commonScience':p.type};return P?P.hydrate(next,profile):next;});
+    const programs=(Array.isArray(input.programs)?input.programs:[]).filter(p=>p&&typeof p==='object').map(p=>{const {autoRule,...clean}=p;const next={...clean,type:['공통과학','통합과학'].some(name=>norm(p.name).includes(name))?'commonScience':p.type};return P?P.hydrate(next,profile):next;});
     const programMap=new Map(programs.map(p=>[p.id,p]));
     if(new Set(programs.map(p=>p.id)).size!==programs.length||programs.some(p=>!p.id||p.id==='home'))add('programIds','다전공 식별자','deficit','다전공 ID는 비어 있거나 home일 수 없고, 서로 달라야 합니다.');
     const identities=programs.map(p=>p.autoRule?.itemId||[p.college,p.department,p.major||p.name].map(norm).join('|'));
@@ -65,6 +68,7 @@
     if(duplicatePrograms.length)add('duplicatePrograms','같은 전공 중복 등록','deficit','같은 전공은 한 번만 등록해 주세요. 복수·부전공을 별개의 전공으로 중복 계산하지 않아요.');
     const approvedPrograms=programs.filter(p=>!duplicatePrograms.includes(p)&&p.autoRule?.eligibleForApproval!==false&&p.approved===true&&/^\d{4}-[12]$/.test(String(p.approvalTerm))&&R.programTypes[p.type]&&Number(p.approvalTerm.slice(0,4))>=Number(profile.year));
     const multi=approvedPrograms.length>0;
+    for(const p of approvedPrograms){const incompatible=p.autoRule?.incompatibleMajors||[];if(incompatible.length&&approvedPrograms.some(other=>other.id!==p.id&&incompatible.includes(other.major||other.name)))add(`incompatible:${p.id}`,'동시 이수 불가 전공','deficit',incompatible.join(' · ')+'은 함께 이수할 수 없습니다.');}
     for(const p of programs)add(`approval:${p.id}`,`${p.name||'다전공'} 승인 정보`,approvedPrograms.includes(p)?'met':'unknown','이수 유형, 실제 선발·승인 학기 및 승인 여부가 필요합니다.',{source:{file:R.source.file,page:page('commonScience')}});
     for(const p of programs)if(p.autoRule?.eligibleForApproval===false)add(`program:${p.id}:availability`,`${p.name} 이수 가능 여부`,'unknown',p.autoRule.message);
     const raw=Array.isArray(input.courses)?input.courses:[];
@@ -98,6 +102,12 @@
       active.push(chosen[0]||attempts[0]);
     }
     const passed=active.filter(c=>!['F','U'].includes(c.grade));
+    function commonScienceCourseAllowed(c,id){
+      if(c.category!=='전공'||c.kind==='general'||R.majorEducationKeys.includes(c.key))return false;
+      if(['commonScience','commonScienceOption','content','essay','otherMajor'].includes(c.kind))return true;
+      if(['물리교육과','화학교육과','생물교육과','지구과학교육과','과학교육과','과학교육계'].includes(c.offeringDepartment)&&!/(교과교육|교재연구|교수법|지도법|교수학습|교육론|평가방법)/.test(c.name))return true;
+      return proof(c.majorApproval)||c.recognizedProgramIds?.includes(id);
+    }
     const effective=passed.filter(c=>{
       const def=catalog.get(c.key);
       if(def&&!def.creditsAreInputDefaults&&!def.creditsNotSpecifiedInPdf&&c.credits!==def.credits&&!proof(c.creditOverride)){
@@ -111,17 +121,22 @@
       const set=allocation.get(c.id);
       for(const id of c.assignments){
         if(id!=='home'&&!approvedPrograms.some(p=>p.id===id))continue;
+        if(programMap.get(id)?.type==='commonScience'&&!commonScienceCourseAllowed(c,id)){add(`commonScienceCourse:${c.id}`,`${c.name} 통합과학 인정 범위`,'unknown','일반 교양 선수과목·교직과목·학과별 교과교육과목은 통합과학 전공 50학점에 포함하지 않습니다. 그 밖의 과목은 과학교육계열 내용과목인지 확인해 주세요.');continue;}
         if(id==='home'){
-          if(c.provider!=='earth'&&!proof(c.majorApproval)){add(`recognition:${c.id}`,`${c.name} 전공선택 인정`,'unknown','타과/개설기관 미확인 과목은 학과장 승인 근거가 필요합니다.');continue;}
+          if(c.category!=='전공'&&!proof(c.generalToMajorApproval)){add(`homeCategory:${c.id}`,`${c.name} 주전공 인정 구분`,'unknown','교양·교직·일반선택 과목은 별도 승인 없이 지학과 전공학점으로 함께 계산할 수 없습니다.');continue;}
+          if(c.provider!=='earth'&&!proof(c.majorApproval)&&!listedEarthElective(c)){add(`recognition:${c.id}`,`${c.name} 전공선택 인정`,'unknown','인정목록의 교과목번호·과목명이 모두 일치하지 않는 타과 과목은 학과 승인 여부를 확인해 주세요.');continue;}
           if(c.grade==='S'&&!isMajorCreditCourse(c)&&!proof(c.majorSUApproval)){add(`su:${c.id}`,`${c.name} S/U 전공 인정`,'unknown','S/U 취득과목의 전공 인정 승인 여부를 확인해야 합니다.');continue;}
         }
         if(id!=='home'&&c.category==='교양'&&!proof(c.generalToMajorApproval)&&!c.generalToMajorApprovedProgramIds?.includes(id)){add(`geMajor:${c.id}:${id}`,`${c.name} 교양·다전공 인정`,'unknown','교양 과목을 다전공 학점으로 인정할 수 있는지 별도 근거가 필요합니다.');continue;}
         if(id!=='home'&&c.grade==='S'&&!isMajorCreditCourse(c)&&!proof(c.majorSUApproval)&&!c.suApprovedProgramIds?.includes(id)){add(`su:${c.id}:${id}`,`${c.name} 다전공 S/U 인정`,'unknown','S/U 과목의 해당 전공 인정 여부를 확인하세요.');continue;}
         if(id!=='home'&&programMap.get(id)?.autoRule&&c.category==='교직'&&!c.teachingToMajorApprovedProgramIds?.includes(id)){add(`teachingMajor:${c.id}:${id}`,`${c.name} 교직·다전공 인정`,'unknown','교직 과목의 전공 동시 인정 여부를 확인해 주세요.');continue;}
         if(id!=='home'&&programMap.get(id)?.autoRule?.forbiddenCourses?.some(spec=>P.matches(c,spec))){add(`programForbidden:${c.id}:${id}`,`${c.name} 전공 인정 제외`,'deficit','선택한 기준에서는 이 과목을 해당 전공 학점으로 인정하지 않아요.');continue;}
+        const rule=programMap.get(id)?.autoRule;
+        if(rule?.exchangeCreditsExcluded&&c.studyAbroad===true){add(`programExchange:${c.id}:${id}`,`${c.name} 해외수학 전공학점 제외`,'deficit','해당 전공은 해외수학 학점을 졸업에 필요한 전공학점에 포함하지 않습니다.');continue;}
+        if(rule?.externalSuExcludedFrom&&c.provider!==id&&c.grade==='S'&&c.term>=rule.externalSuExcludedFrom){add(`programExternalSu:${c.id}:${id}`,`${c.name} 타과 S/U 인정 제외`,'deficit','해당 전공은 이 시기 이후 타 학과 S/U 교과목을 전공학점으로 인정하지 않습니다.');continue;}
         if(id!=='home'&&programMap.get(id)?.autoRule&&c.provider!==id&&!(Array.isArray(c.recognizedProgramIds)&&c.recognizedProgramIds.includes(id))){
           const rule=programMap.get(id).autoRule;
-          const declaredCross=(rule.groups||[]).some(g=>g.crossDepartment&&g.courses.some(s=>P.matches(c,s)));
+          const declaredCross=[...(rule.groups||[]),...(rule.requirementGroups||[])].some(g=>g.crossDepartment&&g.courses.some(s=>P.matches(c,s)));
           if(!declaredCross){add(`programRecognition:${c.id}:${id}`,`${c.name} ${programMap.get(id).name} 인정`,'unknown','개설 학과를 선택하거나, 타 학과 과목의 전공 인정을 기록해 주세요.');continue;}
         }
         set.add(id);
@@ -132,7 +147,7 @@
     for(const c of overlapRows){
       const set=allocation.get(c.id),ids=[...set].sort((a,b)=>a==='home'?-1:b==='home'?1:a===c.provider?-1:b===c.provider?1:a.localeCompare(b));
       const cs=ids.length===2&&ids.includes('home')&&programMap.get(ids.find(id=>id!=='home'))?.type==='commonScience';
-      const allowed=cs||ids.every(id=>id==='home'||['double','combined'].includes(programMap.get(id)?.type));
+      const allowed=cs||ids.every(id=>id==='home'||(ids.includes('home')?programMap.get(id)?.type==='double':['double','combined'].includes(programMap.get(id)?.type)));
       if(!allowed){add(`overlapType:${c.id}`,`${c.name} 중복인정 유형`,'deficit','부전공·연계전공·학생설계전공 등의 학점을 일반 복수/연합 중복인정 규칙으로 처리할 수 없습니다. 한쪽에 배분하고 별도 지침을 확인하세요.');for(const id of ids.slice(1))set.delete(id);continue;}
       const pairKey=(a,b)=>[a,b].sort().join('|');
       const pairs=ids.flatMap((id,i)=>ids.slice(i+1).map(other=>pairKey(id,other)));
@@ -142,6 +157,13 @@
     const supplement={url:R.universitySupplement.sourceUrl,version:R.universitySupplement.archivedVersion};
     const overlapPolicy=input.overlapPolicy==='review'&&generalOverlap.every(c=>[...allocation.get(c.id)].filter(id=>id!=='home').every(id=>programMap.get(id)?.approvalTerm>='2026-1'))?'new2026':input.overlapPolicy;
     if(generalOverlap.length){
+      for(const p of approvedPrograms){
+        const pair=generalOverlap.filter(c=>allocation.get(c.id).has('home')&&allocation.get(c.id).has(p.id));
+        if(!pair.length)continue;
+        const department=p.department||p.autoRule?.department||p.major||p.name;
+        if(p.college==='사범대학'&&!R.departmentUpdates.homeOverlap.allowedDepartments.includes(department))add(`departmentOverlapExcluded:${p.id}`,'지학과·사범대 중복인정 제한','deficit','과학교육계열 이외의 사범대학 학과와는 중복인정할 수 없습니다.');
+        for(const [kind,rows,limit] of [['own',pair.filter(c=>c.provider==='earth'||c.provider===p.id),9],['third',pair.filter(c=>c.provider!=='earth'&&c.provider!==p.id),3]])add(`departmentOverlap:${p.id}:${kind}`,kind==='own'?'지학과 중복인정 전공과목 한도':'지학과 중복인정 타과과목 한도',sum(rows)<=limit?'met':'deficit',`${sum(rows)} / ${limit}`,{current:sum(rows),target:limit,source:{url:R.departmentUpdates.url,postId:'11194'}});
+      }
       if(overlapPolicy==='new2026')minimum('overlapCount','복수·연합 중복인정 과목 수',R.universitySupplement.newOverlapCourseLimit,generalOverlap.length,`승인된 중복 과목 ${generalOverlap.length}개 / 최대 3개`,{current:generalOverlap.length,target:3,missingCredits:0,source:supplement});
       else if(overlapPolicy==='legacy'){
         for(const p of approvedPrograms.filter(p=>generalOverlap.some(c=>allocation.get(c.id).has(p.id)))){
@@ -157,12 +179,13 @@
     }
     function failedAssigned(c,id){
       if(!['F','U'].includes(c.grade)||!c.assignments.includes(id))return false;
-      if(id==='home')return c.provider==='earth'||proof(c.majorApproval);
-      const p=approvedPrograms.find(p=>p.id===id);if(!p)return false;if(!p.autoRule)return true;
+      if(id==='home')return (c.category==='전공'||proof(c.generalToMajorApproval))&&(c.provider==='earth'||proof(c.majorApproval)||listedEarthElective(c));
+      const p=approvedPrograms.find(p=>p.id===id);if(!p)return false;if(p.type==='commonScience'&&!commonScienceCourseAllowed(c,id))return false;if(!p.autoRule)return true;
+      if(p.autoRule.exchangeCreditsExcluded&&c.studyAbroad===true)return false;
       if(c.category==='교양'&&!proof(c.generalToMajorApproval)&&!c.generalToMajorApprovedProgramIds?.includes(id))return false;
       if(c.category==='교직'&&!c.teachingToMajorApprovedProgramIds?.includes(id))return false;
       if(p.autoRule.forbiddenCourses?.some(s=>P.matches(c,s)))return false;
-      return c.provider===id||c.recognizedProgramIds?.includes(id)||(p.autoRule.groups||[]).some(g=>g.crossDepartment&&g.courses.some(s=>P.matches(c,s)));
+      return c.provider===id||c.recognizedProgramIds?.includes(id)||[...(p.autoRule.groups||[]),...(p.autoRule.requirementGroups||[])].some(g=>g.crossDepartment&&g.courses.some(s=>P.matches(c,s)));
     }
     const assigned=(id,rows=effective)=>rows.filter(c=>allocation.get(c.id)?.has(id)||failedAssigned(c,id));
     const home=assigned('home'),ge=effective.filter(c=>c.category==='교양'),teaching=effective.filter(c=>c.category==='교직');
@@ -178,10 +201,10 @@
     // most six credits in this simulator; generously subtract every allowed
     // overlap so this never pretends that adding major minima is exact.
     const majorDemand=(multi?52:60)+approvedPrograms.reduce((n,p)=>n+(p.autoRule?.minimumCredits??(Number.isFinite(p.minimumCredits)?p.minimumCredits:0)),0);
-    const overlapUpper=approvedPrograms.reduce((n,p)=>n+(p.type==='commonScience'?15:['double','combined'].includes(p.type)?(input.overlapPolicy==='legacy'?12:18):0),0);
+    const overlapUpper=approvedPrograms.reduce((n,p)=>n+(p.type==='commonScience'?R.commonScience.overlapHomeCredits:['double','combined'].includes(p.type)?(input.overlapPolicy==='legacy'?12:18):0),0);
     if(approvedPrograms.length)totalTarget.credits=Math.max(totalTarget.credits,majorDemand-overlapUpper);
     const programGpas=[{id:'home',name:'지구과학교육과'},...programs.map(p=>({id:p.id,name:p.name}))].map(p=>{
-      const rows=programMap.get(p.id)?.autoRule?assigned(p.id,active):active.filter(c=>c.assignments.includes(p.id)),graded=rows.filter(c=>typeof points[c.grade]==='number');
+      const rows=assigned(p.id,active),graded=rows.filter(c=>typeof points[c.grade]==='number');
       return {...p,gpa:gpa(rows),gradedCredits:sum(graded),earnedCredits:sum(rows.filter(c=>!['F','U'].includes(c.grade)))};
     });
     minimum('totalCredits','전체 취득학점',sum(effective),totalTarget.credits,'같은 이수 과목은 전공 배분 수와 무관하게 1회만 합산합니다.',{source:{file:R.source.file,page:page('general')}});
@@ -195,10 +218,16 @@
     minimum('majorEducationCredits','교과교육 학점',sum(home.filter(c=>R.majorEducationKeys.includes(c.key))),9);
     if(cohort.essayRequired)required('majorEssay','과학논리 및 논술 필수', ['scienceEssay'],home);
     const excluded=new Set([...R.majorContentKeys,...R.majorEducationKeys,...(cohort.essayRequired?['scienceEssay']:[])]);
-    const homeRequired={current:sum(home.filter(c=>excluded.has(c.key))),target:[...excluded].reduce((n,key)=>n+catalog.get(key).credits,0)};
-    const homeElective={current:sum(home.filter(c=>!excluded.has(c.key))),target:multi?cohort.otherMajorMulti:cohort.otherMajorSingle};
+    const requiredMajor=new Set(R.homeRequiredKeys||[...excluded]);
+    const homeRequired={current:sum(home.filter(c=>requiredMajor.has(c.key))),target:[...requiredMajor].reduce((n,key)=>n+catalog.get(key).credits,0)};
+    const homeElective={current:sum(home.filter(c=>!requiredMajor.has(c.key))),target:(multi?52:60)-homeRequired.target};
     const programProgress=programs.map(p=>({...splitProgramCredits(p,assigned(p.id)),total:{current:sum(assigned(p.id)),target:p.autoRule?.minimumCredits??p.minimumCredits??null},approved:approvedPrograms.includes(p),resolution:p.autoRule?{status:p.autoRule.status,message:p.autoRule.message,variantId:p.autoRule.variantId,standardYear:p.curriculumYear,minimumIsSchoolFloor:p.autoRule.minimumIsSchoolFloor}:null}));
     minimum('otherMajorCredits','그 외 전공선택 학점',sum(home.filter(c=>!excluded.has(c.key))),multi?cohort.otherMajorMulti:cohort.otherMajorSingle,'교과내용·교과교육 및 해당 학번 별도 필수 논술과목을 중복 합산하지 않습니다.');
+    const outsideElectives=home.filter(c=>!excluded.has(c.key));
+    if(outsideElectives.length&&outsideElectives.every(c=>c.provider!=='earth')){
+      const series=new Set(outsideElectives.flatMap(c=>(earthElectiveIndex.get(norm(c.code))||[]).filter(spec=>norm(spec.name)===norm(c.name)).map(spec=>spec.series)));
+      add('externalElectiveSeries','타과 전공선택 계열 분산',series.size>=2?'met':'unknown',`확인된 ${series.size} / 2계열. 그 외 전공선택을 모두 타과에서 이수하면 2개 이상 계열에서 각각 1과목 이상이 필요합니다.`,{reviewItems:['그 외 전공선택을 모두 타과에서 이수할 때에는 인정목록의 2개 이상 계열에서 각각 1과목 이상을 이수해야 합니다.']});
+    }
     const theory=teaching.filter(c=>R.theoryKeys.includes(c.key)),literacy=teaching.filter(c=>c.kind==='teachingLiteracy'),practicum=teaching.filter(c=>c.kind==='teachingPracticum');
     minimum('theoryCredits','교직이론 학점',sum(theory),12,'',{source:{file:R.source.file,page:page('teaching')}});
     minimum('theoryCount','교직이론 과목 수',theory.length,6,'6과목 이상',{unit:'courses'});
@@ -223,7 +252,8 @@
     required('writing1','대학 글쓰기 1',['writing1'],ge,gp);
     const writing2=has(ge,'writing2'),essay=home.find(c=>c.key==='scienceEssay');
     add('writing2','대학 글쓰기 2 또는 논술 대체',writing2||essay?'met':'deficit','대학 글쓰기 2 또는 과학논리 및 논술 이수. 대체과목의 학점을 교양으로 추가하지 않습니다.',{source:{file:R.source.file,page:gp}});
-    const foreign=ge.filter(c=>c.generalArea==='외국어'||['englishFoundation','english1','english2','advancedEnglish'].includes(c.key));
+    const allForeign=ge.filter(c=>c.generalArea==='외국어'||['englishFoundation','english1','english2','advancedEnglish'].includes(c.key));
+    const foreign=allForeign.filter(c=>c.key!=='englishFoundation');
     minimum('foreignCount','외국어 교과목 수',foreign.length,2,'2개 교과목 이상',{unit:'courses',source:{file:R.source.file,page:gp}});
     minimum('foreignCredits','외국어 학점',sum(foreign),cohort.foreignCredits,'PDF 외국어 학점 기준',{source:{file:R.source.file,page:gp}});
     const teps=profile.newTeps;
@@ -232,16 +262,17 @@
       const englishKey=profile.year>=2025?null:Number(teps)<=297?'english1':Number(teps)<=386?'english1':Number(teps)<=452?'english2':'advancedEnglish';
       const english=englishKey?has(foreign,englishKey):foreign.some(c=>['english1','english2','advancedEnglish'].includes(c.key));
       add('englishCourse','입학 영어 배치에 따른 필수 이수',english?'met':'deficit',englishKey?`${catalog.get(englishKey).name} 이수 필요`:'영어 1개 교과목 필수',{source:{file:R.source.file,page:gp}});
-      if(profile.year<=2024&&Number(teps)<=297){const base=foreign.find(c=>c.key==='englishFoundation'),next=foreign.find(c=>c.key==='english1');const a=termIndex(base?.term),b=termIndex(next?.term);add('englishSequence','기초영어 후 대학영어 1',!base||!next?'deficit':a===null||b===null?'unknown':a<b?'met':'deficit','New TEPS 297 이하: 기초영어를 먼저 수강한 뒤 대학영어 1을 이수',{source:{file:R.source.file,page:gp}});}
+      if(profile.year<=2024&&Number(teps)<=297){const base=allForeign.find(c=>c.key==='englishFoundation'),next=foreign.find(c=>c.key==='english1');const a=termIndex(base?.term),b=termIndex(next?.term);add('englishSequence','기초영어 후 대학영어 1',!base||!next?'deficit':a===null||b===null?'unknown':a<b?'met':'deficit','New TEPS 297 이하: 기초영어를 먼저 수강한 뒤 대학영어 1을 이수',{source:{file:R.source.file,page:gp}});}
     }
     const math2=onePair([['math2','math2Practice'],['advancedMath2','advancedMath2Practice']]);
     function science(subject){const variants=subject==='physics'?(profile.year>=2025?['physics','physics1','advancedPhysics1','basicPhysics1','physics2','advancedPhysics2','basicPhysics2']:['physics1','advancedPhysics1','basicPhysics1']):subject==='chemistry'?(profile.year>=2025?['chemistry','chemistry1','chemistry2']:['chemistry1']):subject==='biology'?(profile.year>=2025?['biology','biology1','biology2']:['biology1']):['earthScience'];return onePair(variants.map(k=>[k,catalog.get(k).lab]));}
     const physics=science('physics'),chemistry=science('chemistry'),biology=science('biology'),earth=science('earthScience');
+    const computingRows=ge.filter(c=>c.credits>=3&&(c.key==='computing'||Number(profile.year)>=2023&&['컴퓨팅 기초','컴퓨팅 핵심','컴퓨팅 응용'].includes(c.generalArea)&&proof(c.areaApproval)&&!catalog.get(c.key)?.isAreaPlaceholder));
     for(const c of ge.filter(c=>['basicPhysics1','basicPhysics2'].includes(c.key)))manual(`basicPhysics:${c.id}`,'물리의 기본 대체 자격',confirmations.basicPhysicsEligibility,'고교 물리 2 미이수 등 PDF의 대체 자격을 확인해야 합니다.',gp);
     if(profile.year>=2025){
       for(const [key,name,result] of [['physics','물리 이론·실험',physics],['chemistry','화학 이론·실험',chemistry],['biology','생물 이론·실험',biology]])add(key,name,result.status,'지정된 이론 및 실험을 같은 학기에 이수',{source:{file:R.source.file,page:gp}});
-      const computingRows=ge.filter(c=>c.key==='computing'||(['컴퓨팅 기초','컴퓨팅 핵심','컴퓨팅 응용'].includes(c.generalArea)&&proof(c.areaApproval)&&!catalog.get(c.key)?.isAreaPlaceholder));
-      const options=[math2,earth,...computingRows.map(c=>({status:'met',rows:[c]}))];
+      const computingChoices=[...new Map(computingRows.map(c=>[c.key==='computing'?'computing':c.generalArea,c])).values()];
+      const options=[math2,earth,...computingChoices.map(c=>({status:'met',rows:[c]}))];
       const met=options.filter(o=>o.status==='met');const maybe=options.filter(o=>o.status==='unknown');
       add('scienceChoices','수학·지구과학·컴퓨팅 중 택 2',met.length>=2?'met':met.length+maybe.length>=2?'unknown':'deficit',`완료 ${met.length}개 / 2개 선택`,{source:{file:R.source.file,page:gp}});
       minimum('newScienceChoiceCredits','선택 수학·지구과학·컴퓨팅 학점',sum([...new Map(met.flatMap(o=>o.rows).map(c=>[c.id,c])).values()]),6,'원문 6~7학점 기준의 최저 6학점',{source:{file:R.source.file,page:gp}});
@@ -250,7 +281,7 @@
       minimum('newWorldAreas','지성의 열쇠 영역 수',new Set(areaRows.map(c=>c.generalArea)).size,3,'4개 영역 중 3개 영역 이상',{unit:'areas',source:{file:R.source.file,page:gp}});
       minimum('veritas','베리타스 학점',sum(ge.filter(c=>c.generalArea==='베리타스')),3,'',{source:{file:R.source.file,page:gp}});
     }else{
-      const options=[math2,physics,chemistry,biology,earth,{status:has(ge,'computing')?'met':'deficit',rows:ge.filter(c=>c.key==='computing')}],met=options.filter(o=>o.status==='met'),maybe=options.filter(o=>o.status==='unknown');
+      const options=[math2,physics,chemistry,biology,earth,{status:computingRows.length?'met':'deficit',rows:computingRows.slice(0,1)}],met=options.filter(o=>o.status==='met'),maybe=options.filter(o=>o.status==='unknown');
       add('scienceChoices','과학적 사고와 실험 4개 선택',met.length>=4?'met':met.length+maybe.length>=4?'unknown':'deficit',`완료 ${met.length}개 / 4개 선택. 이론·실험 및 수학·연습 동시수강 포함`,{source:{file:R.source.file,page:gp}});
       minimum('scienceCredits','선택 과학·수학·컴퓨팅 학점',sum([...new Map(met.flatMap(o=>o.rows).map(c=>[c.id,c])).values()]),14,'원문 14(16)학점 표기: 선택한 4과목과 실험 구성에 따른 학점',{source:{file:R.source.file,page:gp}});
       for(const [i,areas] of [['arts',['언어와 문학','문화와 예술']],['history',['역사와 철학']],['society',['정치와 경제','인간과 사회']],['nature',['자연과 기술','생명과 환경']]])minimum(`world:${i}`,`학문의 세계: ${areas.join(' / ')}`,sum(ge.filter(c=>areas.includes(c.generalArea))),3,'',{source:{file:R.source.file,page:gp}});
@@ -275,29 +306,38 @@
       const valid=[...new Set(values.filter(t=>/^\d{4}-[12]$/.test(String(t))&&Number(String(t).slice(0,4))>=Math.max(Number(profile.year),policy.earliestTrainingYear)))];
       const exception=proof(confirmations.genderEducationAnnualException);
       const count=exception?valid.length:new Set(valid.map(t=>t.slice(0,4))).size;
-      const target=genderEducationCount(profile.year),malformed=values.some(t=>!/^\d{4}-[12]$/.test(String(t)));
+      const target=genderEducationCount(profile),malformed=values.some(t=>!/^\d{4}-[12]$/.test(String(t)));
       const detail=`${count} / ${target}회. 인권·성평등교육과 성인지교육 특강을 모두 이수한 기록을 연 1회까지 인정합니다.`;
       add('genderEducation',`성인지교육 ${target}회`,count>=target?'met':malformed?'unknown':'deficit',detail,{current:count,target,unit:'times',source:policy.source});
+      if(Number(profile.year)===2020&&typeof profile.completedTwoTermsBy2020!=='boolean')add('genderEducationLegacy','성인지교육 적용 횟수','unknown','2020학년도 2학기까지 정규학기 2개 이상을 이수했는지 나의 정보에서 선택해 주세요. 미충족자는 4회가 필요합니다.',{source:policy.source});
     }
-    for(const [id,label] of graduationProcedures){const done=procedureCompleted(confirmations[id]);add(id,label,done?'met':'unknown',done?'완료했어요.':'나의 정보에서 완료한 항목을 체크해 주세요.',{manual:true,source:{file:R.source.file,page:1}});}
+    for(const [id,label] of graduationProcedures){if(id==='multiMajorAuditRequest'&&!multi)continue;const done=procedureCompleted(confirmations[id]);add(id,label,done?'met':'unknown',done?'완료했어요.':'나의 정보에서 완료한 항목을 체크해 주세요.',{manual:true,source:{file:R.source.file,page:1}});}
     for(const p of approvedPrograms){
       const rows=assigned(p.id),pr=page('commonScience');
       const progress=programProgress.find(row=>row.id===p.id);
       if(p.autoRule){
-        checks.push(...P.checks(p,rows,assigned(p.id,active)));
+        checks.push(...P.checks(p,rows,assigned(p.id,active),{allPassed:effective,allActive:active}));
         avg(`program:${p.id}:gpa`,`${p.name} 평점`,assigned(p.id,active),p.autoRule.minimumGpa||2);
         continue;
       }
       for(const [key,label] of [['required','전공필수'],['elective','전공선택']])if(progress.classified&&Number.isFinite(progress[key].target))minimum(`program:${p.id}:${key}Credits`,`${p.name} ${label} 학점`,progress[key].current,progress[key].target,'',{source:p.ruleSource?{url:p.ruleSource}:{file:R.source.file,page:pr}});
       if(p.type==='commonScience'){
         minimum(`program:${p.id}:credits`,'공통과학 교직연합전공 학점',sum(rows),50,'',{source:{file:R.source.file,page:pr}});
-        avg(`program:${p.id}:gpa`,'공통과학 전공 평점',assigned(p.id,active),2.4,pr);avg(`program:${p.id}:teachingGpa`,'공통과학 교직 평점',active.filter(c=>c.category==='교직'),2.4,pr);
-        manual(`program:${p.id}:gpaScope`,'공통과학 전공평점 산정 범위 확인',p.confirmations?.gpaScope,'PDF의 전공 평점 2.4가 주전공까지 적용되는지, 합산 범위와 각 해당 평점을 학과에 확인하세요.',pr);
+        avg(`program:${p.id}:gpa`,'통합과학 전공 평점',assigned(p.id,active),R.commonScience.gpa,pr);avg(`program:${p.id}:teachingGpa`,'통합과학 교직 평점',active.filter(c=>c.category==='교직'),2.4,pr);
         required(`program:${p.id}:required`,'공통과학 필수 교과목',R.commonScience.requiredKeys,rows,pr);
-        add(`program:${p.id}:history`,'교사를 위한 과학사 / 과학철학 택 1',R.commonScience.chooseHistoryKeys.some(k=>has(rows,k))?'met':'deficit','교사를 위한 과학사(2) 또는 교사를 위한 과학철학(2)',{source:{file:R.source.file,page:pr}});
-        for(const [area,options] of Object.entries(R.commonScience.options))add(`program:${p.id}:option:${area}`,`공통과학 붙임1 ${area} 1과목`,rows.some(c=>options.some(([code])=>code===c.key))?'met':'deficit',options.map(([,n])=>n).join(' / '),{source:{file:R.source.file,page:pr}});
+        for(const [area,codes] of Object.entries(R.commonScience.requiredOptions))add(`program:${p.id}:option:${area}`,`통합과학 ${area} 선택필수`,rows.some(c=>codes.includes(c.code)||codes.includes(c.key))?'met':'deficit',codes.map(code=>R.catalog.find(c=>c.code===code)?.name||code).join(' / '),{source:{url:R.departmentUpdates.url,postId:'10345'}});
         const overlaps=rows.filter(c=>allocation.get(c.id)?.has('home'));
-        add(`program:${p.id}:overlap`,'공통과학 주전공 중복인정',sum(overlaps)<=15?'met':'deficit',`${sum(overlaps)}학점 배분 / PDF 표기 15학점. 인정 범위의 학과 확인 필요`,{source:{file:R.source.file,page:pr}});
+        add(`program:${p.id}:overlap`,'통합과학 주전공 중복인정',sum(overlaps)<=R.commonScience.overlapHomeCredits?'met':'deficit',`${sum(overlaps)} / ${R.commonScience.overlapHomeCredits}`,{source:{url:R.departmentUpdates.url,postId:'10345'}});
+        const pedagogy=rows.filter(c=>['scienceEducation','commonScienceInquiry','scienceEssay'].includes(c.key));
+        const otherFields=rows.filter(c=>pedagogy.includes(c)||['physics','chemistry','biology'].includes(catalog.get(c.key)?.area)||['generalPhysics2','generalChemistry2','generalBiology2'].includes(c.key));
+        minimum(`program:${p.id}:otherFields`,'통합과학 지구과학 외 분야 학점',sum(otherFields),R.commonScience.otherFieldCredits);
+        minimum(`program:${p.id}:pedagogy`,'통합과학 교과교육 학점',sum(pedagogy),R.commonScience.pedagogyCredits);
+        const basic=rows.filter(c=>Array.isArray(c.basicFields)&&c.basicFields.length===1&&proof(c.basicMappingApproval));
+        minimum(`program:${p.id}:basicCredits`,'통합과학 기본이수 학점',sum(basic),R.commonScience.basicCredits);
+        for(const [area,variants] of [['physics',[['physics1','physicsLab1'],['advancedPhysics1','physicsLab1'],['advancedPhysics2','physicsLab2']]],['chemistry',[['chemistry1','chemistryLab1'],['advancedChemistry1','chemistryLab1'],['advancedChemistry2','chemistryLab2']]],['biology',[['biology1','biologyLab1']]]]){
+          const met=variants.some(keys=>keys.every(key=>has(ge,key)));
+          add(`program:${p.id}:foundation:${area}`,'통합과학 '+({physics:'물리',chemistry:'화학',biology:'생물'})[area]+' 일반과학 선수과목',met?'met':'deficit','미이수: '+variants.map(keys=>keys.map(k=>catalog.get(k).name).join(' + ')).join(' / '));
+        }
         for(const [area,count] of Object.entries(R.commonScience.basicFields)){
           const mapped=rows.filter(c=>Array.isArray(c.basicFields)&&c.basicFields.length===1&&c.basicFields[0]===area&&proof(c.basicMappingApproval));
           add(`program:${p.id}:basic:${area}`,`공통과학 기본이수분야 ${area}`,mapped.length>=count?'met':'unknown',`승인 매핑 ${mapped.length}개 / 필요 ${count}개. 주전공인 지구과학 분야는 제외`,{source:{file:R.source.file,page:pr}});
@@ -322,7 +362,7 @@
     if(profile.sampleData===true)add('sampleData','실제 성적 입력 여부','unknown','샘플 데이터는 실제 졸업요건 충족 판정에 사용할 수 없습니다.',{source:{file:R.source.file,page:1}});
     const deficits=checks.filter(c=>c.status==='deficit'),unknown=checks.filter(c=>c.status==='unknown');
     const verdict=unknown.length?'review':deficits.length?'shortfall':'met';
-    return {version:R.version,cohort:cohort.id,verdict,eligible:verdict==='review'?null:verdict==='met',formalGraduationDecision:false,checks,summary:{totalCredits:sum(effective),earnedCredits:sum(passed),totalTarget:totalTarget.credits,totalTargetComplete:totalTarget.complete,programGpas,programProgress,homeRequired,homeElective,generalCredits:sum(ge),generalTarget:cohort.generalCredits,majorCredits:sum(home),majorTarget:multi?52:60,teachingCredits:sum(teaching),teachingTarget:12+4+cohort.literacyCredits,overallGpa:overall,majorGpa,teachingGpa,deficits:deficits.length,unknown:unknown.length,met:checks.filter(c=>c.status==='met').length,activeCourses:active.length,approvedPrograms:approvedPrograms.length},source:R.source};
+    return {version:R.version,cohort:cohort.id,verdict,eligible:verdict==='review'?null:verdict==='met',formalGraduationDecision:false,checks,summary:{englishTaughtCredits:sum(effective.filter(c=>c.englishTaught===true)),englishTaughtMajorCredits:sum(home.filter(c=>c.englishTaught===true)),totalCredits:sum(effective),earnedCredits:sum(passed),totalTarget:totalTarget.credits,totalTargetComplete:totalTarget.complete,programGpas,programProgress,homeRequired,homeElective,generalCredits:sum(ge),generalTarget:cohort.generalCredits,majorCredits:sum(home),majorTarget:multi?52:60,teachingCredits:sum(teaching),teachingTarget:12+4+cohort.literacyCredits,overallGpa:overall,majorGpa,teachingGpa,deficits:deficits.length,unknown:unknown.length,met:checks.filter(c=>c.status==='met').length,activeCourses:active.length,approvedPrograms:approvedPrograms.length},source:R.source};
   }
   return {evaluate,identify,termIndex,genderEducationCount,graduationCreditTarget,splitProgramCredits,formatGpa,isMajorCreditCourse,graduationProcedures,procedureCompleted,points,catalog:R.catalog,rules:R};
 });

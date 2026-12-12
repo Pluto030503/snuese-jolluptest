@@ -22,8 +22,8 @@ test('English credit totals include successful S grades and exclude F, U, pendin
  const courses=['A0','S','F','U',''].map((grade,i)=>T.setEnglishTaught({...base,id:String(i),name:'영어 수업 '+i,grade,pending:!grade},'yes'));
  courses.push({...courses[0],id:'excluded',name:'제외 과목',counted:false});
  const result=E.evaluate({profile:{year:2022},courses});
- assert.equal(result.checks.find(c=>c.id==='englishTaught').current,6);
- assert.equal(result.checks.find(c=>c.id==='englishTaughtMajor').current,0);
+ assert.equal(result.summary.englishTaughtCredits,6);
+ assert.equal(result.summary.englishTaughtMajorCredits,0);
  assert.ok(!result.checks.some(c=>c.id==='transcriptComplete'));
 });
 

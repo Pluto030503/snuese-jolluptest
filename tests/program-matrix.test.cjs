@@ -1,8 +1,8 @@
 const {test}=require('node:test'),assert=require('node:assert/strict');
 const P=require('../web/program-rules.js'),E=require('../web/graduation-engine.js');
-function types(item){return item.college==='연합전공'?['combined']:item.college==='연계전공'?['linked']:['double','minor'];}
+function types(item){return item.major==='공통과학'?['commonScience']:item.college==='연합전공'?['combined']:item.college==='연계전공'?['linked']:['double','minor'];}
 function program(item,type,year){return {...item,id:'p',catalogId:item.id,type,approved:true,approvalTerm:(year+1)+'-1',curriculumYear:Math.max(year,...(item.standardYears||[]))};}
-function row(p,grade='A0'){return {id:'row-'+grade,name:'회귀 검사 전공과목 '+grade,code:'999.'+({A0:'001',S:'002',F:'003',U:'004','':'005'})[grade],credits:3,grade,pending:grade==='',term:p.approvalTerm,provider:p.id,category:'전공',courseType:'전공선택',assignments:[p.id],assignmentMode:'manual'};}
+function row(p,grade='A0'){const spec=p.type==='commonScience'?E.catalog.find(c=>c.code===({A0:'717.224A',S:'717.226A',F:'718.208',U:'718.309','':'717.319A'})[grade]):null;return {id:'row-'+grade,name:spec?.name||'회귀 검사 전공과목 '+grade,code:spec?.code||'999.'+({A0:'001',S:'002',F:'003',U:'004','':'005'})[grade],credits:3,grade,pending:grade==='',term:p.approvalTerm,provider:p.id,category:'전공',courseType:'전공선택',assignments:[p.id],assignmentMode:'manual'};}
 test('all 148 entries, 2020–2026 cohorts and every valid program type keep independent earned credits and GPA',()=>{
  let checked=0;
  for(const item of P.data.items)for(let year=2020;year<=2026;year++)for(const type of types(item)){
@@ -18,7 +18,7 @@ test('all 148 entries, 2020–2026 cohorts and every valid program type keep ind
 test('every available program can recognize exact own-major preselection identities without changing original categories',()=>{
  let checked=0;
  for(const item of P.data.items)for(const type of types(item)){
-  const p=P.hydrate(program(item,type,2022),{year:2022});if(p.autoRule?.eligibleForApproval===false)continue;
+  const p=P.hydrate(program(item,type,2022),{year:2022});if(p.autoRule?.eligibleForApproval===false||type==='commonScience')continue;
   const c={...row(p),term:'2022-2',name:'선이수 회귀 과목',provider:'other',category:'일반선택',courseType:'일반선택',assignments:[],assignmentMode:'automatic',offeringDepartment:item.major,catalogIdentity:{code:'999.001',name:'선이수 회귀 과목',department:item.major,category:'전공필수'}};
   const linked=P.linkCourse(c,[p]);assert.equal(linked.preMajorProgramId,p.id,item.major);assert.equal(c.category,'일반선택');
   const result=E.evaluate({profile:{year:2022},programs:[p],courses:[c]});assert.equal(result.summary.programProgress[0].total.current,3,item.major);assert.equal(result.summary.earnedCredits,3);checked++;

@@ -83,11 +83,11 @@
   const candidates=option?[option]:c.offerings||[];
   const identities=candidates.map(o=>o.code&&o.name&&o.department?{code:o.code,name:o.name,department:o.department,category:normalizeType(o.category)}:null);
   if(identities.length&&identities.every(value=>value&&JSON.stringify(value)===JSON.stringify(identities[0])))next.catalogIdentity=identities[0];else delete next.catalogIdentity;
-  if(option){next.englishTaught=option.language==='영어'?true:option.language==='한국어'?false:null;next.offeringDepartment=option.department;
+  if(option){next.lectureLanguage=option.language||null;next.englishTaught=option.language==='영어'?true:option.language==='한국어'?false:null;next.offeringDepartment=option.department;
    const owners=P?P.departmentOwners(option.department,programs):[],program=owners.length===1?owners[0]:null;
    if(option.department)next.provider=option.department==='지구과학교육과'?'earth':program?program.id:'other';
   }
-  else{const languages=new Set((c.offerings||[]).map(o=>o.language));next.englishTaught=languages.size===1?(languages.has('영어')?true:languages.has('한국어')?false:null):null;}
+  else{const languages=new Set((c.offerings||[]).map(o=>o.language));next.lectureLanguage=languages.size===1?[...languages][0]||null:null;next.englishTaught=languages.size===1?(languages.has('영어')?true:languages.has('한국어')?false:null):null;}
   if(c.englishTaughtOverride===true||c.transcriptOverrides?.englishTaught===true)next.englishTaught=c.englishTaught;
   const recommended=option?option.recommended:(c.offerings||[]).length>0&&(c.offerings||[]).every(o=>o.recommended);
   if(next.category==='교양'&&!next.transcriptOverrides?.courseType){

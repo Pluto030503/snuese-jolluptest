@@ -20,17 +20,17 @@ function complete(year=2020){
  cs.push(custom('체육 실기',year>=2025?1:2,{category:'교양',generalArea:'체육'}));
  const total=cs.reduce((n,x)=>n+x.credits,0);for(let remain=130-total;remain>0;remain-=Math.min(remain,6))cs.push(custom(`기타 이수 ${remain}`,Math.min(remain,6)));
  const confirmations=Object.fromEntries(['ge2020Conflict','englishTaughtPolicy','additionalRequirements','thesisAdvisor','thesisPresentation','thesisSubmitted','graduationApplication','certificateApplication','departmentAudit','overlapPolicyVerified'].map(k=>[k,proof()]));
- return {profile:{year,newTeps:400,transcriptComplete:true,sampleData:false},courses:cs,programs:[],confirmations,events:{aptitudeTerms:['2021-1','2022-1'],firstAidTerms:['2021-2','2022-2'],genderEducationTerms:Array.from({length:year>=2021?4:2},(_,i)=>`${Math.max(year,2021)+i}-1`)},overlapPolicy:'new2026'};
+ return {profile:{year,completedTwoTermsBy2020:true,newTeps:400,transcriptComplete:true,sampleData:false},courses:cs,programs:[],confirmations,events:{aptitudeTerms:['2021-1','2022-1'],firstAidTerms:['2021-2','2022-2'],genderEducationTerms:Array.from({length:year>=2021?4:2},(_,i)=>`${Math.max(year,2021)+i}-1`)},overlapPolicy:'new2026'};
 }
 const check=(r,id)=>r.checks.find(c=>c.id===id);
 const run=x=>E.evaluate(x);
 test('2020~2026 모든 검토 학번의 완전 입력 기준 충족',()=>{for(const year of [2020,2021,2022,2023,2024,2025,2026]){const r=run(complete(year));assert.equal(r.eligible,true,JSON.stringify({year,failed:r.checks.filter(c=>c.status!=='met')},null,2));assert.equal(r.summary.totalCredits,130);assert.equal(r.summary.majorTarget,60);}});
-test('학번별 교양 39/41/44 및 교직소양 6/7 적용',()=>{for(const [year,ge,lit] of [[2020,39,6],[2023,39,6],[2024,41,7],[2025,44,7],[2026,44,7]]){const r=run(complete(year));assert.equal(check(r,'generalCredits').target,ge);assert.equal(check(r,'literacyCredits').target,lit);}});
-test('2024 이후 논술을 별도 전필로 잘못 강제하지 않음',()=>{assert.ok(check(run(complete(2023)),'majorEssay'));assert.equal(check(run(complete(2024)),'majorEssay'),undefined);});
+test('공식 학번별 체크리스트 교양 39/41/44 및 교직소양 6/7 적용',()=>{for(const [year,ge,lit] of [[2020,39,6],[2021,41,6],[2022,41,6],[2023,41,6],[2024,41,7],[2025,44,7],[2026,44,7]]){const r=run(complete(year));assert.equal(check(r,'generalCredits').target,ge);assert.equal(check(r,'literacyCredits').target,lit);assert.equal(check(r,'foreignCredits').target,year<=2022?4:6);}});
+test('2023-06-22 공지에 따라 모든 대상 학번에서 논술 별도 필수 해제',()=>{for(let year=2020;year<=2026;year++)assert.equal(check(run(complete(year)),'majorEssay'),undefined);});
 test('환경지구과학을 학점만으로 대체하지 않음',()=>{const x=complete();x.courses=x.courses.filter(c=>c.ruleKey!=='environment');x.courses.push(custom('추가전공 대체불가',3,{category:'전공',provider:'earth',assignments:['home']}));const r=run(x);assert.equal(r.summary.majorCredits,60);assert.equal(check(r,'majorContent').status,'deficit');assert.equal(r.eligible,false);});
 test('과학논리 대체가 교양 총학점을 추가하지 않음',()=>{const x=complete(2025);x.courses=x.courses.filter(c=>c.ruleKey!=='writing2');const r=run(x);assert.equal(check(r,'writing2').status,'met');assert.equal(r.summary.generalCredits,42);assert.equal(check(r,'generalCredits').status,'deficit');});
-test('39/38 각주 충돌 미확인 시 충족 단정 금지',()=>{const x=complete();delete x.confirmations.ge2020Conflict;assert.equal(run(x).eligible,null);});
-test('2024 이후 영어진행강좌 요건의 미표기를 폐지로 단정하지 않음',()=>{const x=complete(2024);delete x.confirmations.englishTaughtPolicy;assert.equal(run(x).eligible,null);});
+test('공식 학번별 체크리스트로 해소된 각주 충돌은 다시 요구하지 않음',()=>{const x=complete();delete x.confirmations.ge2020Conflict;assert.equal(check(run(x),'ge2020Conflict'),undefined);assert.equal(run(x).eligible,true);});
+test('2022 개정 운영규정의 영어진행 권장 학점은 졸업 의무로 강제하지 않음',()=>{for(let year=2020;year<=2026;year++){const x=complete(year);delete x.confirmations.englishTaughtPolicy;for(const row of x.courses)row.englishTaught=false;assert.equal(check(run(x),'englishTaught'),undefined);assert.equal(check(run(x),'englishTaughtPolicy'),undefined);assert.equal(run(x).eligible,true);}});
 test('미래 학번에 자동 외삽 금지',()=>{const x=complete();x.profile.year=2027;assert.equal(run(x).eligible,null);});
 test('입력 완료 표시는 판정 조건에서 제거하고 샘플 성적은 검토로 남긴다',()=>{const x=complete();const before=run(x);delete x.profile.transcriptComplete;assert.equal(run(x).eligible,before.eligible);assert.ok(!run(x).checks.some(c=>c.id==='transcriptComplete'));x.profile.sampleData=true;assert.equal(run(x).eligible,null);});
 test('재수강·동일과목 중복 합산 방지 및 최종 기록 선택',()=>{const x=complete();const first=x.courses[0];x.courses.push({...first,id:'duplicate',term:'2022-1'});let r=run(x);assert.equal(r.summary.totalCredits,127);assert.equal(r.eligible,null);first.counted=true;r=run(x);assert.equal(r.summary.totalCredits,130);assert.equal(r.eligible,true);});
@@ -63,7 +63,7 @@ test('명시적인 연간 횟수 예외 승인이 없으면 총 입력 개수로
 test('수학·실험 동시수강 및 수강학기 누락 검사',()=>{const x=complete();x.courses.find(c=>c.ruleKey==='math1Practice').term='2022-1';assert.equal(check(run(x),'math1').status,'deficit');x.courses.find(c=>c.ruleKey==='math1Practice').term='';assert.equal(check(run(x),'math1').status,'unknown');});
 test('입학 New TEPS 297/298/386/387/452/453/525/526 경계',()=>{for(const [score,key] of [[298,'english1'],[386,'english1'],[387,'english2'],[452,'english2'],[453,'advancedEnglish'],[525,'advancedEnglish']]){const x=complete();x.profile.newTeps=score;assert.ok(check(run(x),'englishCourse').detail.includes(E.catalog.find(c=>c.key===key).name));}const x=complete();x.profile.newTeps=297;assert.equal(check(run(x),'englishSequence').status,'deficit');x.profile.newTeps=526;assert.equal(check(run(x),'englishCourse'),undefined);});
 function withProgram(type='double',approvalTerm='2026-1'){
- const x=complete();const p={id:'p1',type,name:'다른 전공',approved:true,approvalTerm,minimumCredits:type==='minor'?21:39,minimumGpa:2,requiredCourses:['다전공필수'],rulesVerified:true,ruleSource:'https://example.snu.ac.kr/verified',confirmations:{additional:proof()}};x.programs=[p];
+ const x=complete();const p={id:'p1',type,name:'다른 전공',approved:true,approvalTerm,minimumCredits:type==='minor'?21:39,minimumGpa:2,requiredCourses:['다전공필수'],rulesVerified:true,ruleSource:'https://example.snu.ac.kr/verified',confirmations:{additional:proof()}};x.programs=[p];x.confirmations.multiMajorAuditRequest=proof();
  x.courses.push(custom('다전공필수',3,{category:'전공',assignments:['p1']}));for(let i=3;i<p.minimumCredits;i+=3)x.courses.push(custom(`다전공선택 ${i}`,3,{category:'전공',assignments:['p1']}));return x;
 }
 test('승인된 다전공만 주전공 52 적용, 관심과정 선택만으로 감축 금지',()=>{const x=withProgram('minor');assert.equal(run(x).summary.majorTarget,52);x.programs[0].approved=false;x.profile.track='복수전공';assert.equal(run(x).summary.majorTarget,60);assert.equal(run(x).eligible,null);});
@@ -80,17 +80,24 @@ test('여름·겨울학기의 수학 이론과 연습도 동시수강을 확인�
 test('계절학기를 교직검사 정규학기나 다전공 선발학기로 잘못 인정하지 않는다',()=>{const x=withProgram();x.programs[0].approvalTerm='2024-summer';x.events.aptitudeTerms=['2021-summer','2022-winter'];assert.equal(run(x).summary.majorTarget,60);assert.equal(check(run(x),'aptitude').status,'unknown');});
 test('관련 없는 과목을 필수과목 키만 지정해 통과시킬 수 없음',()=>{const x=complete();const v=x.courses.find(c=>c.ruleKey==='environment');v.name='이름이 다른 별개 과목';let r=run(x);assert.equal(check(r,'majorContent').status,'deficit');assert.equal(r.eligible,null);v.equivalenceApproval=proof();r=run(x);assert.equal(check(r,'majorContent').status,'met');});
 test('기록 ID 중복 및 실제 승인일 없는 다전공 감축 차단',()=>{const x=withProgram();x.programs[0].approvalTerm='';assert.equal(run(x).summary.majorTarget,60);x.courses.push({...x.courses[0]});assert.equal(run(x).eligible,null);});
-test('공통과학의 완전 입력과 평점 범위 확인 누락을 구분',()=>{
+test('통합과학 2017 이후 기준은 50학점·전공평점2.0·기본21·타분야29를 적용',()=>{
  const x=complete();const p={id:'cs',name:'공통과학',type:'commonScience',approved:true,approvalTerm:'2025-1',confirmations:{interpretation:proof(),essay:proof(),gpaScope:proof()}};x.programs=[p];
  for(const row of x.courses.slice(0,5)){row.assignments.push('cs');row.overlapApproval=proof();}
- const keys=[...E.rules.commonScience.requiredKeys,'scienceHistory','717.224A','718.208','719.240'];
+ const keys=[...E.rules.commonScience.requiredKeys.filter(k=>!['solid1','atmosphere1','scienceEssay'].includes(k)),'717.226A','718.201','719.240'];
  const rows=keys.map(k=>c(k,{category:'전공',provider:'other',assignments:['cs']}));
- const fields={scienceEducation:'education',generalPhysics2:'physics','717.224A':'physics',generalChemistry2:'chemistry','718.208':'chemistry',generalBiology2:'biology','719.240':'biology'};
+ const fields={scienceEducation:'education',generalPhysics2:'physics','717.226A':'physics',generalChemistry2:'chemistry','718.201':'chemistry',generalBiology2:'biology','719.240':'biology'};
  for(const row of rows)if(fields[row.ruleKey]){row.basicFields=[fields[row.ruleKey]];row.basicMappingApproval=proof();}
  x.courses.push(...rows,custom('공통과학 추가 인정 2학점',2,{category:'전공',assignments:['cs']}));
- assert.equal(check(run(x),'program:cs:credits').current,50);
- assert.equal(run(x).eligible,true);
- delete p.confirmations.gpaScope;assert.equal(run(x).eligible,null);
+ const result=run(x);
+ assert.equal(check(result,'program:cs:credits').target,50);
+ assert.equal(check(result,'program:cs:gpa').target,2);
+ assert.equal(check(result,'program:cs:overlap').status,'met');
+ assert.equal(check(result,'program:cs:basicCredits').target,21);
+ assert.equal(check(result,'program:cs:otherFields').target,29);
+ assert.equal(check(result,'program:cs:history'),undefined);
+ assert.equal(check(result,'program:cs:gpaScope'),undefined);
+ assert.equal(check(result,'program:cs:required').status,'deficit');
+ assert.ok(check(result,'program:cs:required').missingCourses.includes('scienceEssay'));
 });
 test('JSON 가져오기에서 화면을 깨뜨리는 배열·프로필 형식을 차단',()=>{
  globalThis.EarthGraduation=E;(require('../web/academic-calendar.js'),require('../web/graduation-ui.js'));const validate=globalThis.GraduationUI.validateImport;
