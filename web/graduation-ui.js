@@ -380,7 +380,7 @@
     if(code!==previous.code||name!==previous.name){delete row.offeringId;delete row.catalogIdentity;row.offerings=[];}
     return row;
    });
-   if(new Set(rows.map(c=>c.transcriptKey)).size!==rows.length)throw new Error('중복된 과목이 있어요. 교과목번호를 확인해 주세요.');
+   if(new Set(rows.map(c=>T.norm(c.code)||'name:'+T.norm(c.name))).size!==rows.length)throw new Error('중복된 과목이 있어요. 교과목번호를 확인해 주세요.');
    transcriptBusy=true;importLoading(true,'과목 정보를 확인하는 중');
    try{
     const courses=await T.enrich(rows,state.profile.year,a.programs);if(version!==sessionVersion)return;

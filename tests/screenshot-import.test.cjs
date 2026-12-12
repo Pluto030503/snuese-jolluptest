@@ -35,6 +35,9 @@ test('screenshot reimport is idempotent and merging keyless manual rows never co
  assert.equal(T.merge([{id:'a',name:'기존',term:'2024-2'}],[{id:'b',name:'추가',term:'2024-2'}]).courses.length,2);
  const pdf={...fresh[0],id:'pdf',subtitle:'000',transcriptKey:'2024-2|099.001|000'};
  const merged=T.merge([pdf],[fresh[0]]);assert.equal(merged.courses.length,1);assert.equal(merged.courses[0].id,'pdf');
+ const distinct={...fresh[0],id:'other',subtitle:'003',name:'다른 과목',transcriptKey:'2024-2|099.001|003'};
+ assert.equal(T.merge([],[fresh[0],distinct]).courses.length,2);
+ assert.equal(T.merge([{...pdf,name:'다른 제목'}],[fresh[0]]).courses.length,2);
 });
 test('OCR is self hosted, lazy loaded, bounded, and clears image resources and worker',()=>{
  const source=fs.readFileSync(path.join(__dirname,'../web/screenshot-import.js'),'utf8');
