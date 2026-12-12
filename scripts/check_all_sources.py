@@ -38,9 +38,12 @@ def normalized(raw,content_type):
     if raw.lstrip().startswith(b'%PDF-') or 'pdf' in content_type:return raw
     if 'html' not in content_type:return raw
     soup=BeautifulSoup(raw,'html.parser')
-    if soup.select_one('input[type="password"]'):raise ValueError('Sign-in required')
+    body=soup.select_one('main,article,.entry-content,.xe_content,#content')
+    passwords=soup.select('input[type="password"]')
+    if passwords and (body is None or any(any(parent is body for parent in field.parents) for field in passwords)):
+        raise ValueError('Sign-in required or authentication form inside source body')
     for el in soup.select('script,style,nav,header,footer,form'):el.decompose()
-    body=soup.select_one('main,article,.entry-content') or soup
+    body=body or soup
     text=' '.join(body.get_text(' ',strip=True).split())
     if len(text)<80:raise ValueError('Incomplete document')
     links=sorted(a['href'] for a in body.select('a[href]'))

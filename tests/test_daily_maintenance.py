@@ -14,6 +14,19 @@ from maintenance_plan import KST,plan,select_references,weekday_bucket
 from keep_supabase_alive import configuration,ping
 
 class DailyMaintenanceTests(unittest.TestCase):
+ def test_public_regulation_body_is_not_blocked_by_a_separate_login_widget(self):
+  for wrapper in ['<div class="xe_content">{}</div>','<section id="content">{}</section>','<main>{}</main>']:
+   with self.subTest(wrapper=wrapper):
+    document=wrapper.format('<p>'+'Public graduation requirements and course rules. '*4+'</p><a href="rules.pdf">Rules</a>')
+    raw=(document+'<form><input type="password" name="password"></form>').encode()
+    normalized=checker.normalized(raw,'text/html')
+    self.assertIn(b'Public graduation requirements',normalized);self.assertIn(b'rules.pdf',normalized)
+ def test_authentication_inside_document_body_is_not_saved_as_regulations(self):
+  raw=b'<main><p>'+b'Login instructions '*20+b'</p><form><input type="password"></form></main>'
+  with self.assertRaisesRegex(ValueError,'Sign-in'):checker.normalized(raw,'text/html')
+ def test_password_page_without_an_identified_document_remains_unavailable(self):
+  raw=b'<form><input type="password"></form><div>'+b'Generic footer text '*20+b'</div>'
+  with self.assertRaisesRegex(ValueError,'Sign-in'):checker.normalized(raw,'text/html')
  def test_week_partitions_every_reference_once_and_keeps_assignment(self):
   refs=checker.references();monday=datetime(2026,12,14,4,tzinfo=KST)
   groups=[select_references(refs,{},monday+timedelta(days=d)) for d in range(7)]
