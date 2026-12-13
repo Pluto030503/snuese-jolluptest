@@ -11,105 +11,105 @@
     2026
   ],
   "sources": {
-    "160ec324381cc4fe": {
-      "url": "https://stat.snu.ac.kr/교과과정/학사과정/교과목-이수규정/2023~2024학번/",
-      "sha256": "1865a0e6ae512a5d75d85c39426bf703fb693349687fadd21ebae3ef2aafc1b7",
-      "title": "2023~2024학번"
-    },
-    "a1bcf98385c0f419": {
-      "url": "https://me.snu.ac.kr/%ED%95%99%EB%B6%80-%EC%A1%B8%EC%97%85%EA%B7%9C%EC%A0%95/?mod=document&uid=16185",
-      "sha256": "635b55bbf66dadcda56cab287cbe247ef31f32b99f98980c1f2aae930b07cfc9",
-      "title": "2020학번부터 2022학번까지 [20210831업데이트]"
-    },
-    "ad667cf8dca98854": {
-      "url": "https://cse.snu.ac.kr/api/v1/file/1767846103577_%EB%B6%80%EC%A0%84%EA%B3%B5.pdf",
-      "sha256": "7545216200471162bc1fffe7e82cd83b16c040c72e3178f4f352eaad61fc9808",
-      "title": "부전공.pdf ( 247.91KiB )"
-    },
     "1c4241b068c35f83": {
       "url": "https://me.snu.ac.kr/%ED%95%99%EB%B6%80-%EC%A1%B8%EC%97%85%EA%B7%9C%EC%A0%95/?mod=document&uid=16186",
       "sha256": "73224691aac4dc09b052f9dbd6ab1df091d3c23859413296e39f1b32e76cddc5",
       "title": "2023학번부터 2026학번까지 [20230103업데이트]"
     },
-    "4e7f74d8bb484801": {
-      "url": "https://me.snu.ac.kr/%ED%95%99%EB%B6%80-%EC%A1%B8%EC%97%85%EA%B7%9C%EC%A0%95/?mod=list&category1=%EB%8B%A4%EC%A0%84%EA%B3%B5+%EC%A1%B8%EC%97%85%EC%9D%B4%EC%88%98%EA%B7%9C%EC%A0%95",
-      "sha256": "1e1b58b6e47b05549b4261e16623ac7173d8fae940152712b65b39e6e1cf02ff",
-      "title": "다전공 졸업이수규정"
-    },
-    "bbe517741f999dd3": {
-      "url": "https://aerospace.snu.ac.kr/download?ac=ff8z40czb85z469zdd8zed9z820z1f3z128zf83z1c",
-      "sha256": "3a4010c61316842bf8024f4dce5f152492732634619a19c5c766c54e5990f08f",
-      "title": "항공우주공학과 복수 및 부전공 이수규정(2021학번 이후_2025.1학기 선발자 부터)"
-    },
-    "8a79a9b7769a7dfc": {
-      "url": "https://stat.snu.ac.kr/교과과정/학사과정/교과목-이수규정/2021~2022학번/",
-      "sha256": "672edf65430f8278b5b98a68a3fbc037d4b874d3a1e7d9421fefcd64a1f66db5",
-      "title": "2021~2022학번"
-    },
-    "88bf6fc74b7cbad6": {
-      "url": "https://ece.snu.ac.kr/academics/undergraduate/requirements?md=download&seqidx=22",
-      "sha256": "f19cfca8e3dd5fddaaeea1003a20b6a17a79db7a18c9bd14c2c55da8bfd64df9",
-      "title": "복수(부)전공 교과목이수규정 내려받기"
-    },
-    "f3a0a32d9388a775": {
-      "url": "https://ie.snu.ac.kr/wp-content/uploads/sites/307/2025/07/2024-서울대학교-교과과정-해설.pdf",
-      "sha256": "9d259f6441c04227cfb058195be29735ab677eca9b589cc3af2723968966fb2e",
-      "title": "교과과정해설"
-    },
-    "f3488900bfbeb0e8": {
-      "url": "https://me.snu.ac.kr/%ED%95%99%EB%B6%80-%EC%A1%B8%EC%97%85%EA%B7%9C%EC%A0%95/?mod=document&uid=16186&action=kboard_file_download&kboard-file-download-nonce=c65eb6ec47&file=file1",
-      "sha256": "78479bc7ad3394a5bf727a5e3ea7937cade550fe8bcc159e557cfdd1bdbf5486",
-      "title": "기계공학부-복수-및-부전공-이수규정2023학번_20230103.pdf"
-    },
-    "7170dc80bd38f0fd": {
-      "url": "https://ece.snu.ac.kr/academics/undergraduate/requirements?md=download&seqidx=30",
-      "sha256": "46b3c86d4bb4446e8d8636a25b1b323cddd99da9dbe6e79ab8602eda0f6022b2",
-      "title": "2026년 교과목이수규정 내려받기"
-    },
-    "7f82031845d93ddf": {
-      "url": "https://stat.snu.ac.kr/교과과정/학사과정/교과목-이수규정/2025학번_이후/",
-      "sha256": "b554c75ef11bd13d034e9b7eaf6b087cdf0159dc1b939dc13aba0e8e1a91c953",
-      "title": "2025학번 이후"
-    },
-    "53a9d733f00f188d": {
-      "url": "https://cba.snu.ac.kr/download/844zbeaz9e6zdfezbe1zfeczfb7z3d5zacez5f6z3f",
-      "sha256": "32dcf024b948f513e38cc5a7c60fa760655a51976a63ebfc71c0ea23d4217b77",
-      "title": "졸업기준(연합전공 벤처경영 2025-2학기 진입생부터)"
-    },
-    "156dab41ef548b23": {
-      "url": "https://me.snu.ac.kr/%ED%95%99%EB%B6%80-%EC%A1%B8%EC%97%85%EA%B7%9C%EC%A0%95/?mod=document&category1=%EB%8B%A4%EC%A0%84%EA%B3%B5+%EC%A1%B8%EC%97%85%EC%9D%B4%EC%88%98%EA%B7%9C%EC%A0%95&uid=16185&action=kboard_file_download&kboard-file-download-nonce=c65eb6ec47&file=file1",
-      "sha256": "0dcf70d25610d97ad6bf5a1c646693e8425369a6bcaeb1882b760d4a41ee957f",
-      "title": "기계공학부-복수-및-부전공-이수규정2020_2022학번_20210831.pdf"
-    },
-    "0c1c601a7c352bd6": {
-      "url": "https://cba.snu.ac.kr/download/8cezc7bz81dz8a4z7a5z864z7cez92dz014z2a0za2",
-      "sha256": "3ed4a29fe4fd9533360fc5edeb4f9aeff0a11d948386dcf1ea50fdb59b22ce66",
-      "title": "졸업기준(복수전공.부전공)"
-    },
-    "da1334162e4d76ab": {
-      "url": "https://aerospace.snu.ac.kr/download?ac=accz517z7d5zb24z4d2ze2bz7b6z4b6za22z959z4a",
-      "sha256": "b88f285932604931d05c990cfe6fd4c4427f0fb219418a38da9953708fadb8a5",
-      "title": "항공우주공학과 복수 및 부전공 이수규정(2020학번_2026.1학기 선발 자 부터)"
-    },
-    "fab09be783191c46": {
-      "url": "https://cse.snu.ac.kr/api/v1/file/1767846103557_%EB%B3%B5%EC%88%98%EC%A0%84%EA%B3%B5.pdf",
-      "sha256": "cedbbe7822a302c9a573b87df17ea4377601d24ada033e3ecbd19927fb42f711",
-      "title": "복수전공.pdf ( 788.53KiB )"
-    },
-    "1cde41bceed18ff0": {
-      "url": "https://aerospace.snu.ac.kr/download?ac=591z720z1dez757zc1dzc47zde2za6dzb9dz483z97",
-      "sha256": "4ecbec43975dcfd962f2b175d2c0e329c17cd5ace49a7bcc755ca1968df0e283",
-      "title": "항공우주공학과 복수 및 부전공 이수규정(2020학번_2026.1학기 이전 선발자)"
+    "160ec324381cc4fe": {
+      "url": "https://stat.snu.ac.kr/교과과정/학사과정/교과목-이수규정/2023~2024학번/",
+      "sha256": "1865a0e6ae512a5d75d85c39426bf703fb693349687fadd21ebae3ef2aafc1b7",
+      "title": "2023~2024학번"
     },
     "5096d686efa25eaf": {
       "url": "https://stat.snu.ac.kr/교과과정/학사과정/교과목-이수규정/2026학번/",
       "sha256": "71a6c964f5465c22326bd630b03d5b7fa22e7e4d8845ebaba6a66513a9c3e5c1",
       "title": "2026학번"
     },
+    "4e7f74d8bb484801": {
+      "url": "https://me.snu.ac.kr/%ED%95%99%EB%B6%80-%EC%A1%B8%EC%97%85%EA%B7%9C%EC%A0%95/?mod=list&category1=%EB%8B%A4%EC%A0%84%EA%B3%B5+%EC%A1%B8%EC%97%85%EC%9D%B4%EC%88%98%EA%B7%9C%EC%A0%95",
+      "sha256": "1e1b58b6e47b05549b4261e16623ac7173d8fae940152712b65b39e6e1cf02ff",
+      "title": "다전공 졸업이수규정"
+    },
+    "fab09be783191c46": {
+      "url": "https://cse.snu.ac.kr/api/v1/file/1767846103557_%EB%B3%B5%EC%88%98%EC%A0%84%EA%B3%B5.pdf",
+      "sha256": "cedbbe7822a302c9a573b87df17ea4377601d24ada033e3ecbd19927fb42f711",
+      "title": "복수전공.pdf ( 788.53KiB )"
+    },
+    "88bf6fc74b7cbad6": {
+      "url": "https://ece.snu.ac.kr/academics/undergraduate/requirements?md=download&seqidx=22",
+      "sha256": "f19cfca8e3dd5fddaaeea1003a20b6a17a79db7a18c9bd14c2c55da8bfd64df9",
+      "title": "복수(부)전공 교과목이수규정 내려받기"
+    },
+    "f3488900bfbeb0e8": {
+      "url": "https://me.snu.ac.kr/%ED%95%99%EB%B6%80-%EC%A1%B8%EC%97%85%EA%B7%9C%EC%A0%95/?mod=document&uid=16186&action=kboard_file_download&kboard-file-download-nonce=c65eb6ec47&file=file1",
+      "sha256": "78479bc7ad3394a5bf727a5e3ea7937cade550fe8bcc159e557cfdd1bdbf5486",
+      "title": "기계공학부-복수-및-부전공-이수규정2023학번_20230103.pdf"
+    },
+    "da1334162e4d76ab": {
+      "url": "https://aerospace.snu.ac.kr/download?ac=accz517z7d5zb24z4d2ze2bz7b6z4b6za22z959z4a",
+      "sha256": "b88f285932604931d05c990cfe6fd4c4427f0fb219418a38da9953708fadb8a5",
+      "title": "항공우주공학과 복수 및 부전공 이수규정(2020학번_2026.1학기 선발 자 부터)"
+    },
+    "1cde41bceed18ff0": {
+      "url": "https://aerospace.snu.ac.kr/download?ac=591z720z1dez757zc1dzc47zde2za6dzb9dz483z97",
+      "sha256": "4ecbec43975dcfd962f2b175d2c0e329c17cd5ace49a7bcc755ca1968df0e283",
+      "title": "항공우주공학과 복수 및 부전공 이수규정(2020학번_2026.1학기 이전 선발자)"
+    },
+    "bbe517741f999dd3": {
+      "url": "https://aerospace.snu.ac.kr/download?ac=ff8z40czb85z469zdd8zed9z820z1f3z128zf83z1c",
+      "sha256": "3a4010c61316842bf8024f4dce5f152492732634619a19c5c766c54e5990f08f",
+      "title": "항공우주공학과 복수 및 부전공 이수규정(2021학번 이후_2025.1학기 선발자 부터)"
+    },
+    "0c1c601a7c352bd6": {
+      "url": "https://cba.snu.ac.kr/download/8cezc7bz81dz8a4z7a5z864z7cez92dz014z2a0za2",
+      "sha256": "3ed4a29fe4fd9533360fc5edeb4f9aeff0a11d948386dcf1ea50fdb59b22ce66",
+      "title": "졸업기준(복수전공.부전공)"
+    },
+    "8a79a9b7769a7dfc": {
+      "url": "https://stat.snu.ac.kr/교과과정/학사과정/교과목-이수규정/2021~2022학번/",
+      "sha256": "672edf65430f8278b5b98a68a3fbc037d4b874d3a1e7d9421fefcd64a1f66db5",
+      "title": "2021~2022학번"
+    },
+    "53a9d733f00f188d": {
+      "url": "https://cba.snu.ac.kr/download/844zbeaz9e6zdfezbe1zfeczfb7z3d5zacez5f6z3f",
+      "sha256": "32dcf024b948f513e38cc5a7c60fa760655a51976a63ebfc71c0ea23d4217b77",
+      "title": "졸업기준(연합전공 벤처경영 2025-2학기 진입생부터)"
+    },
     "46a3bf8b08bc8fde": {
       "url": "https://aerospace.snu.ac.kr/download?ac=4d4z882ze7fzecbzf80z902zcf2zf62z16dzd43zf4",
       "sha256": "17c3231a51f346b38bda8c1f4dc86dd2da06d69996e699e3970173fef983f153",
       "title": "항공우주공학과 복수 및 부전공 이수규정(2021학번 이후_2025.1학기 이전 선발자)"
+    },
+    "7f82031845d93ddf": {
+      "url": "https://stat.snu.ac.kr/교과과정/학사과정/교과목-이수규정/2025학번_이후/",
+      "sha256": "b554c75ef11bd13d034e9b7eaf6b087cdf0159dc1b939dc13aba0e8e1a91c953",
+      "title": "2025학번 이후"
+    },
+    "156dab41ef548b23": {
+      "url": "https://me.snu.ac.kr/%ED%95%99%EB%B6%80-%EC%A1%B8%EC%97%85%EA%B7%9C%EC%A0%95/?mod=document&category1=%EB%8B%A4%EC%A0%84%EA%B3%B5+%EC%A1%B8%EC%97%85%EC%9D%B4%EC%88%98%EA%B7%9C%EC%A0%95&uid=16185&action=kboard_file_download&kboard-file-download-nonce=c65eb6ec47&file=file1",
+      "sha256": "0dcf70d25610d97ad6bf5a1c646693e8425369a6bcaeb1882b760d4a41ee957f",
+      "title": "기계공학부-복수-및-부전공-이수규정2020_2022학번_20210831.pdf"
+    },
+    "f3a0a32d9388a775": {
+      "url": "https://ie.snu.ac.kr/wp-content/uploads/sites/307/2025/07/2024-서울대학교-교과과정-해설.pdf",
+      "sha256": "9d259f6441c04227cfb058195be29735ab677eca9b589cc3af2723968966fb2e",
+      "title": "교과과정해설"
+    },
+    "ad667cf8dca98854": {
+      "url": "https://cse.snu.ac.kr/api/v1/file/1767846103577_%EB%B6%80%EC%A0%84%EA%B3%B5.pdf",
+      "sha256": "7545216200471162bc1fffe7e82cd83b16c040c72e3178f4f352eaad61fc9808",
+      "title": "부전공.pdf ( 247.91KiB )"
+    },
+    "a1bcf98385c0f419": {
+      "url": "https://me.snu.ac.kr/%ED%95%99%EB%B6%80-%EC%A1%B8%EC%97%85%EA%B7%9C%EC%A0%95/?mod=document&uid=16185",
+      "sha256": "635b55bbf66dadcda56cab287cbe247ef31f32b99f98980c1f2aae930b07cfc9",
+      "title": "2020학번부터 2022학번까지 [20210831업데이트]"
+    },
+    "7170dc80bd38f0fd": {
+      "url": "https://ece.snu.ac.kr/academics/undergraduate/requirements?md=download&seqidx=30",
+      "sha256": "46b3c86d4bb4446e8d8636a25b1b323cddd99da9dbe6e79ab8602eda0f6022b2",
+      "title": "2026년 교과목이수규정 내려받기"
     },
     "review-20261213-aeed4be136b9c392": {
       "url": "https://korean.snu.ac.kr/%ec%a1%b8%ec%97%85%ec%9a%94%ea%b1%b4/",
@@ -221,6 +221,12 @@
       "url": "https://clothing.snu.ac.kr/%ec%a1%b8%ec%97%85%ec%9a%94%ea%b1%b4/",
       "sha256": "badd552d2a9275affa1450a493be048fdbfa31b173cc2bd9fb2c676c2ac0fed3",
       "title": "의류학과 복수·부전공 졸업요건",
+      "reviewedAt": "2026-12-13"
+    },
+    "retry-20261213-a0d3b781e254ea44": {
+      "url": "https://meehak.snu.ac.kr/졸업이수요건/",
+      "sha256": "fc89defdcd48a78a2eed765e901affddb951a5be725edbcc02af946625cb7cf4",
+      "title": "미학과 복수·부전공 졸업이수요건",
       "reviewedAt": "2026-12-13"
     }
   },
@@ -890,7 +896,118 @@
           "minorCredits": 21
         }
       ],
-      "variants": [],
+      "variants": [
+        {
+          "id": "aesthetics-double-2020",
+          "types": [
+            "double"
+          ],
+          "conditions": {
+            "entryMin": 2020,
+            "entryMax": 2026
+          },
+          "sourceId": "retry-20261213-a0d3b781e254ea44",
+          "coverageComplete": false,
+          "minimumGpa": 2,
+          "minimumCredits": 39,
+          "groups": [
+            {
+              "id": "required",
+              "courses": [
+                {
+                  "name": "미학원론",
+                  "credits": 3,
+                  "code": "100.153"
+                },
+                {
+                  "name": "고중세미학",
+                  "credits": 3,
+                  "code": "M1262.000100"
+                },
+                {
+                  "name": "근대미학",
+                  "credits": 3,
+                  "code": "M1262.000200"
+                },
+                {
+                  "name": "동양미학개론",
+                  "credits": 3,
+                  "code": "M1262.000400"
+                }
+              ],
+              "minimumCount": 3,
+              "minimumCredits": 9
+            },
+            {
+              "id": "thesis-course",
+              "courses": [
+                {
+                  "name": "미학졸업논문지도",
+                  "code": "115.444"
+                }
+              ],
+              "elective": true,
+              "label": "미학졸업논문지도"
+            }
+          ],
+          "maximumExternalCredits": 12,
+          "minimumOwnElectiveCredits": 18,
+          "supplementalGroups": [
+            {
+              "id": "classics",
+              "courses": [
+                {
+                  "name": "소그룹 고전원전읽기 1"
+                },
+                {
+                  "name": "소그룹 고전원전읽기 2"
+                }
+              ],
+              "minimumCount": 1
+            }
+          ],
+          "minimumForeignLanguageCourses": 3,
+          "minimumSecondForeignCourses": 1,
+          "milestones": [
+            {
+              "id": "second-language",
+              "label": "영어 외 제2외국어 교양 1과목 C- 이상 이수"
+            },
+            {
+              "id": "thesis",
+              "label": "졸업논문 제출"
+            }
+          ],
+          "notes": [
+            "미학졸업논문지도는 전공선택으로 합산합니다. 타과 인정은 학과의 승인 범위를 확인해 주세요."
+          ],
+          "minimumRequiredCredits": 9,
+          "minimumElectiveCredits": 30
+        },
+        {
+          "id": "aesthetics-minor-2020",
+          "types": [
+            "minor"
+          ],
+          "conditions": {
+            "entryMin": 2020,
+            "entryMax": 2026
+          },
+          "sourceId": "retry-20261213-a0d3b781e254ea44",
+          "coverageComplete": false,
+          "minimumGpa": 2,
+          "minimumCredits": 21,
+          "groups": [],
+          "noRequiredCoursesConfirmed": true,
+          "maximumExternalCredits": 9,
+          "minimumOwnCredits": 12,
+          "notes": [
+            "부전공에는 지정 필수과목 의무가 없으며 자체 개설 12학점과 타과 인정 상한 9학점을 적용합니다. 타과 인정은 학과의 승인 범위를 확인해 주세요."
+          ],
+          "minimumRequiredCredits": 0,
+          "minimumElectiveCredits": 21
+        }
+      ],
       "requiresStandardYear": false,
       "standardYears": [],
       "commonSourceId": "f3a0a32d9388a775",
@@ -9287,5 +9404,5 @@
     }
   ],
   "scope": "지구과학교육과 학생의 다전공. 학과별 미검증 요건은 충족으로 추정하지 않음.",
-  "version": "819b6ba524c2c93e"
+  "version": "2db30da0ba8ccd2a"
 }

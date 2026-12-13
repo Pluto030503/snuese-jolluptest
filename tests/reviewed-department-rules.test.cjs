@@ -8,6 +8,32 @@ function program(major,type='double',year=2022){const item=P.data.items.find(p=>
 function row(id,extra={}){return {id,name:id,credits:3,grade:'A0',category:'전공',provider:'p',term:'2024-1',assignments:['p'],courseType:'전공선택',...extra};}
 function check(result,id){return result.checks.find(c=>c.id===id);}
 
+test('Aesthetics requires three of four core courses and keeps thesis credits elective',()=>{
+ const p=program('미학과'),core=p.autoRule.groups[0].courses;
+ const rows=core.slice(0,3).map((c,i)=>row('a'+i,{...c,courseType:'전공필수'}));
+ rows.push(row('thesis',{name:'미학졸업논문지도',code:'115.444',credits:2}));
+ const progress=P.progress(p,rows);
+ assert.deepEqual(progress.required,{current:9,target:9});
+ assert.deepEqual(progress.elective,{current:2,target:30});
+ assert.equal(progress.groups[0].missing.length,0);
+ assert.equal(progress.groups[1].missing.length,0);
+ assert.ok(P.progress(p,rows.filter(c=>c.id!=='a2')).groups[0].missing.length);
+});
+
+test('Aesthetics external limits and own-course minima differ for double and minor',()=>{
+ const double=program('미학과'),minor=program('미학과','minor');
+ const rows=Array.from({length:4},(_,i)=>row('external'+i,{provider:'other'}));
+ const checks=P.checks(double,rows,rows);
+ assert.equal(checks.find(c=>c.id==='program:p:externalLimit').status,'met');
+ assert.equal(checks.find(c=>c.id==='program:p:ownElectiveCredits').status,'deficit');
+ const minorChecks=P.checks(minor,rows,rows);
+ assert.equal(minorChecks.find(c=>c.id==='program:p:externalLimit').status,'deficit');
+ assert.equal(minorChecks.find(c=>c.id==='program:p:ownCredits').target,12);
+ assert.equal(minor.autoRule.minimumRequiredCredits,0);
+ assert.equal(minor.autoRule.minimumElectiveCredits,21);
+ assert.equal(minor.autoRule.milestones?.length||0,0);
+});
+
 test('German required subjects follow entry cohort rather than year of selection',()=>{
  const a=program('독어독문학과','minor',2025).autoRule,b=program('독어독문학과','minor',2026).autoRule;
  assert.ok(a.groups[0].courses.some(c=>c.name==='독문번역연습 1'));
