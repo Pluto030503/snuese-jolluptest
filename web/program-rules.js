@@ -88,7 +88,7 @@
    else if(explicit.length===1)owners=explicit;
   }
   const exactCatalog=department&&identityProof&&same(identityProof.code,course.code)&&same(identityProof.name,course.name)&&same(identityProof.department,department);
-  const crossCandidates=exactCatalog&&owners.length===0?programs.filter(p=>recognizesCourse(p,course)||recognitionGroup(p,{...course,offeringDepartment:department})||[...(p.autoRule?.groups||[]),...(p.autoRule?.requirementGroups||[])].some(g=>g.crossDepartment&&g.courses.some(s=>exactCourse(course,s)))):[];
+  const crossCandidates=exactCatalog&&owners.length===0?programs.filter(p=>!isExternalCourse(p,course)&&(recognizesCourse(p,course)||recognitionGroup(p,{...course,offeringDepartment:department})||[...(p.autoRule?.groups||[]),...(p.autoRule?.requirementGroups||[])].some(g=>g.crossDepartment&&g.courses.some(s=>exactCourse(course,s))))):[];
   const crossOwner=owners.length===0&&crossCandidates.length===1?crossCandidates[0]:null;
   let provider=course.provider;
   if(department)provider=norm(department)===norm('지구과학교육과')?'earth':owners.length===1?owners[0].id:'other';

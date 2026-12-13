@@ -7,16 +7,18 @@ function law(term='2025-2',extra={}){return {id:'law',code:'M3244.000400',name:'
 function evaluate(rows,p=program()){return E.evaluate({profile:{year:2022},programs:[p],courses:rows});}
 const credits=r=>r.summary.programGpas.find(p=>p.id==='cse').earnedCredits;
 test('CSE AI and Law exclusion follows the course term, with summer preceding fall 2025',()=>{
- assert.equal(credits(evaluate([law('2025-summer')])),3);
+ const assigned=term=>law(term,{assignmentMode:'manual',assignments:['cse']});
+ assert.equal(credits(evaluate([assigned('2025-summer')])),3);
  for(const term of ['2025-2','2025-winter','2026-1']){
-  const r=evaluate([law(term)]);assert.equal(credits(r),0);assert.equal(r.summary.earnedCredits,3);assert.ok(r.checks.some(c=>c.id==='datedProgramExclusion:law:cse'&&c.status==='deficit'));
+  const r=evaluate([assigned(term)]);assert.equal(credits(r),0);assert.equal(r.summary.earnedCredits,3);assert.ok(r.checks.some(c=>c.id==='datedProgramExclusion:law:cse'&&c.status==='deficit'));
  }
- assert.equal(evaluate([law('2026-1',{grade:'F'})]).summary.programGpas.find(p=>p.id==='cse').gpa,null);
+ assert.equal(evaluate([{...assigned('2026-1'),grade:'F'}]).summary.programGpas.find(p=>p.id==='cse').gpa,null);
  const unknown=evaluate([law('',{assignmentMode:'manual',assignments:['cse']})]);assert.equal(credits(unknown),0);assert.ok(unknown.checks.some(c=>c.id==='datedProgramExclusion:law:cse'&&c.status==='unknown'));
 });
 test('AI and Law is an external AI subject despite its catalog offering department and is not auto-assigned to the CSE minor',()=>{
  const c=law('2024-1'),p=program();assert.equal(P.linkCourse(c,[p]).provider,'other');assert.equal(P.isExternalCourse(p,c),true);
- const r=evaluate([c]);assert.equal(r.checks.find(c=>c.id==='program:cse:externalLimit').current,3);
+ assert.deepEqual(P.linkCourse(c,[p]).assignments,[]);
+ const r=evaluate([{...c,assignmentMode:'manual',assignments:['cse']}]);assert.equal(r.checks.find(c=>c.id==='program:cse:externalLimit').current,3);
  assert.equal(credits(evaluate([c],program('minor'))),0);
 });
 test('CSE limits known 2026-standard external credits to six without inventing older standard applicability',()=>{
