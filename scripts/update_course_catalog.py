@@ -28,7 +28,8 @@ def parse(sheet,year,term,count,previous):
         if not r[7] or not all(key) or key in seen:raise ValueError('Missing/duplicate course identity')
         seen.add(key);credit=float(r[9]) if r[9] else None
         if credit is not None and (not math.isfinite(credit) or credit<0):raise ValueError('Invalid credits')
-        courses.append(dict(id=old.get(key,f'{year}:{term}:{r[5]}:{r[6]}'),code=r[5],section=r[6],name=r[7],professor=r[15],department=r[2],college=r[1],credits=credit,category=r[0],language=r[22],recommended=bool(re.search(r'(?:\*|※|★)\s*권장과목',r[21]))))
+        if r[3] not in ['학사','석사','박사','석박사통합']:raise ValueError('Unknown academic career')
+        courses.append(dict(id=old.get(key,f'{year}:{term}:{r[5]}:{r[6]}'),code=r[5],section=r[6],name=r[7],professor=r[15],department=r[2],college=r[1],credits=credit,category=r[0],academicCareer=r[3],language=r[22],recommended=bool(re.search(r'(?:\*|※|★)\s*권장과목',r[21]))))
         if r[2]=='지구과학교육과' and r[3]=='학사' and r[0]=='전필' and r[23]=='설강':
             times,review=meetings(r[12],r[14]);required.append(dict(code=r[5],section=r[6],name=r[7],professor=r[15],yearLevel=r[4],credits=credit,schedule=r[12],rooms=r[14],meetings=times,needsReview=review))
     return courses,sorted(required,key=lambda c:(c['code'],c['section']))

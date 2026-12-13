@@ -59,8 +59,8 @@ test('코드가 다르거나 선발 이후 이수·교직·명시적 배분 제�
   const result=evaluate([{...row,...extra}]);assert.equal(progress(result).total.current,0);assert.equal(gpa(result),null);
  }
 });
-test('선이수 S는 학점에만, F·U·미확정은 취득 학점에서 제외하고 F는 평점에 반영한다',()=>{
- const row=legacy(aerospace[0],0,{category:'일반선택',courseType:'일반선택',catalogIdentity:{code:aerospace[0].code,name:aerospace[0].name,department:aero.department,category:'전공필수'}});
+test('원래 S/U인 선이수 S는 학점에만, F·U·미확정은 취득 학점에서 제외하고 F는 평점에 반영한다',()=>{
+ const row=legacy(aerospace[0],0,{gradingMethod:'native-su',category:'일반선택',courseType:'일반선택',catalogIdentity:{code:aerospace[0].code,name:aerospace[0].name,department:aero.department,category:'전공필수'}});
  assert.equal(progress(evaluate([{...row,grade:'S'}])).total.current,3);assert.equal(gpa(evaluate([{...row,grade:'S'}])),null);
  assert.equal(progress(evaluate([{...row,grade:'S',assignmentMode:'manual',assignments:['aero']}])).total.current,3);
  for(const extra of [{grade:'F'},{grade:'U'},{grade:'',pending:true}])assert.equal(progress(evaluate([{...row,...extra}])).total.current,0);

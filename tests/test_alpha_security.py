@@ -22,8 +22,15 @@ class AlphaTests(unittest.TestCase):
    self.assertTrue(audit(root))
  def test_course_export_preserves_saved_section_identity_and_rooms(self):
   courses,required=parse(Sheet(),2027,'1',1,[dict(code='721.222',section='001',id='saved-id')])
+  self.assertEqual(courses[0]['academicCareer'],'학사')
   self.assertEqual(courses[0]['id'],'saved-id');self.assertEqual([m['room'] for m in required[0]['meetings']],['13-101','13-102'])
   for y,t,n in [(2026,'1',1),(2027,'2',1),(2027,'1',2)]:
    with self.assertRaises(ValueError):parse(Sheet(),y,t,n,[])
+ def test_course_export_preserves_graduate_career_and_rejects_unknown_career(self):
+  sheet=Sheet();sheet.rows[3][3]='석사'
+  courses,required=parse(sheet,2027,'1',1,[])
+  self.assertEqual(courses[0]['category'],'전필');self.assertEqual(courses[0]['academicCareer'],'석사');self.assertEqual(required,[])
+  sheet.rows[3][3]=''
+  with self.assertRaises(ValueError):parse(sheet,2027,'1',1,[])
 
 if __name__=='__main__':unittest.main()
