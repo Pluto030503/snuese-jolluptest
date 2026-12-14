@@ -30,4 +30,4 @@ body,.workspace{background:var(--canvas);color:var(--text)}.sidebar{background:#
 /* Keep the exceptional S/U decision beside its grade. */
 .semester-grades-table .su-method-select{margin-top:6px;}
 /* Leave room for all six fields at narrower desktop widths. */
-@media(min-width:761px){.semester-grades-table th,.semester-grades-table td{padding:16px 10px}.semester-grades-table th:first-child,.semester-grades-table td:first-child{padding-left:24px}.semester-grades-table th:last-child,.semester-grades-table td:last-child{padding-right:16px}.semester-grades-table input[type=number],.semester-grades-table td:nth-child(4) select{min-width:0}}
+@media(min-width:761px){.semester-grades-table th,.semester-grades-table td{padding:16px 10px}.semester-grades-table th:first-child,.semester-grades-table td:first-child{padding-left:16px}.semester-grades-table th:last-child,.semester-grades-table td:last-child{padding-right:16px}.semester-grades-table input[type=number],.semester-grades-table td:nth-child(4) select{min-width:0}}

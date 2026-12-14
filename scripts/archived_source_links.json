@@ -6576,6 +6576,247 @@
     {
       "url": "https://engedu.snu.ac.kr/05_sub/5c_sub01.php?mode=view&number=92&page=1",
       "title": "영어교육과 브라우저 확인 공식 공지"
+    },
+    {
+      "url": "https://aged.snu.ac.kr/webdata/upimages/8dez11fzfbezb7cz83czf41z814z868zf81z502z93.png",
+      "title": "산업인력개발학 복수·부전공 이수학점 기준 원문 표"
+    },
+    {
+      "url": "https://aged.snu.ac.kr/course/undergraduate/curriculum",
+      "title": "산업인력개발학 학부 교과과정"
+    },
+    {
+      "url": "https://forest.snu.ac.kr/category/board-3-GN-nUzfT54V-20210108165416/",
+      "title": "전공 이수 가이드라인",
+      "retrievals": [
+        {
+          "method": "POST",
+          "formData": {
+            "board_mode": "VIEW",
+            "var_page": "1",
+            "search_field": "ALL",
+            "search_task": "ALL",
+            "search_keyword": "",
+            "bid": "5809"
+          },
+          "title": "산림환경학 전공 이수 가이드라인 2024-09 정상 게시글 보기",
+          "officialReferenceURL": "https://forest.snu.ac.kr/category/board-3-GN-nUzfT54V-20210108165416/"
+        }
+      ]
+    },
+    {
+      "url": "https://forest.snu.ac.kr/category/board-139-GN-24tU90i9-20230109162043/",
+      "title": "규정"
+    },
+    {
+      "url": "https://hort.snu.ac.kr/학사졸업/",
+      "title": "원예생명공학 학사 졸업"
+    },
+    {
+      "url": "https://forest.snu.ac.kr/졸업요건/",
+      "title": "산림환경학 졸업요건"
+    },
+    {
+      "url": "https://aged.snu.ac.kr/community/notice?bbsidx=8198&bm=v&page=1",
+      "title": "산업인력개발학 복수·부전공 이수학점"
+    },
+    {
+      "url": "https://calslab.snu.ac.kr/agronomy/board.read?id=8&mcode=1213",
+      "title": "작물생명과학 졸업 관련 안내"
+    },
+    {
+      "url": "https://snuems.snu.ac.kr/졸업요건/",
+      "title": "환경재료과학 졸업요건"
+    },
+    {
+      "url": "https://humanities.snu.ac.kr/academics/department?deptidx=12",
+      "title": "인문대학 공식 고고미술사학과 안내·홈페이지 경로"
+    },
+    {
+      "url": "https://hort.snu.ac.kr/%ed%95%99%eb%b6%80%ea%b5%90%ea%b3%bc%ea%b3%bc%ec%a0%95/",
+      "title": "교과과정"
+    },
+    {
+      "url": "https://forest.snu.ac.kr/%ed%91%9c%ec%a4%80%ec%9d%b4%ec%88%98%ed%98%95%ed%83%9c/",
+      "title": "표준이수형태"
+    },
+    {
+      "url": "https://forest.snu.ac.kr/5809/",
+      "title": "산림환경학 전공 이수 가이드라인 안내 2024-09 원게시글"
+    },
+    {
+      "url": "https://snuems.snu.ac.kr/category/board-267-GN-yMFeoNWW-20240104150141/",
+      "title": "환경재료과학 학번별 전공내규 규정 게시판",
+      "retrievals": [
+        {
+          "method": "POST",
+          "formData": {
+            "board_mode": "VIEW",
+            "var_page": "1",
+            "search_field": "ALL",
+            "search_task": "ALL",
+            "search_keyword": "",
+            "bid": "4629"
+          },
+          "title": "환경재료과학 2022학번 졸업 기준",
+          "officialReferenceURL": "https://snuems.snu.ac.kr/category/board-267-GN-yMFeoNWW-20240104150141/"
+        },
+        {
+          "method": "POST",
+          "formData": {
+            "board_mode": "VIEW",
+            "var_page": "1",
+            "search_field": "ALL",
+            "search_task": "ALL",
+            "search_keyword": "",
+            "bid": "4626"
+          },
+          "title": "환경재료과학 2021학번 졸업 기준",
+          "officialReferenceURL": "https://snuems.snu.ac.kr/category/board-267-GN-yMFeoNWW-20240104150141/"
+        },
+        {
+          "method": "POST",
+          "formData": {
+            "board_mode": "VIEW",
+            "var_page": "1",
+            "search_field": "ALL",
+            "search_task": "ALL",
+            "search_keyword": "",
+            "bid": "4623"
+          },
+          "title": "환경재료과학 2020학번 졸업 기준",
+          "officialReferenceURL": "https://snuems.snu.ac.kr/category/board-267-GN-yMFeoNWW-20240104150141/"
+        },
+        {
+          "method": "POST",
+          "formData": {
+            "board_mode": "VIEW",
+            "var_page": "1",
+            "search_field": "ALL",
+            "search_task": "ALL",
+            "search_keyword": "",
+            "bid": "4610"
+          },
+          "title": "환경재료과학 전공 학사내규",
+          "officialReferenceURL": "https://snuems.snu.ac.kr/category/board-267-GN-yMFeoNWW-20240104150141/"
+        }
+      ]
+    },
+    {
+      "url": "https://sees.snu.ac.kr/academics/undergraduate/curriculum-major?mode=download&seqidx=39",
+      "title": "지구환경과학부 2026 전공교과목 이수표준 공식 파일"
+    },
+    {
+      "url": "https://sees.snu.ac.kr/academics/undergraduate/curriculum-major?mode=download&seqidx=37",
+      "title": "지구환경과학부 2025학년도 전공교과목 이수표준"
+    },
+    {
+      "url": "https://sees.snu.ac.kr/academics/undergraduate/curriculum-major?mode=download&seqidx=36",
+      "title": "지구환경과학부 2024학년도 전공교과목 이수표준"
+    },
+    {
+      "url": "https://sees.snu.ac.kr/academics/undergraduate/curriculum-major?mode=download&seqidx=35",
+      "title": "지구환경과학부 2023학년도 전공교과목 이수표준"
+    },
+    {
+      "url": "https://sees.snu.ac.kr/academics/undergraduate/curriculum-major?mode=download&seqidx=34",
+      "title": "지구환경과학부 2022학년도 전공교과목 이수표준"
+    },
+    {
+      "url": "https://sees.snu.ac.kr/academics/undergraduate/curriculum-major?mode=download&seqidx=33",
+      "title": "지구환경과학부 2021학년도 전공교과목 이수표준"
+    },
+    {
+      "url": "https://sees.snu.ac.kr/academics/undergraduate/curriculum-major?mode=download&seqidx=31",
+      "title": "지구환경과학부 2020학년도 전공교과목 이수표준"
+    },
+    {
+      "url": "https://devarchart.snu.ac.kr/",
+      "title": "고고미술사학과 현행 공식 홈페이지 인문대학에서 확인"
+    },
+    {
+      "url": "https://sees.snu.ac.kr/community/notice?bbsidx=18579&md=v&page=1",
+      "title": "지구환경과학부 2026 전기 졸업 신청·논문 안내"
+    },
+    {
+      "url": "https://devarchart.snu.ac.kr/undergrad/undergrad-apply/",
+      "title": "고고미술사학과 공식 학부 입학 전공 졸업"
+    },
+    {
+      "url": "https://forest.snu.ac.kr/attach-download/",
+      "title": "산림환경학 전공 이수 가이드라인 2024-09 원본 엑셀",
+      "retrievals": [
+        {
+          "method": "POST",
+          "formData": {
+            "down_mode": "SINGLE",
+            "this_blog_id": "139",
+            "bid": "5810"
+          },
+          "title": "산림환경학 전공 이수 가이드라인 2024-09 원본 엑셀",
+          "officialReferenceURL": "https://forest.snu.ac.kr/category/board-3-GN-nUzfT54V-20210108165416/"
+        }
+      ]
+    },
+    {
+      "url": "https://snuems.snu.ac.kr/attach-download/",
+      "title": "환경재료과학 2022학번 졸업 기준 원본 PDF",
+      "retrievals": [
+        {
+          "method": "POST",
+          "formData": {
+            "down_mode": "SINGLE",
+            "this_blog_id": "267",
+            "bid": "4630"
+          },
+          "title": "환경재료과학 2022학번 졸업 기준 원본 PDF",
+          "officialReferenceURL": "https://snuems.snu.ac.kr/category/board-267-GN-yMFeoNWW-20240104150141/"
+        },
+        {
+          "method": "POST",
+          "formData": {
+            "down_mode": "SINGLE",
+            "this_blog_id": "267",
+            "bid": "4627"
+          },
+          "title": "환경재료과학 2021학번 졸업 기준 첨부 원본",
+          "officialReferenceURL": "https://snuems.snu.ac.kr/category/board-267-GN-yMFeoNWW-20240104150141/"
+        },
+        {
+          "method": "POST",
+          "formData": {
+            "down_mode": "SINGLE",
+            "this_blog_id": "267",
+            "bid": "4624"
+          },
+          "title": "환경재료과학 2020학번 졸업 기준 첨부 원본",
+          "officialReferenceURL": "https://snuems.snu.ac.kr/category/board-267-GN-yMFeoNWW-20240104150141/"
+        },
+        {
+          "method": "POST",
+          "formData": {
+            "down_mode": "SINGLE",
+            "this_blog_id": "267",
+            "bid": "4611"
+          },
+          "title": "환경재료과학 전공 학사내규 첨부 원본",
+          "officialReferenceURL": "https://snuems.snu.ac.kr/category/board-267-GN-yMFeoNWW-20240104150141/"
+        },
+        {
+          "method": "POST",
+          "formData": {
+            "down_mode": "SINGLE",
+            "this_blog_id": "267",
+            "bid": "4612"
+          },
+          "title": "환경재료과학 전공 학사내규 첨부 원본",
+          "officialReferenceURL": "https://snuems.snu.ac.kr/category/board-267-GN-yMFeoNWW-20240104150141/"
+        }
+      ]
+    },
+    {
+      "url": "https://devarchart.snu.ac.kr/undergrad/undergrad-course/",
+      "title": "고고미술사학과 공식 학부 교과목 교육과정"
     }
   ]
 }
