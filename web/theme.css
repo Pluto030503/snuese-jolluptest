@@ -32,6 +32,7 @@ body,.workspace{background:var(--canvas);color:var(--text)}.sidebar{background:#
 /* Leave room for all six fields at narrower desktop widths. */
 @media(min-width:761px){.semester-grades-table th,.semester-grades-table td{padding:16px 10px}.semester-grades-table th:first-child,.semester-grades-table td:first-child{padding-left:16px}.semester-grades-table th:last-child,.semester-grades-table td:last-child{padding-right:16px}.semester-grades-table input[type=number],.semester-grades-table td:nth-child(4) select{min-width:0}}
 
+.grade-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
 /* Keep each program's actions beside its name, with compact metadata below. */
 .audit-program{display:block;padding:12px 0}.program-heading{display:flex;align-items:baseline;justify-content:space-between;gap:12px}.program-heading>strong{min-width:0;overflow-wrap:anywhere;line-height:1.6}.program-actions{display:flex;align-items:center;gap:12px;flex-shrink:0}.audit-settings .program-actions>button{flex:none;min-height:32px;line-height:20px;white-space:nowrap}.program-meta-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:2px}.audit-program .program-meta-row p{margin:0;line-height:1.6}.program-meta-row>button{flex-shrink:0;white-space:nowrap}.audit-program+.field:has(#program-overlap-policy){margin-top:14px}#program-overlap-policy{margin-bottom:0}
 /* A form's primary button must not inherit a standalone submit margin. */
