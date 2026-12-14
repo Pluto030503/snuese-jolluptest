@@ -13,6 +13,7 @@
 .sidebar-bottom.sidebar-meta{padding:24px 10px 2px;color:#bdbdbd}
 .developer-credit{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px;font-size:10px;line-height:1.6;white-space:nowrap}
 .site-version{margin:0 0 16px;font-size:10px;line-height:1.6;color:inherit}
+.sidebar-meta :is(.developer-credit,.site-version,.database-update,.database-update>time){font-size:11px}
 .developer-instagram{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;width:28px;height:28px;border:1px solid #555;border-radius:8px;color:#d6d6d6;transition:background .15s,color .15s}
 .developer-instagram:hover{background:#303030;color:#fff}
 .developer-instagram svg{width:15px;height:15px}
