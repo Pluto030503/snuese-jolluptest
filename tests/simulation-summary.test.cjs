@@ -41,8 +41,8 @@ test('모든 지원 학번의 판단 화면에서 출처 쪽수와 문서 해설
   assert.doesNotMatch(html,/audit-source|PDF|#page=|\d+\s*쪽|본문|각주|붙임\s*[12]/);
   assert.match(html,/지학과 이수규정 보기/);
   const state={profile:{year},grades:[],audit:{programs:[]}};
-  const exported=JSON.stringify(GraduationUI.publicResult(state));
-  assert.doesNotMatch(exported,/"source"|PDF|#page=|본문|각주|붙임\s*[12]/);
+  assert.doesNotMatch(html,/결과 저장|audit-export-result/);
+  assert.equal(GraduationUI.publicResult,undefined);
   assert.ok(GraduationUI.result(state).source);
  }
 });
