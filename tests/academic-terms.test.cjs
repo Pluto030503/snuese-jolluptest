@@ -63,3 +63,11 @@ test('계절학기 순서를 구분해도 정규학기의 비연속 조건은 �
  assert.equal(E.termIndex('2025-1')-E.termIndex('2024-1'),2);
  assert.equal(E.termIndex('2024-여름'),null);
 });
+
+
+test('입학연도 미입력 계정도 학기 연도를 고를 수 있고 입학연도를 임의 저장하지 않는다',()=>{
+ const now=new Date('2026-12-15T12:00:00+09:00');
+ for(const value of [null,undefined,'',0]){const years=UI.yearOptions(value,now);assert.equal(years[0][0],'2020');assert.equal(years.at(-1)[0],'2027');}
+ const state={profile:{year:null},audit:UI.defaultAudit(),grades:[]};
+ const html=UI.profile(state,{heading:s=>s});assert.match(html,/입학연도 선택/);assert.equal(state.profile.year,null);
+});

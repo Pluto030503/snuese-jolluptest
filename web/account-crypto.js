@@ -9,6 +9,7 @@
  const reservedIds=['admin','administrator','root','superuser'];
  function assertSignupId(id){if(reservedIds.includes(normalizeId(id)))throw new Error('admin, administrator, root, superuser는 사용할 수 없는 아이디예요.');}
  async function credentials(year,id,password){
+  if(typeof id!=='string')throw new Error('아이디를 확인해 주세요.');
   const username=normalizeId(id),last=new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Seoul',year:'numeric'}).format(new Date());
   if(year!==null&&year!==undefined&&year!==''&&(!Number.isInteger(Number(year))||Number(year)<2020||Number(year)>Number(last)+1))throw new Error('입학년도를 확인해 주세요.');
   if(!/^[a-z0-9_.-]{3,40}$/.test(username))throw new Error('아이디는 영문·숫자·밑줄·점·하이픈으로 3~40자 입력해 주세요.');

@@ -38,6 +38,11 @@ function showAuth(){
  document.getElementById('account-auth-screen').innerHTML=AccountUI.login(authMode,authValues);
  document.getElementById('main').innerHTML='';document.getElementById('user-name').textContent='';
  document.getElementById('account-auth-switch').onclick=()=>{const f=new FormData(document.getElementById('account-auth-form'));authValues={id:f.get('accountId'),remember:f.has('rememberLogin')};authMode=authMode==='login'?'signup':'login';showAuth();};
+ const accountId=document.querySelector('#account-auth-form [name=accountId]');
+ if(authMode==='signup'){
+  const validateId=()=>{let message='';try{AccountCrypto.assertSignupId(accountId.value);}catch(error){message=error.message;}const note=document.getElementById('account-id-error');note.textContent=message;note.hidden=!message;accountId.setCustomValidity(message);accountId.setAttribute('aria-invalid',String(!!message));if(message)accountId.setAttribute('aria-describedby','account-id-error');else accountId.removeAttribute('aria-describedby');};
+  accountId.addEventListener('input',validateId);validateId();
+ }
  document.getElementById('account-auth-form').onsubmit=async event=>{
   event.preventDefault();const form=event.currentTarget,fields=new FormData(form),buttons=[...form.querySelectorAll('button')];
   if(buttons.some(b=>b.disabled))return;buttons.forEach(b=>b.disabled=true);
