@@ -20,18 +20,27 @@
  }
  function parse(data,term,{partial=false}={}){
   if(!/^20\d{2}-(1|2|summer|winter)$/.test(term))throw new Error('성적을 넣을 학기를 먼저 선택해 주세요.');
-  const lines=layoutLines(data).map(clean).map(line=>line.replace(/^[|丨!\s]+/,'').replace(/^(전[\s]*[필선]|교[\s]*[양직]|일[\s]*선)\s*[([]?\s*(\d+(?:\.\d+)?)\s*학\s*[접점]/,'$1 ($2학점')),text=lines.join('\n'),courses=[],seen=new Set();
+  const lines=layoutLines(data).map(clean).map(line=>line.replace(/^[|丨!\s]+/,'').replace(/^(전[\s]*[필선]|교[\s]*[양직]|일[\s]*선)\s*[([]?\s*(\d+(?:\.\d+)?)\s*학\s*[접점]/,'$1 ($2학점'));
+  for(let i=0;i<lines.length-1;i++)if(/^(교\s*양|전\s*필|전\s*선|교\s*직|일\s*선)$/.test(lines[i])&&/^[(（]?\s*\d+(?:\.\d+)?\s*학/.test(lines[i+1]))lines.splice(i,2,lines[i]+' '+lines[i+1]);
+  const text=lines.join('\n'),courses=[],seen=new Set();
   const expected=Number(text.match(/건\s*수\s*[:：]?\s*(\d+)/)?.[1])||null;
   const summary={credits:Number(text.match(/취득\s*학점\s*[:：]?\s*(\d+(?:\.\d+)?)/)?.[1]),gpa:Number(text.match(/평점\s*평균\s*[:：]?\s*(\d(?:\.\d+)?)/)?.[1])};
   const starts=/^(교\s*양|전\s*필|전\s*선|교\s*직|일\s*선|일반\s*선택)\s*[(（]?\s*(\d+(?:\.\d+)?)\s*학\s*점\s*[)）]?\s*/;
   for(let i=0;i<lines.length;i++){
    let line=lines[i],prefix=line.match(starts);if(!prefix)continue;
-   // Long subject names may wrap onto the next visual line.
-   if(!/\s(?:[ABCD]\s*[+0Oo°-]|F|S|U|※|미확정|미입력)\s*$/i.test(line)&&i+1<lines.length&&!starts.test(lines[i+1])&&!/취득|평점|건\s*수/.test(lines[i+1]))line+=' '+lines[i+1];
+   // Keep every wrapped line in this course's cell, even when the grade is
+   // vertically centred beside the first line rather than after the code.
+   const fragments=[line];
+   for(let j=i+1;j<lines.length&&j<=i+12;j++){
+    if(starts.test(lines[j])||/^(?:취득|평점|전공학점|건\s*수)/.test(lines[j]))break;
+    fragments.push(lines[j]);
+   }
+   line=fragments.join(' ');
    const body=line.replace(starts,''),rawCode=body.match(/([A-Z]?\d{2,4})\s*[.,]\s*([\dA-Z&]{3,8})\s*[.,]\s*(\d{3})/i),codeLike=body.match(/(?:^|\s)([A-Z0-9]{2,5})\s*[.,]\s*([A-Z0-9&]{2,8})\s*[.,]\s*(\d{3})(?=\s|$)/i),codeToken=rawCode||codeLike,code=rawCode&&/^\d{3,6}[A-Z]?$/i.test(rawCode[2])?rawCode:null;
-   const last=body.match(/(?:^|\s)([ABCD]\s*[+0Oo°-]|F|S|U|※|미확정|미입력)\s*$/i);
-   const mark=last?grade(last[1]):null,type=T.normalizeType(prefix[1]),credits=Number(prefix[2]);
-   const name=clean(body.slice(0,codeToken?.index??last?.index??body.length));
+   const marks=[...body.matchAll(/(?:^|\s)([ABCD]\s*[+0Oo°-]|F|S|U|※|미확정|미입력)(?=\s|$)/gi)],last=marks.at(-1); 
+   const distinctMarks=[...new Set(marks.map(m=>grade(m[1])).filter(m=>m!==null))];
+   const mark=distinctMarks.length===1?distinctMarks[0]:null,type=T.normalizeType(prefix[1]),credits=Number(prefix[2]);
+   const name=clean(body.slice(0,codeToken?.index??body.length).replace(/(?:^|\s)([ABCD]\s*[+0Oo°-]|F|S|U|※|미확정|미입력)(?=\s|$)/gi,' '));
    if(!name||!Number.isFinite(credits)||credits<=0||credits>6)throw new Error('학점이나 과목명을 읽지 못한 행이 있어요. 수강목록 전체가 선명하게 보이도록 다시 캡처해 주세요.');
    const key=(code?code[1]+'.'+code[2]:'name:'+T.norm(name))+'|'+(codeToken?.[3]||'');
    if(seen.has(key))throw new Error('같은 과목이 여러 번 읽혔어요. 중복된 부분이 없는 스크린샷을 골라 주세요.');seen.add(key);
@@ -42,12 +51,19 @@
   if(!partial&&expected!==null&&expected!==courses.length)throw new Error(`${expected}과목 중 ${courses.length}과목만 읽혔어요. 수강목록 전체가 포함된 선명한 이미지를 다시 골라 주세요.`);
   return {courses,expected,summary};
  }
+ function nearName(a,b){
+  if(a.length<8||b.length<8||Math.abs(a.length-b.length)>2||(a.match(/\d+$/)?.[0]||'')!==(b.match(/\d+$/)?.[0]||''))return false;
+  let previous=Array.from({length:b.length+1},(_,i)=>i);
+  for(let i=1;i<=a.length;i++){const next=[i];for(let j=1;j<=b.length;j++)next[j]=Math.min(next[j-1]+1,previous[j]+1,previous[j-1]+(a[i-1]===b[j-1]?0:1));previous=next;}
+  return previous[b.length]<=Math.min(2,Math.floor(Math.min(a.length,b.length)*.15));
+ }
  function matchCatalog(course,rows){
   if(course.ocrIdentityConflict)return {...course,ocrCatalogMatched:false};
   const codes=new Set([course.code,...(course._ocrCodes||[])].filter(Boolean).map(T.norm));
   let options=codes.size?rows.filter(r=>codes.has(T.norm(r.code))):[];
   const exactName=rows.filter(r=>T.norm(r.name)===T.norm(course.name));
   if(options.length&&exactName.length&&!options.some(a=>exactName.some(b=>T.norm(a.code)===T.norm(b.code))))return {...course,code:'',ocrCatalogMatched:false,ocrIdentityConflict:true};
+  if(options.length&&exactName.length)options=options.filter(r=>T.norm(r.name)===T.norm(course.name));
   if(!options.length){
    const name=T.norm(course.name),exact=rows.filter(r=>T.norm(r.name)===name);
    if(exact.length)options=exact;
@@ -60,10 +76,12 @@
     if(identities.size===1)options=variants;
    }
   }
+  let corrected=false;
+  if(!options.length){const near=rows.filter(r=>nearName(T.norm(course.name),T.norm(r.name))&&(!r.credits||Number(r.credits)===course.credits));if(new Set(near.map(r=>T.norm(r.code))).size===1){options=near;corrected=true;}}
   const section=options.filter(r=>r.section===course.subtitle),selected=section.length===1?section[0]:options.length===1?options[0]:null;
-  const names=[...new Set(options.map(r=>r.name))];
-  const match=options.length>0;
-  const result={...course,...(names.length===1?{name:names[0]}:{}),...(match&&options.length&&new Set(options.map(r=>T.norm(r.code))).size===1?{code:options[0].code}:{}),...(selected?{code:selected.code,offeringId:selected.id}:{}),ocrCatalogMatched:match};
+  const names=[...new Map(options.map(r=>[T.norm(r.name),r.name])).values()];
+  const match=options.length>0&&names.length===1;
+  const result={...course,...(names.length===1?{name:names[0]}:{}),...(match&&options.length&&new Set(options.map(r=>T.norm(r.code))).size===1?{code:options[0].code}:{}),...(selected?{code:selected.code,offeringId:selected.id}:{}),ocrCatalogMatched:match,...(corrected?{ocrNeedsReview:true}:{})};
   if(selected)result.subtitle=selected.section;
   if(match&&result.code)result.transcriptKey=result.term+'|'+result.code+'|'+(selected?.section||course.subtitle||'');
   delete result._ocrCodes;return result;
@@ -88,6 +106,17 @@
   for(const c of courses)delete c._gradeConflict;
   return {courses,expected,summary:parsed[0].summary};
  }
+ function tableBands(pixels,width,height){
+  const left=Math.floor(width*.04),right=Math.floor(width*.96),rules=[];
+  for(let y=0;y<height;y++){
+   let line=0;
+   for(let x=left;x<right;x++){const i=(y*width+x)*4,r=pixels[i],g=pixels[i+1],b=pixels[i+2];if(Math.max(r,g,b)-Math.min(r,g,b)<18&&r<238&&r>40)line++;}
+   if(line/(right-left)>.78){if(!rules.length||y-rules.at(-1)>4)rules.push(y);}
+  }
+  const bands=[];
+  for(let i=1;i<rules.length;i++){const top=rules[i-1]+3,bottom=rules[i]-2,h=bottom-top;if(h>=height*.018&&h<=height*.45)bands.push({top,height:h});}
+  return bands.length>=2&&bands.length<=24?bands:[];
+ }
  function library(){
   if(root.Tesseract)return Promise.resolve(root.Tesseract);
   if(!libraryPromise)libraryPromise=new Promise((resolve,reject)=>{const script=document.createElement('script');script.src=new URL('vendor/tesseract/tesseract.min.js',base).href;script.onload=()=>resolve(root.Tesseract);script.onerror=()=>{script.remove();libraryPromise=null;reject(new Error('이미지 인식 도구를 불러오지 못했어요. 연결을 확인하고 다시 시도해 주세요.'));};document.head.append(script);});
@@ -98,7 +127,7 @@
   const header=new Uint8Array(await file.slice(0,16).arrayBuffer());
   const png=header[0]===137&&header[1]===80&&header[2]===78&&header[3]===71,jpeg=header[0]===255&&header[1]===216,webp=String.fromCharCode(...header.slice(0,4))==='RIFF'&&String.fromCharCode(...header.slice(8,12))==='WEBP';
   if(!png&&!jpeg&&!webp)throw new Error('PNG·JPG·WEBP 형식의 스크린샷을 골라 주세요.');
-  let bitmap,canvas,worker,creation,timer,cancelled=false,rejectCancel;
+  let bitmap,canvas,crop,worker,creation,timer,cancelled=false,rejectCancel;
   const cancelPromise=new Promise((_,reject)=>{rejectCancel=reject;});
   const stop=()=>{cancelled=true;rejectCancel(new Error('이미지 분석을 중단했어요. 다시 시도해 주세요.'));};cancelActive=stop;
   async function analyze(){
@@ -110,6 +139,9 @@
    // Convert text colors to luminance without sending pixels anywhere.
    const pixels=ctx.getImageData(0,0,canvas.width,canvas.height);
    for(let i=0;i<pixels.data.length;i+=4){const v=.299*pixels.data[i]+.587*pixels.data[i+1]+.114*pixels.data[i+2];pixels.data[i]=pixels.data[i+1]=pixels.data[i+2]=v;}
+   let brightness=0,samples=0;for(let i=0;i<pixels.data.length;i+=64){brightness+=pixels.data[i];samples++;}
+   if(brightness/Math.max(1,samples)<115)for(let i=0;i<pixels.data.length;i+=4)pixels.data[i]=pixels.data[i+1]=pixels.data[i+2]=255-pixels.data[i];
+   const bands=tableBands(pixels.data,canvas.width,canvas.height);
    ctx.putImageData(pixels,0,0);pixels.data.fill(0);
    const api=await library();if(cancelled)throw new Error('이미지 분석을 중단했어요.');
    onProgress('글자를 읽을 준비를 하고 있어요. 처음에는 조금 걸릴 수 있어요.');
@@ -122,6 +154,21 @@
     await worker.setParameters({tessedit_pageseg_mode:mode,preserve_interword_spaces:'1'});
     const result=await worker.recognize(canvas,{}, {text:true,blocks:true});results.push(result.data);
    }
+   // Read bordered cells separately so adjacent wrapped names cannot mix.
+   if(bands.length){
+    crop=document.createElement('canvas');crop.width=canvas.width;
+    const cellResults=[];
+    await worker.setParameters({tessedit_pageseg_mode:'6',preserve_interword_spaces:'1'});
+    for(let i=0;i<bands.length;i++){
+     if(cancelled)throw new Error('이미지 분석을 중단했어요.');
+     onProgress(`표의 칸을 확인하고 있어요. ${i+1}/${bands.length}`);
+     const band=bands[i];crop.height=band.height;crop.getContext('2d').drawImage(canvas,0,band.top,canvas.width,band.height,0,0,canvas.width,band.height);
+     const cell=await worker.recognize(crop,{}, {text:true,blocks:true});cellResults.push(cell.data);
+    }
+    // Retain full-image count metadata and treat each cell as its own row.
+    for(const cell of cellResults)results.push(cell);
+    crop.width=0;crop.height=0;crop=null;
+   }
    // A stronger contrast pass helps thin gray text and colored grades.
    const contrast=ctx.getImageData(0,0,canvas.width,canvas.height);
    for(let i=0;i<contrast.data.length;i+=4){const v=contrast.data[i]<185?0:255;contrast.data[i]=contrast.data[i+1]=contrast.data[i+2]=v;}
@@ -133,7 +180,7 @@
   }
   timer=setTimeout(stop,300000);
   try{return await Promise.race([analyze(),cancelPromise]);}
-  finally{clearTimeout(timer);cancelled=true;if(cancelActive===stop)cancelActive=null;bitmap?.close();if(canvas){canvas.width=0;canvas.height=0;}if(worker)await worker.terminate().catch(()=>{});else creation?.then(w=>w.terminate()).catch(()=>{});file=null;}
+  finally{clearTimeout(timer);cancelled=true;if(cancelActive===stop)cancelActive=null;bitmap?.close();if(canvas){canvas.width=0;canvas.height=0;}if(crop){crop.width=0;crop.height=0;}if(worker)await worker.terminate().catch(()=>{});else creation?.then(w=>w.terminate()).catch(()=>{});file=null;}
  }
- const api={parse,layoutLines,grade,matchCatalog,reconcile,read,cancel:()=>cancelActive?.()};root.ScreenshotImport=api;if(typeof module==='object'&&module.exports)module.exports=api;
+ const api={parse,layoutLines,grade,matchCatalog,reconcile,tableBands,read,cancel:()=>cancelActive?.()};root.ScreenshotImport=api;if(typeof module==='object'&&module.exports)module.exports=api;
 })(globalThis);
