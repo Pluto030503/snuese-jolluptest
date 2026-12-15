@@ -32,6 +32,18 @@ Deno.serve(async request=>{
    const quota=await admin.rpc('consume_signup_quota',{p_bucket:bucket});
    if(quota.error)return reply(503,'계정 서버 설정을 확인해 주세요.');
    if(!quota.data)return reply(429,'가입 요청이 많아요. 잠시 후 다시 시도해 주세요.');
+   // Reserve IDs belonging to the former year-based identity protocol too.
+   const legacy=new Set();
+   const lastYear=Number(new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Seoul',year:'numeric'}).format(new Date()))+1;
+   for(let year=2020;year<=lastYear;year++)legacy.add(Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode('snu-graduation-account-v1\0'+year+'\0'+username))),v=>v.toString(16).padStart(2,'0')).join('')+'@accounts.invalid');
+   let complete=false;
+   for(let page=1;page<=5;page++){
+    const listed=await admin.auth.admin.listUsers({page,perPage:1000});
+    if(listed.error)return reply(503,'계정 중복 확인을 완료하지 못했어요. 잠시 후 다시 시도해 주세요.');
+    if(listed.data.users.some(user=>legacy.has(user.email||'')))return reply(409,'이미 있는 계정입니다');
+    if(listed.data.users.length<1000){complete=true;break;}
+   }
+   if(!complete)return reply(503,'계정 중복 확인을 완료하지 못했어요. 잠시 후 다시 시도해 주세요.');
    // This is a non-deliverable identifier, not a claimed or verified personal email.
    const {error}=await admin.auth.admin.createUser({email:body.lookup+'@accounts.invalid',password:body.authSecret,email_confirm:true});
    if(error){if(error.code==='email_exists'||/already.*registered|already.*exists/i.test(error.message))return reply(409,'이미 있는 계정입니다');return reply(400,'계정을 만들지 못했어요. 잠시 후 다시 시도해 주세요.');}

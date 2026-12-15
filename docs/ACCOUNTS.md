@@ -70,3 +70,10 @@ node scripts/serve_account_test.cjs
 두 번째 명령은 4174번 포트에서 폐기 가능한 메모리 전용 모의 서버를 실행한다. 실제 Supabase가 아니며 공개 배포하거나 실제 학생 계정을 입력하면 안 된다. 배포 ZIP에 포함하지 않는다. 암호화·타 계정 분리·중복 가입·기기 간 읽기·오프라인 재시도·revision 충돌·삭제를 자동 테스트하며, 실제 Supabase의 RLS와 Edge Function은 연결 후 별도 검증한다.
 
 공식 문서: https://supabase.com/docs/guides/database/postgres/row-level-security · https://supabase.com/docs/guides/functions/secrets · https://supabase.com/docs/reference/javascript/auth-admin-createuser
+
+
+## 2026-12-15 보안 재점검
+
+화면 템플릿·교과목/프로필/공지/교수진 출력, 계정 암호화·세션·RLS, PDF/이미지 입력, CSP와 공개 배포 파일을 확인했다. 로그인 문자열 및 변조 요청 검사를 유지하며, 세션 갱신 완료 시 요청 당시 계정이 그대로인지 재확인한다. 대형 PDF 텍스트는 누적 800만 자로 제한하고, 문서의 JavaScript/eval은 실행하지 않는다. CSP는 iframe 로딩과 HTML 이벤트 속성의 스크립트 실행을 금지한다.
+
+운영 프로젝트의 임시 합성 계정 2개로 타 계정 조회/수정 불가, 비로그인 조회 불가, 가입 제한 RPC 직접 호출 불가, 비밀번호 재확인 없는 계정 삭제 불가를 확인한 뒤 임시 계정을 삭제했다. PDF.js 6.5.438·Supabase JS 2.120.0의 OSV 직접 취약점 조회는 0건이었고 PDF.js 배포 파일 188개를 공식 패키지와 대조했다. 이는 모든 미발견 취약점이나 간접 의존성의 안전성을 보증하는 결과는 아니다. GitHub Pages의 임의 응답 보안 헤더 설정과 Supabase 플랫폼 내부 구현은 이 코드 점검 범위 밖이다.

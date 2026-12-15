@@ -18,3 +18,9 @@ test('production account handler rejects injection and malformed identity before
  assert.equal(calls,0);
  const badOrigin=await handler(new Request('https://test.invalid',{method:'POST',headers:{origin:'https://evil.invalid'},body:'{}'}));assert.equal(badOrigin.status,403);
 });
+test('new registrations cannot claim IDs owned by legacy accounts',async()=>{
+ let handler,created=0;const C=require('../web/account-crypto.js'),identity=await C.credentials(null,'legacy-reserved','1234'),legacy=await C.credentials(2022,'legacy-reserved','1234');
+ const source=fs.readFileSync('supabase/functions/accounts/index.ts','utf8').replace(/^import .*;\r?\n/,'').replace("Deno.env.get('SUPABASE_URL')!","Deno.env.get('SUPABASE_URL')").replace('(status:number,message:string)','(status,message)').replace('data.user.email!','data.user.email');
+ vm.runInNewContext(source,{Deno:{env:{get:k=>k==='SUPABASE_URL'?'https://test.supabase.co':k==='SUPABASE_SERVICE_ROLE_KEY'?'test-only':undefined},serve:f=>handler=f},createClient:()=>({rpc:async()=>({data:true}),auth:{admin:{listUsers:async()=>({data:{users:[{email:legacy.lookup+'@accounts.invalid'}]}}),createUser:async()=>{created++;return {}}}}}),crypto,TextEncoder,TextDecoder,Uint8Array,Response,Intl,Date});
+ const r=await handler(new Request('https://test.invalid',{method:'POST',headers:{origin:'https://pluto030503.github.io'},body:JSON.stringify({action:'register',username:identity.username,lookup:identity.lookup,authSecret:identity.authSecret})}));assert.equal(r.status,409);assert.equal(created,0);
+});

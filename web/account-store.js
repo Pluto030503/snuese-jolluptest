@@ -28,7 +28,7 @@
   async refreshToken(){
    if(!this.session)throw new Error('다시 로그인해 주세요.');
    if(Date.now()<this.session.expiresAt-60000)return;
-   if(!this.refreshing)this.refreshing=(async()=>{const data=await this.request('/auth/v1/token?grant_type=refresh_token',{method:'POST',body:{refresh_token:this.session.refresh_token},auth:false});Object.assign(this.session,data,{expiresAt:Date.now()+data.expires_in*1000});})().finally(()=>{this.refreshing=null;});
+   if(!this.refreshing){const session=this.session;this.refreshing=(async()=>{const data=await this.request('/auth/v1/token?grant_type=refresh_token',{method:'POST',body:{refresh_token:session.refresh_token},auth:false});if(this.session!==session)throw new Error('로그인 상태가 바뀌었어요. 다시 시도해 주세요.');Object.assign(session,data,{expiresAt:Date.now()+data.expires_in*1000});})().finally(()=>{this.refreshing=null;});}
    await this.refreshing;if(this.session?.remember)await this.cache.session?.('readwrite',this.session);
   }
   async authenticate(year,id,password,signup,emptyState,remember=false){

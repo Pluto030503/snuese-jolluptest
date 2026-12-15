@@ -32,12 +32,14 @@
    task=pdfjs.getDocument({data:bytes,cMapUrl:new URL('vendor/pdfjs/cmaps/',base).href,cMapPacked:true,standardFontDataUrl:new URL('vendor/pdfjs/standard_fonts/',base).href,useWasm:false,isEvalSupported:false,disableFontFace:true});
    pdf=await task.promise;
    if(pdf.numPages>200)throw new Error('200쪽 이하의 PDF를 골라 주세요.');
-   const pages=[];
+   const pages=[];let textSize=0;
    for(let i=1;i<=pdf.numPages;i++){
+    if(timedOut)throw new Error('파일 분석 시간이 초과됐어요.');
     const page=await pdf.getPage(i),content=await page.getTextContent();
     let text='',lastY;
     for(const item of content.items){
      if(typeof item.str!=='string')continue;
+     textSize+=item.str.length;if(textSize>8000000)throw new Error('PDF의 텍스트가 너무 많아요. 필요한 페이지만 남긴 파일을 골라 주세요.');
      const y=item.transform?.[5];
      if(lastY!==undefined&&Math.abs(y-lastY)>3&&!text.endsWith('\n'))text+='\n';
      text+=item.str+(item.hasEOL?'\n':' ');lastY=y;

@@ -369,8 +369,9 @@
    const term=input.dataset.screenshotInput,version=sessionVersion;transcriptBusy=true;importLoading(true,'스크린샷 성적을 읽는 중');
    try{
     screenshotPreview=null;
-    const analysis=await root.ScreenshotImport.read(file,term,message=>{document.getElementById('transcript-loading')?.setAttribute('aria-label',message);});file=null;
-    const catalog=await T.load(term);if(version!==sessionVersion)return;
+    const catalog=await T.load(term);
+    const analysis=await root.ScreenshotImport.read(file,term,message=>{document.getElementById('transcript-loading')?.setAttribute('aria-label',message);},catalog);file=null;
+    if(version!==sessionVersion)return;
     screenshotPreview={...analysis,term,courses:analysis.courses.map(c=>root.ScreenshotImport.matchCatalog(c,catalog))};
     openSemesters.add(term);courseEditorTerm=null;render();
     document.getElementById('screenshot-review-form')?.scrollIntoView({block:'center'});
