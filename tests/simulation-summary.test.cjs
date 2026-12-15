@@ -46,15 +46,17 @@ test('모든 지원 학번의 판단 화면에서 출처 쪽수와 문서 해설
   assert.ok(GraduationUI.result(state).source);
  }
 });
-test('주전공 필수·선택 합계는 학번과 승인된 다전공 유무에 맞고 논술을 두 번 세지 않는다',()=>{
+test('주전공 전선 표시는 별도 필수 전선에서 분리하고 학번별 5/7학점을 적용한다',()=>{
  const def=E.catalog.find(c=>c.key==='scienceEssay');
  const essay={...course('essay',2,'A0',['home']),name:def.name,ruleKey:def.key};
- for(const [year,required,single,multi] of [[2020,42,18,10],[2024,42,18,10],[2025,42,18,10]]){
+ const env=E.catalog.find(c=>c.key==='environment');
+ const environment={...course('environment',3,'A0',['home']),name:env.name,ruleKey:env.key};
+ for(const [year,required,single,multi] of [[2020,42,13,5],[2021,42,13,5],[2022,42,13,5],[2023,42,13,5],[2024,42,15,7],[2025,42,15,7],[2026,42,15,7]]){
   let s=E.evaluate({profile:{year},courses:[essay]}).summary;
   assert.equal(s.homeRequired.target,required);assert.equal(s.homeElective.target,single);
   assert.equal(s.homeRequired.current,0);assert.equal(s.homeElective.current,2);
-  s=E.evaluate({profile:{year},courses:[essay],programs:[{id:'p',name:'다른 전공',type:'double',approved:true,approvalTerm:'2026-1'}]}).summary;
-  assert.equal(s.homeElective.target,multi);assert.equal(s.homeRequired.target+s.homeElective.target,52);
+  s=E.evaluate({profile:{year},courses:[essay,environment],programs:[{id:'p',name:'다른 전공',type:'double',approved:true,approvalTerm:'2026-1'}]}).summary;
+  assert.equal(s.homeElective.target,multi);assert.equal(s.homeElective.current,2);assert.equal(s.homeRequired.target+s.homeElective.target,required+multi);
  }
 });
 test('다전공별 필수·선택 분류는 검증된 목록을 사용하고 없는 기준을 추정하지 않는다',()=>{

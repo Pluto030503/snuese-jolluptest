@@ -10,17 +10,17 @@
  function assertSignupId(id){if(reservedIds.includes(normalizeId(id)))throw new Error('admin, administrator, root, superuser는 사용할 수 없는 아이디예요.');}
  async function credentials(year,id,password){
   const username=normalizeId(id),last=new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Seoul',year:'numeric'}).format(new Date());
-  if(!Number.isInteger(Number(year))||Number(year)<2020||Number(year)>Number(last)+1)throw new Error('입학년도를 골라 주세요.');
+  if(year!==null&&year!==undefined&&year!==''&&(!Number.isInteger(Number(year))||Number(year)<2020||Number(year)>Number(last)+1))throw new Error('입학년도를 확인해 주세요.');
   if(!/^[a-z0-9_.-]{3,40}$/.test(username))throw new Error('아이디는 영문·숫자·밑줄·점·하이픈으로 3~40자 입력해 주세요.');
   if(typeof password!=='string'||password.length<4||password.length>128)throw new Error('비밀번호는 4~128자로 입력해 주세요.');
-  const lookup=await hash('snu-graduation-account-v1\0'+year+'\0'+username);
+  const lookup=await hash(year===null||year===undefined||year===''?'snu-graduation-account-v2\0'+username:'snu-graduation-account-v1\0'+year+'\0'+username);
   const material=await crypto.subtle.importKey('raw',enc.encode(password),'PBKDF2',false,['deriveBits']);
   const seed=await crypto.subtle.deriveBits({name:'PBKDF2',salt:enc.encode('snu-graduation-kdf-v1\0'+lookup),iterations,hash:'SHA-256'},material,256);
   const hkdf=await crypto.subtle.importKey('raw',seed,'HKDF',false,['deriveKey','deriveBits']);
   const params=label=>({name:'HKDF',hash:'SHA-256',salt:enc.encode(lookup),info:enc.encode(label)});
   const key=await crypto.subtle.deriveKey(params('record-encryption-v1'),hkdf,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);
   const auth=new Uint8Array(await crypto.subtle.deriveBits(params('account-authentication-v1'),hkdf,256));
-  return {year:Number(year),username,lookup,key,authSecret:base64(auth).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
+  return {year:year===null||year===undefined||year===''?null:Number(year),username,lookup,key,authSecret:base64(auth).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
  }
  async function transform(data,format,compress){
   const stream=new Blob([data]).stream().pipeThrough(compress?new CompressionStream(format):new DecompressionStream(format));

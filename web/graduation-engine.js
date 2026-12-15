@@ -249,10 +249,12 @@
     const excluded=new Set([...R.majorContentKeys,...R.majorEducationKeys,...(cohort.essayRequired?['scienceEssay']:[])]);
     const requiredMajor=new Set(R.homeRequiredKeys||[...excluded]);
     const homeRequired={current:sum(home.filter(c=>requiredMajor.has(c.key))),target:[...requiredMajor].reduce((n,key)=>n+catalog.get(key).credits,0)};
-    const homeElective={current:sum(home.filter(c=>!requiredMajor.has(c.key))),target:(multi?52:60)-homeRequired.target};
+    const requiredMajorElective=new Set(R.requiredMajorElectiveKeys||[]);
+    const otherElectives=home.filter(c=>!excluded.has(c.key)&&!requiredMajorElective.has(c.key));
+    const homeElective={current:sum(otherElectives),target:multi?cohort.otherMajorMulti:cohort.otherMajorSingle};
     const programProgress=programs.map(p=>({...splitProgramCredits(p,assigned(p.id)),total:{current:sum(assigned(p.id)),target:p.autoRule?.minimumCredits??p.minimumCredits??null},approved:approvedPrograms.includes(p),resolution:p.autoRule?{status:p.autoRule.status,message:p.autoRule.message,variantId:p.autoRule.variantId,standardYear:p.curriculumYear,minimumIsSchoolFloor:p.autoRule.minimumIsSchoolFloor}:null}));
-    minimum('otherMajorCredits','그 외 전공선택 학점',sum(home.filter(c=>!excluded.has(c.key))),multi?cohort.otherMajorMulti:cohort.otherMajorSingle,'교과내용·교과교육 및 해당 학번 별도 필수 논술과목을 중복 합산하지 않습니다.');
-    const outsideElectives=home.filter(c=>!excluded.has(c.key));
+    minimum('otherMajorCredits','그 외 전공선택 학점',sum(otherElectives),multi?cohort.otherMajorMulti:cohort.otherMajorSingle,'교과내용·교과교육·별도 필수 전선 및 해당 학번 별도 필수 논술과목을 중복 합산하지 않습니다.');
+    const outsideElectives=otherElectives;
     if(outsideElectives.length&&outsideElectives.every(c=>c.provider!=='earth')){
       const series=new Set(outsideElectives.flatMap(c=>(earthElectiveIndex.get(norm(c.code))||[]).filter(spec=>norm(spec.name)===norm(c.name)).map(spec=>spec.series)));
       add('externalElectiveSeries','타과 전공선택 계열 분산',series.size>=2?'met':'unknown',`확인된 ${series.size} / 2계열. 그 외 전공선택을 모두 타과에서 이수하면 2개 이상 계열에서 각각 1과목 이상이 필요합니다.`,{reviewItems:['그 외 전공선택을 모두 타과에서 이수할 때에는 인정목록의 2개 이상 계열에서 각각 1과목 이상을 이수해야 합니다.']});

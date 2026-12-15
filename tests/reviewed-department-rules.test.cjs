@@ -175,10 +175,10 @@ test('Foundation English is excluded from foreign-language minima but still chec
  assert.equal(check(result,'foreignCount').current,1);assert.equal(check(result,'foreignCredits').current,3);
  assert.equal(check(result,'englishSequence').status,'met');assert.equal(result.summary.generalCredits,5);
 });
-test('Environment Earth Science remains mandatory but belongs to elective credits in the home split',()=>{
+test('Environment Earth Science remains mandatory and does not satisfy the separate general elective target',()=>{
  const c=row('env',{name:'환경지구과학',provider:'earth',assignments:['home']});
  const result=E.evaluate({profile:{year:2022},courses:[c]});
- assert.deepEqual(result.summary.homeRequired,{current:0,target:42});assert.deepEqual(result.summary.homeElective,{current:3,target:18});
+ assert.deepEqual(result.summary.homeRequired,{current:0,target:42});assert.deepEqual(result.summary.homeElective,{current:0,target:13});
  const empty=E.evaluate({profile:{year:2022}});assert.ok(check(empty,'majorContent').missingCourses.includes('environment'));
 });
 test('2025 computing choices deduplicate the same area but allow different reviewed areas',()=>{

@@ -7,6 +7,11 @@ const UI=require('../web/account-ui.js');
 const Pdf=require('../web/program-pdf.js');
 const config={url:'https://test-project.supabase.co',publishableKey:'sb_publishable_test'};
 const password='alpha-test-only-123';
+test('login and signup no longer ask for admission year; login offers device session persistence',()=>{
+ const login=UI.login('login'),signup=UI.login('signup');
+ assert.doesNotMatch(login,/입학년도|accountYear/);assert.match(login,/name="rememberLogin"/);
+ assert.doesNotMatch(signup,/입학년도|accountYear|rememberLogin/);
+});
 function setup(api=new MockSupabase(),cache=new MemoryCache()){return {api,cache,client:new Client(config,{fetch:api.fetch.bind(api),cache})};}
 
 test('password-derived encryption authenticates data and binds it to the account',async()=>{
@@ -18,12 +23,19 @@ test('password-derived encryption authenticates data and binds it to the account
  const tampered={...cipher,data:cipher.data.slice(0,-4)+'AAAA'};await assert.rejects(C.decrypt(tampered,a));
 });
 
-test('signup starts empty, duplicate identity is rejected, and the same id in a different cohort is independent',async()=>{
- const {api,client}=setup();const value=await client.authenticate(2022,'alpha',password,true,UI.emptyState);
+test('year-free signup starts empty and duplicate ids are rejected',async()=>{
+ const {api,client}=setup();const value=await client.authenticate(null,'alpha',password,true,UI.emptyState);
  assert.deepEqual(value.grades,[]);assert.deepEqual(value.audit.programs,[]);assert.equal(value.profile.name,'');assert.equal(value.profile.graduation,'');
- await assert.rejects(setup(api).client.authenticate(2022,'ALPHA',password,true,UI.emptyState),/이미 있는 계정입니다/);
- const other=await setup(api).client.authenticate(2023,'alpha',password,true,UI.emptyState);assert.equal(other.profile.year,2023);
+ assert.equal(value.profile.year,null);
+ await assert.rejects(setup(api).client.authenticate(null,'ALPHA',password,true,UI.emptyState),/이미 있는 계정입니다/);
  assert.ok(!JSON.stringify(api.calls).includes(password));
+});
+
+test('remember login restores a session from device storage and logout clears it',async()=>{
+ const {api,client,cache}=setup();await client.authenticate(null,'remember-user',password,true,UI.emptyState,true);
+ assert.ok(cache.savedSession?.key);assert.ok(cache.savedSession?.refresh_token);
+ const next=setup(api,cache).client;const state=await next.restoreRemembered();assert.equal(state.profile.year,null);assert.ok(next.session);
+ await next.logout();assert.equal(cache.savedSession,null);
 });
 
 test('two independent clients synchronize encrypted records and wrong passwords fail',async()=>{

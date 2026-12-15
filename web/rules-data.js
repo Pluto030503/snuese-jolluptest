@@ -35,8 +35,8 @@
       "foreignCredits": 4,
       "peCredits": 2,
       "literacyCredits": 6,
-      "otherMajorSingle": 15,
-      "otherMajorMulti": 7,
+      "otherMajorSingle": 13,
+      "otherMajorMulti": 5,
       "essayRequired": false,
       "englishTaughtCredits": null,
       "englishTaughtMajorCredits": 3
@@ -56,8 +56,8 @@
       "foreignCredits": 4,
       "peCredits": 2,
       "literacyCredits": 6,
-      "otherMajorSingle": 15,
-      "otherMajorMulti": 7,
+      "otherMajorSingle": 13,
+      "otherMajorMulti": 5,
       "essayRequired": false,
       "englishTaughtCredits": null,
       "englishTaughtMajorCredits": 3
@@ -77,8 +77,8 @@
       "foreignCredits": 4,
       "peCredits": 2,
       "literacyCredits": 6,
-      "otherMajorSingle": 15,
-      "otherMajorMulti": 7,
+      "otherMajorSingle": 13,
+      "otherMajorMulti": 5,
       "essayRequired": false,
       "englishTaughtCredits": null,
       "englishTaughtMajorCredits": 3
@@ -98,8 +98,8 @@
       "foreignCredits": 6,
       "peCredits": 2,
       "literacyCredits": 6,
-      "otherMajorSingle": 15,
-      "otherMajorMulti": 7,
+      "otherMajorSingle": 13,
+      "otherMajorMulti": 5,
       "essayRequired": false,
       "englishTaughtCredits": null,
       "englishTaughtMajorCredits": 3

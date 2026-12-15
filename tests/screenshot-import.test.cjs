@@ -22,7 +22,16 @@ test('malformed OCR code is removed from the name and recovered only from an exa
  assert.equal(c.name,'예시 전공');assert.equal(c.code,'');
  const catalog=[{id:'x',code:'999.123A',name:'예시 전공',section:'001'}];
  const fixed=O.matchCatalog(c,catalog);assert.equal(fixed.code,'999.123A');assert.equal(fixed.offeringId,'x');
- const other=O.matchCatalog({...c,code:'999.456'},catalog);assert.equal(other.code,'999.456');assert.equal(other.ocrCatalogMatched,false);
+ const other=O.matchCatalog({...c,code:'999.456'},catalog);assert.equal(other.code,'999.123A');assert.equal(other.ocrCatalogMatched,true);
+});
+test('numeric suffixes in course names are retained and corrected against an exact semester catalog identity',()=>{
+ const catalog=[{id:'721.222-001',code:'721.222',section:'001',name:'고체지구물리학 및 실험 2'}];
+ const full=O.parse({text:'전필 (3학점) 고체지구물리학 및 실험 2 721.222.001 A-'},'2024-2').courses[0];
+ assert.equal(full.name,'고체지구물리학 및 실험 2');assert.equal(O.matchCatalog(full,catalog).name,'고체지구물리학 및 실험 2');
+ const clipped=O.parse({text:'전필 (3학점) 고체지구물리학 및 실험 721.222.001 A-'},'2024-2').courses[0];
+ const repaired=O.matchCatalog(clipped,catalog);assert.equal(repaired.name,'고체지구물리학 및 실험 2');assert.equal(repaired.code,'721.222');assert.equal(repaired.offeringId,'721.222-001');assert.equal(repaired.ocrCatalogMatched,true);assert.equal(repaired.transcriptKey,'2024-2|721.222|001');
+ const noisy=O.parse({text:'전필 (3학점) 고체지구물리학 및 실험 72I.222.001 A-'},'2024-2').courses[0];
+ const repairedNoisy=O.matchCatalog(noisy,catalog);assert.equal(repairedNoisy.name,'고체지구물리학 및 실험 2');assert.equal(repairedNoisy.code,'721.222');assert.equal(repairedNoisy.offeringId,'721.222-001');
 });
 test('screen geometry joins grades in a separate right-hand OCR block by vertical position',()=>{
  const w=(text,x,y)=>({text,bbox:{x0:x,y0:y,x1:x+50,y1:y+20}});

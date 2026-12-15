@@ -28,25 +28,41 @@
    let line=lines[i],prefix=line.match(starts);if(!prefix)continue;
    // Long subject names may wrap onto the next visual line.
    if(!/\s(?:[ABCD]\s*[+0Oo°-]|F|S|U|※|미확정|미입력)\s*$/i.test(line)&&i+1<lines.length&&!starts.test(lines[i+1])&&!/취득|평점|건\s*수/.test(lines[i+1]))line+=' '+lines[i+1];
-   const body=line.replace(starts,''),rawCode=body.match(/([A-Z]?\d{2,4})\s*[.,]\s*([\dA-Z&]{3,8})\s*[.,]\s*(\d{3})/i),code=rawCode&&/^\d{3,6}[A-Z]?$/i.test(rawCode[2])?rawCode:null;
+   const body=line.replace(starts,''),rawCode=body.match(/([A-Z]?\d{2,4})\s*[.,]\s*([\dA-Z&]{3,8})\s*[.,]\s*(\d{3})/i),codeLike=body.match(/(?:^|\s)([A-Z0-9]{2,5})\s*[.,]\s*([A-Z0-9&]{2,8})\s*[.,]\s*(\d{3})(?=\s|$)/i),codeToken=rawCode||codeLike,code=rawCode&&/^\d{3,6}[A-Z]?$/i.test(rawCode[2])?rawCode:null;
    const last=body.match(/(?:^|\s)([ABCD]\s*[+0Oo°-]|F|S|U|※|미확정|미입력)\s*$/i);
    const mark=last?grade(last[1]):null,type=T.normalizeType(prefix[1]),credits=Number(prefix[2]);
-   const name=clean(body.slice(0,rawCode?.index??last?.index??body.length));
+   const name=clean(body.slice(0,codeToken?.index??last?.index??body.length));
    if(!name||!Number.isFinite(credits)||credits<=0||credits>6)throw new Error('학점이나 과목명을 읽지 못한 행이 있어요. 수강목록 전체가 선명하게 보이도록 다시 캡처해 주세요.');
-   const key=(code?code[1]+'.'+code[2]:'name:'+T.norm(name))+'|'+(rawCode?.[3]||'');
+   const key=(code?code[1]+'.'+code[2]:'name:'+T.norm(name))+'|'+(codeToken?.[3]||'');
    if(seen.has(key))throw new Error('같은 과목이 여러 번 읽혔어요. 중복된 부분이 없는 스크린샷을 골라 주세요.');seen.add(key);
-   courses.push({id:'screenshot-'+term+'-'+key,name,code:code?code[1].toUpperCase()+'.'+code[2].toUpperCase():'',subtitle:rawCode?.[3]||'',term,credits,grade:mark??'',pending:mark===null||mark==='',courseType:type,category:T.category(type),provider:'unknown',assignments:[],englishTaught:null,transcriptKey:term+'|'+key,ocrGradeUnclear:mark===null});
+   const ocrCodes=[...body.matchAll(/([A-Z]?\d{2,4})\s*[.,·]?\s*([\dA-Z&]{2,8})\s*[.,·]\s*(\d{3})/gi)].map(m=>m[1]+'.'+m[2]);
+   courses.push({id:'screenshot-'+term+'-'+key,name,code:code?code[1].toUpperCase()+'.'+code[2].toUpperCase():'',subtitle:codeToken?.[3]||'',term,credits,grade:mark??'',pending:mark===null||mark==='',courseType:type,category:T.category(type),provider:'unknown',assignments:[],englishTaught:null,transcriptKey:term+'|'+key,ocrGradeUnclear:mark===null,_ocrCodes:ocrCodes});
   }
   if(!courses.length)throw new Error('수강목록을 읽지 못했어요. ‘교양 (3학점) 과목명 … 성적’이 보이는 서울대 앱 화면을 골라 주세요.');
   if(expected!==null&&expected!==courses.length)throw new Error(`${expected}과목 중 ${courses.length}과목만 읽혔어요. 수강목록 전체가 포함된 선명한 이미지를 다시 골라 주세요.`);
   return {courses,expected,summary};
  }
  function matchCatalog(course,rows){
-  let options=T.find(course,rows);
-  if(course.code)options=options.filter(r=>T.norm(r.code)===T.norm(course.code));
+  const codes=new Set([course.code,...(course._ocrCodes||[])].filter(Boolean).map(T.norm));
+  let options=codes.size?rows.filter(r=>codes.has(T.norm(r.code))):[];
+  if(!options.length){
+   const name=T.norm(course.name),exact=rows.filter(r=>T.norm(r.name)===name);
+   if(exact.length)options=exact;
+   else if(name.length>=6){
+    // OCR commonly drops a terminal course-number (e.g. "...실험" for "...실험 2")
+    // or attaches code digits to a title that itself ends in a number. Only infer
+    // a 1–2 digit suffix and require one unique catalog course identity.
+    const variants=rows.filter(r=>{const catalogName=T.norm(r.name);return (catalogName.startsWith(name)&&/^\d{1,2}$/.test(catalogName.slice(name.length)))||(name.startsWith(catalogName)&&/^\d{1,2}$/.test(name.slice(catalogName.length)));});
+    const identities=new Set(variants.map(r=>T.norm(r.code)+'|'+T.norm(r.name)));
+    if(identities.size===1)options=variants;
+   }
+  }
   const section=options.filter(r=>r.section===course.subtitle),selected=section.length===1?section[0]:options.length===1?options[0]:null;
   const names=[...new Set(options.map(r=>r.name))];
-  return {...course,...(names.length===1?{name:names[0]}:{}),...(selected?{code:selected.code,offeringId:selected.id}:{}),ocrCatalogMatched:options.length>0};
+  const match=options.length>0;
+  const result={...course,...(names.length===1?{name:names[0]}:{}),...(match&&options.length&&new Set(options.map(r=>T.norm(r.code))).size===1?{code:options[0].code}:{}),...(selected?{code:selected.code,offeringId:selected.id}:{}),ocrCatalogMatched:match};
+  if(match&&result.code)result.transcriptKey=result.term+'|'+result.code+'|'+(selected?.section||course.subtitle||'');
+  delete result._ocrCodes;return result;
  }
  function library(){
   if(root.Tesseract)return Promise.resolve(root.Tesseract);

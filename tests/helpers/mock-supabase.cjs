@@ -44,5 +44,5 @@ class MockSupabase{
   return reply({message:'not found'},404);
  }
 }
-class MemoryCache{constructor(){this.values=new Map();}async get(key){return this.values.get(key);}async put(key,value){this.values.set(key,structuredClone(value));}async delete(key){this.values.delete(key);}}
+class MemoryCache{constructor(){this.values=new Map();this.savedSession=null;}async get(key){return this.values.get(key);}async put(key,value){this.values.set(key,structuredClone(value));}async delete(key){this.values.delete(key);}async session(mode,value){if(mode==='readonly')return this.savedSession;if(value===undefined)this.savedSession=null;else this.savedSession=structuredClone(value);}}
 module.exports={MockSupabase,MemoryCache};

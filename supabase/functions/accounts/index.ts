@@ -21,10 +21,9 @@ Deno.serve(async request=>{
   if(!body||typeof body!=='object'||Array.isArray(body))return reply(400,'요청을 확인해 주세요.');
   if(body.action==='register'){
    const username=typeof body.username==='string'?body.username.normalize('NFKC').trim().toLowerCase():'';
-   const lastYear=Number(new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Seoul',year:'numeric'}).format(new Date()))+1;
-   if(!Number.isInteger(body.year)||body.year<2020||body.year>lastYear||!/^[a-z0-9_.-]{3,40}$/.test(username))return reply(400,'입학년도와 아이디를 확인해 주세요. 페이지를 새로고침한 뒤 다시 시도해 주세요.');
+   if(!/^[a-z0-9_.-]{3,40}$/.test(username))return reply(400,'아이디를 확인해 주세요. 페이지를 새로고침한 뒤 다시 시도해 주세요.');
    if(['admin','administrator','root','superuser'].includes(username))return reply(400,'admin, administrator, root, superuser는 사용할 수 없는 아이디예요.');
-   const expected=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode('snu-graduation-account-v1\0'+body.year+'\0'+username))),v=>v.toString(16).padStart(2,'0')).join('');
+   const expected=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode('snu-graduation-account-v2\0'+username))),v=>v.toString(16).padStart(2,'0')).join('');
    if(body.lookup!==expected)return reply(400,'계정 정보가 일치하지 않아요.');
    if(!/^[a-f0-9]{64}$/.test(body.lookup)||!/^[a-zA-Z0-9_-]{43}$/.test(body.authSecret))return reply(400,'계정 정보를 확인해 주세요.');
    const ip=request.headers.get('x-forwarded-for')?.split(',').at(-1)?.trim()||'unknown';

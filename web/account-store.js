@@ -2,9 +2,10 @@
  'use strict';
  const C=root.AccountCrypto||(typeof require==='function'?require('./account-crypto.js'):null);
  class CipherCache{
-  async db(){return new Promise((resolve,reject)=>{const r=indexedDB.open('snu-encrypted-accounts-v1',1);r.onupgradeneeded=()=>r.result.createObjectStore('snapshots');r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(new Error('브라우저 저장 공간을 열지 못했어요.'));});}
+  async db(){return new Promise((resolve,reject)=>{const r=indexedDB.open('snu-encrypted-accounts-v1',2);r.onupgradeneeded=()=>{if(!r.result.objectStoreNames.contains('snapshots'))r.result.createObjectStore('snapshots');if(!r.result.objectStoreNames.contains('session'))r.result.createObjectStore('session');};r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(new Error('브라우저 저장 공간을 열지 못했어요.'));});}
   async run(mode,key,value){const db=await this.db();try{return await new Promise((resolve,reject)=>{const tx=db.transaction('snapshots',mode),store=tx.objectStore('snapshots');const r=mode==='readonly'?store.get(key):value===undefined?store.delete(key):store.put(value,key);tx.oncomplete=()=>resolve(r.result);tx.onerror=()=>reject(new Error('브라우저에 암호화 기록을 저장하지 못했어요.'));});}finally{db.close();}}
   get(key){return this.run('readonly',key);}put(key,value){return this.run('readwrite',key,value);}delete(key){return this.run('readwrite',key);}
+  async session(mode,value){const db=await this.db();try{return await new Promise((resolve,reject)=>{const tx=db.transaction('session',mode),store=tx.objectStore('session'),r=mode==='readonly'?store.get('active'):value===undefined?store.delete('active'):store.put(value,'active');tx.oncomplete=()=>resolve(r.result);tx.onerror=()=>reject(new Error('로그인 유지 정보를 저장하지 못했어요.'));});}finally{db.close();}}
  }
  class Client{
   constructor(config,options={}){this.config=config;this.fetch=options.fetch||root.fetch.bind(root);this.cache=options.cache||new CipherCache();this.onStatus=options.onStatus||(()=>{});this.onRemote=options.onRemote||(()=>{});this.onConflict=options.onConflict||(()=>{});this.session=null;this.queue=Promise.resolve();this.pending=0;this.dirty=false;this.conflict=null;}
@@ -28,15 +29,15 @@
    if(!this.session)throw new Error('다시 로그인해 주세요.');
    if(Date.now()<this.session.expiresAt-60000)return;
    if(!this.refreshing)this.refreshing=(async()=>{const data=await this.request('/auth/v1/token?grant_type=refresh_token',{method:'POST',body:{refresh_token:this.session.refresh_token},auth:false});Object.assign(this.session,data,{expiresAt:Date.now()+data.expires_in*1000});})().finally(()=>{this.refreshing=null;});
-   await this.refreshing;
+   await this.refreshing;if(this.session?.remember)await this.cache.session?.('readwrite',this.session);
   }
-  async authenticate(year,id,password,signup,emptyState){
-   this.requireConfig();if(signup)C.assertSignupId(id);const identity=await C.credentials(year,id,password);
-   if(signup)await this.request('/functions/v1/accounts',{method:'POST',auth:false,body:{action:'register',lookup:identity.lookup,authSecret:identity.authSecret,year:identity.year,username:identity.username}});
-   let token;
-   try{token=await this.request('/auth/v1/token?grant_type=password',{method:'POST',auth:false,body:{email:identity.lookup+'@accounts.invalid',password:identity.authSecret}});}
-   catch(error){if(error.status===400||error.status===401)throw new Error('입학년도·아이디·비밀번호를 확인해 주세요.');throw error;}
-   this.session={...token,...identity,authSecret:undefined,expiresAt:Date.now()+token.expires_in*1000,revision:0};
+  async authenticate(year,id,password,signup,emptyState,remember=false){
+   this.requireConfig();if(signup)C.assertSignupId(id);let identity,token;
+   const last=Number(new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Seoul',year:'numeric'}).format(new Date()))+1;
+   const attempts=signup?[null]:[null,...Array.from({length:last-2019},(_,i)=>2020+i)];
+   for(const candidate of attempts){const next=await C.credentials(candidate,id,password);try{if(signup)await this.request('/functions/v1/accounts',{method:'POST',auth:false,body:{action:'register',lookup:next.lookup,authSecret:next.authSecret,username:next.username}});token=await this.request('/auth/v1/token?grant_type=password',{method:'POST',auth:false,body:{email:next.lookup+'@accounts.invalid',password:next.authSecret}});identity=next;break;}catch(error){if(signup||!(error.status===400||error.status===401))throw error;}}
+   if(!token)throw new Error('아이디 또는 비밀번호를 확인해 주세요.');
+   this.session={...token,...identity,authSecret:undefined,expiresAt:Date.now()+token.expires_in*1000,revision:0,remember:!!remember,legacy:identity.year!==null};
    try{
     const rows=await this.request('/rest/v1/account_records?select=encrypted_payload,revision');let state;
     if(rows.length){this.session.revision=rows[0].revision;state=await C.decrypt(rows[0].encrypted_payload,this.session);}
@@ -52,8 +53,12 @@
      else{this.conflict={remote:state,local:await C.decrypt(cached.payload,this.session),remoteRevision:this.session.revision};this.dirty=true;}
     }
     if(!cached?.dirty)await this.cache.put(identity.lookup,{payload:await C.encrypt(state,this.session),baseRevision:this.session.revision,dirty:false});
-    this.onStatus(this.conflict?'conflict':this.dirty?'offline':'saved');return state;
+    this.onStatus(this.conflict?'conflict':this.dirty?'offline':'saved');if(this.session.remember)await this.cache.session?.('readwrite',this.session);else await this.cache.session?.('readwrite');return state;
    }catch(error){this.session=null;throw error;}
+  }
+  async restoreRemembered(){
+   this.requireConfig();let saved;try{saved=await this.cache.session?.('readonly');}catch{return null;}if(!saved)return null;this.session={...saved};
+   try{await this.refreshToken();const rows=await this.request('/rest/v1/account_records?select=encrypted_payload,revision');if(!rows.length)throw new Error('계정을 찾지 못했어요.');this.session.revision=rows[0].revision;const state=await C.decrypt(rows[0].encrypted_payload,this.session);const cached=await this.cache.get(this.session.lookup);this.dirty=false;this.conflict=null;if(cached?.dirty){this.conflict={remote:state,local:await C.decrypt(cached.payload,this.session),remoteRevision:this.session.revision};this.dirty=true;}this.onStatus(this.conflict?'conflict':'saved');return state;}catch(error){this.session=null;if(error.status===400||error.status===401)await this.cache.session?.('readwrite');return null;}
   }
   async save(value){
    if(!this.session)throw new Error('다시 로그인해 주세요.');
@@ -95,12 +100,12 @@
    if(useLocal){await this.save(value.local);return value.local;}
    await this.cache.put(session.lookup,{payload:await C.encrypt(value.remote,session),baseRevision:session.revision,dirty:false});this.dirty=false;this.onStatus('saved');return value.remote;
   }
-  async logout(){await this.queue;if(this.dirty)throw new Error('아직 서버에 반영되지 않은 수정이 있어요. 연결 후 저장을 마치거나, 충돌을 먼저 해결해 주세요.');try{await this.request('/auth/v1/logout?scope=local',{method:'POST'});}catch{/* Releasing local keys still signs out this browser. */}this.session=null;this.conflict=null;}
+  async logout(){await this.queue;if(this.dirty)throw new Error('아직 서버에 반영되지 않은 수정이 있어요. 연결 후 저장을 마치거나, 충돌을 먼저 해결해 주세요.');try{await this.request('/auth/v1/logout?scope=local',{method:'POST'});}catch{/* Releasing local keys still signs out this browser. */}await this.cache.session?.('readwrite');this.session=null;this.conflict=null;}
   async deleteAccount(password){
    await this.queue;const session=this.session;if(!session)throw new Error('다시 로그인해 주세요.');
    const check=await C.credentials(session.year,session.username,password);
    await this.request('/functions/v1/accounts',{method:'POST',body:{action:'delete',authSecret:check.authSecret}});
-   try{await this.cache.delete(session.lookup);}finally{this.session=null;this.dirty=false;this.conflict=null;}
+   try{await this.cache.delete(session.lookup);await this.cache.session?.('readwrite');}finally{this.session=null;this.dirty=false;this.conflict=null;}
   }
  }
  root.CloudAccounts={Client,CipherCache};if(typeof module==='object'&&module.exports)module.exports={Client,CipherCache};

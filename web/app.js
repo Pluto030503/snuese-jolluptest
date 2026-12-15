@@ -37,13 +37,13 @@ function showAuth(){
  document.body.classList.add('auth-open');document.title='로그인 · 지학지니';
  document.getElementById('account-auth-screen').innerHTML=AccountUI.login(authMode,authValues);
  document.getElementById('main').innerHTML='';document.getElementById('user-name').textContent='';
- document.getElementById('account-auth-switch').onclick=()=>{const f=new FormData(document.getElementById('account-auth-form'));authValues={year:f.get('accountYear'),id:f.get('accountId')};authMode=authMode==='login'?'signup':'login';showAuth();};
+ document.getElementById('account-auth-switch').onclick=()=>{const f=new FormData(document.getElementById('account-auth-form'));authValues={id:f.get('accountId'),remember:f.has('rememberLogin')};authMode=authMode==='login'?'signup':'login';showAuth();};
  document.getElementById('account-auth-form').onsubmit=async event=>{
   event.preventDefault();const form=event.currentTarget,fields=new FormData(form),buttons=[...form.querySelectorAll('button')];
   if(buttons.some(b=>b.disabled))return;buttons.forEach(b=>b.disabled=true);
   const error=document.getElementById('account-auth-error');error.textContent='';form.setAttribute('aria-busy','true');
   try{
-   const value=await accountClient.authenticate(Number(fields.get('accountYear')),fields.get('accountId'),fields.get('accountPassword'),authMode==='signup',AccountUI.emptyState);
+   const value=await accountClient.authenticate(null,fields.get('accountId'),fields.get('accountPassword'),authMode==='signup',AccountUI.emptyState,fields.has('rememberLogin'));
    form.reset();authValues={};state=normalizeAccountState(value);GraduationUI.resetSession();hasUnsavedForm=false;
    const loadedState=state,loadedCourses=state.grades,loadedSession=accountClient.session;
    const refreshed=await Transcript.refreshProgramCourses(loadedCourses,state.profile.year,state.audit.programs);
@@ -185,3 +185,4 @@ document.getElementById('user-menu-toggle').onclick=()=>{const menu=document.get
  window.addEventListener('online',()=>accountClient.poll());
  setInterval(()=>{if(!document.hidden&&!hasUnsavedForm)accountClient.poll();},30000);
  showAuth();
+ accountClient.restoreRemembered().then(value=>{if(value){state=normalizeAccountState(value);GraduationUI.resetSession();document.body.classList.remove('auth-open');document.getElementById('account-auth-screen').innerHTML='';render();if(accountClient.conflict)showSyncConflict();}});
