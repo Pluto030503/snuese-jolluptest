@@ -201,8 +201,21 @@
   for(const row of state.grades){const term=courseSemester(row.term);if(!groups.has(term))groups.set(term,[]);groups.get(term).push(row);}
   return [...groups].sort(([a],[b])=>a==='unspecified'?1:b==='unspecified'?-1:E.termIndex(b)-E.termIndex(a)).map(([term,courses])=>({term,courses,label:term==='unspecified'?'학기 미지정':termText(term)}));
  }
- function semesterCourseForm(state,term){entryYearContext=Number(state.profile.year);const a=audit(state),stored=state.grades.find(c=>c.id===editId)||{name:'',credits:3,grade:'A0',term:term==='unspecified'?'':term,category:'전공',provider:'unknown',assignments:['home']};const c=P?P.linkCourse(stored,a.programs):stored;const assignments=c.assignments||(c.category==='전공'?['home']:[]);
- return `<section class="semester-course-editor"><div class="panel-head"><h2>${editId?'과목 수정':'과목 추가'}</h2><button type="button" class="text-button" id="audit-cancel-edit">취소</button></div><form id="audit-course-form" class="panel-body"><div class="form-grid"><div class="field course-autocomplete"><label for="course-name-search">과목명</label><input id="course-name-search" name="name" value="${esc(c.name)}" required maxlength="100" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="course-search-results"><div id="course-search-results" class="course-search-results" role="listbox" aria-label="수강편람 과목 검색 결과" hidden></div></div>${field('code','교과목번호',c.code||'','readonly placeholder="수업 선택 시 자동 입력"')}<div id="course-professor-options">${professorSelect(c,false)}</div>${field('credits','학점',c.credits,'required type="number" min="0.5" max="6" step="0.5"')}${select('grade','성적',[['','미확정'],...T.grades],c.grade)}${select('courseType','교과구분',T.types,T.courseType(c))}<input type="hidden" name="category" value="${esc(c.category)}">${field('departmentDisplay','개설 학과',c.offeringDepartment||(c.provider==='earth'?'지구과학교육과':''),'readonly placeholder="수업 선택 시 자동 입력"')}<input type="hidden" name="provider" value="${esc(c.provider||'unknown')}"><div id="course-general-area" ${c.category==='교양'?'':'hidden'}>${select('generalArea','교양 영역',areas,c.generalArea||'')}</div>${field('languageDisplay','영어강의',c.englishTaught===true?'영어':c.englishTaught===false?'한국어':'','readonly placeholder="수업·분반 선택 시 자동 입력"')}<input type="hidden" name="englishTaught" value="${c.englishTaught===true?'yes':c.englishTaught===false?'no':'unknown'}">${select('counted','재수강',[['auto','해당 없음'],['yes','최종 성적으로 반영'],['no','이전 성적이라 제외']],c.counted===true?'yes':c.counted===false?'no':'auto')}</div>${a.programs.length?`<fieldset class="audit-fieldset"><legend>학점을 반영할 전공</legend>${[['home','지구과학교육'],...a.programs.map(p=>[p.id,p.name])].map(([id,n])=>`<label class="audit-checkbox"><input type="checkbox" name="assignment" value="${esc(id)}" ${assignments.includes(id)?'checked':''}>${esc(n)}</label>`).join('')}</fieldset>`:''}<div id="course-acknowledgements">${courseAcknowledgements({...c,assignments},a.programs)}</div><button class="primary-button simple-form-actions" type="submit">${editId?'저장':'추가'}</button></form></section>`;
+ const majorType=type=>['전공필수','전공선택'].includes(type);
+ function majorChoices(programs,ids,type,row=null){
+  if(row&&!majorType(type))return '';
+  const choices=[['home','지구과학교육과'],...programs.map(p=>[p.id,p.name])];
+  return `<fieldset class="audit-fieldset major-choices" ${row?'data-major-row="'+esc(row.id)+'"':'id="course-major-choices"'} ${majorType(type)?'':'hidden disabled'}><legend>학점을 반영할 전공</legend>${choices.map(([id,label])=>`<label class="audit-checkbox"><input type="checkbox" ${row?'data-major-choice':'name="assignment"'} value="${esc(id)}" ${ids.includes(id)?'checked':''}>${esc(label)}</label>`).join('')}</fieldset>`;
+ }
+ function changeType(previous,type,programs){
+  const category=T.category(type),major=majorType(type);
+  const next=updateCourse(previous,{courseType:type,category,preMajorRecognitionDisabled:!major,
+   assignments:major?previous.assignments||[]:[],
+   assignmentMode:major&&previous.assignments?.length?(previous.assignmentMode||'manual'):'automatic'});
+  return P?P.linkCourse(next,programs):next;
+ }
+ function semesterCourseForm(state,term){entryYearContext=Number(state.profile.year);const a=audit(state),stored=state.grades.find(c=>c.id===editId)||{name:'',credits:3,grade:'A0',term:term==='unspecified'?'':term,category:'전공',provider:'unknown',assignments:['home']};const linked=P?P.linkCourse(stored,a.programs):stored;const c=linked.preMajorCourseType?{...linked,category:'전공',courseType:linked.preMajorCourseType}:linked;const assignments=c.assignments||(c.category==='전공'?['home']:[]);
+ return `<section class="semester-course-editor"><div class="panel-head"><h2>${editId?'과목 수정':'과목 추가'}</h2><button type="button" class="text-button" id="audit-cancel-edit">취소</button></div><form id="audit-course-form" class="panel-body"><div class="form-grid"><div class="field course-autocomplete"><label for="course-name-search">과목명</label><input id="course-name-search" name="name" value="${esc(c.name)}" required maxlength="100" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="course-search-results"><div id="course-search-results" class="course-search-results" role="listbox" aria-label="수강편람 과목 검색 결과" hidden></div></div>${field('code','교과목번호',c.code||'','readonly placeholder="수업 선택 시 자동 입력"')}<div id="course-professor-options">${professorSelect(c,false)}</div>${field('credits','학점',c.credits,'required type="number" min="0.5" max="6" step="0.5"')}${select('grade','성적',[['','미확정'],...T.grades],c.grade)}${select('courseType','교과구분',T.types,T.courseType(c))}<input type="hidden" name="category" value="${esc(c.category)}">${field('departmentDisplay','개설 학과',c.offeringDepartment||(c.provider==='earth'?'지구과학교육과':''),'readonly placeholder="수업 선택 시 자동 입력"')}<input type="hidden" name="provider" value="${esc(c.provider||'unknown')}"><div id="course-general-area" ${c.category==='교양'?'':'hidden'}>${select('generalArea','교양 영역',areas,c.generalArea||'')}</div>${field('languageDisplay','영어강의',c.englishTaught===true?'영어':c.englishTaught===false?'한국어':'','readonly placeholder="수업·분반 선택 시 자동 입력"')}<input type="hidden" name="englishTaught" value="${c.englishTaught===true?'yes':c.englishTaught===false?'no':'unknown'}">${select('counted','재수강',[['auto','해당 없음'],['yes','최종 성적으로 반영'],['no','이전 성적이라 제외']],c.counted===true?'yes':c.counted===false?'no':'auto')}</div>${majorChoices(a.programs,assignments,T.courseType(c))}<div id="course-acknowledgements">${courseAcknowledgements({...c,assignments},a.programs)}</div><button class="primary-button simple-form-actions" type="submit">${editId?'저장':'추가'}</button></form></section>`;
  }
  function professorSelect(c,inline=true){const options=c.offerings||[],control=`<select ${inline?`data-course-inline="offeringId" data-course-id="${esc(c.id)}"`:'name="offeringId"'} aria-label="${esc(c.name||'과목')} 교수이름"><option value="">${options.length?'교수 선택':'교수 정보 없음'}</option>${options.map(o=>`<option value="${esc(o.id)}" ${o.id===c.offeringId?'selected':''}>${esc(o.professor||'미정')} · ${esc(o.section)}분반</option>`).join('')}</select>`;return inline?control:`<label class="field">교수이름${control}</label>`;}
  function englishSelect(course){return `<select data-course-inline="englishTaught" data-course-id="${esc(course.id)}" aria-label="${esc(course.name)} 영어강의"><option value="" ${course.englishTaught!==true?'selected':''}></option><option value="yes" ${course.englishTaught===true?'selected':''}>ⓔ</option></select>`;}
@@ -211,7 +224,7 @@
   return `<select class="su-method-select" data-course-inline="gradingMethod" data-course-id="${esc(course.id)}" aria-label="${esc(course.name)} S/U 평가방식">${[['','평가방식'],['native-su','원래 S/U'],['converted-su','A–F→S/U']].map(([value,label])=>`<option value="${value}" ${(course.gradingMethod||'')===value?'selected':''}>${label}</option>`).join('')}</select>`;
  }
  function clearGradingMethod(course){const next={...course};delete next.gradingMethod;if(next.transcriptOverrides?.gradingMethod){next.transcriptOverrides={...next.transcriptOverrides};delete next.transcriptOverrides.gradingMethod;}return next;}
- function semesterTable(courses,programs=[],profile={}){const linked=programs.map(p=>P?P.hydrate(p,profile):p);return `<div class="table-scroll"><table class="grades-table audit-table semester-grades-table"><thead><tr><th>교과목</th><th>교수이름</th><th>학점</th><th>성적</th><th>교과구분</th><th title="영어강의">영강</th></tr></thead><tbody>${courses.map(row=>{const derived=P?P.linkCourse(row,linked):row,type=derived.preMajorCourseType||T.courseType(row);return `<tr><td><span>${esc(row.name)}</span><div class="course-row-actions"><button type="button" class="text-button" data-edit-course="${esc(row.id)}">상세 수정</button><button type="button" class="text-button" data-audit-delete="${esc(row.id)}">삭제</button></div></td><td>${professorSelect(row)}</td><td><input type="number" min="0.5" max="6" step="0.5" inputmode="decimal" value="${esc(row.credits)}" data-course-inline="credits" data-course-id="${esc(row.id)}" aria-label="${esc(row.name)} 학점" required></td><td><select data-course-inline="grade" data-course-id="${esc(row.id)}" aria-label="${esc(row.name)} 성적">${[['','미확정'],...T.grades.map(g=>[g,g])].map(([v,label])=>`<option value="${v}" ${row.grade===v?'selected':''}>${label}</option>`).join('')}</select>${gradingMethodSelect(row,derived)}</td><td><select data-course-inline="courseType" data-course-id="${esc(row.id)}" aria-label="${esc(row.name)} 교과구분">${T.types.map(t=>`<option ${type===t?'selected':''}>${esc(t)}</option>`).join('')}</select></td><td>${englishSelect(row)}</td></tr>`;}).join('')}</tbody></table>${courses.length?'':'<p class="empty-state">아직 등록한 과목이 없어요.</p>'}</div>`;}
+ function semesterTable(courses,programs=[],profile={}){const linked=programs.map(p=>P?P.hydrate(p,profile):p);return `<div class="table-scroll"><table class="grades-table audit-table semester-grades-table"><thead><tr><th>교과목</th><th>교수이름</th><th>학점</th><th>성적</th><th>교과구분</th><th title="영어강의">영강</th></tr></thead><tbody>${courses.map(row=>{const derived=P?P.linkCourse(row,linked):row,type=derived.preMajorCourseType||T.courseType(row);return `<tr><td><span>${esc(row.name)}</span><div class="course-row-actions"><button type="button" class="text-button" data-edit-course="${esc(row.id)}">상세 수정</button><button type="button" class="text-button" data-audit-delete="${esc(row.id)}">삭제</button></div>${majorChoices(programs,derived.assignments||[],type,row)}</td><td>${professorSelect(row)}</td><td><input type="number" min="0.5" max="6" step="0.5" inputmode="decimal" value="${esc(row.credits)}" data-course-inline="credits" data-course-id="${esc(row.id)}" aria-label="${esc(row.name)} 학점" required></td><td><select data-course-inline="grade" data-course-id="${esc(row.id)}" aria-label="${esc(row.name)} 성적">${[['','미확정'],...T.grades.map(g=>[g,g])].map(([v,label])=>`<option value="${v}" ${row.grade===v?'selected':''}>${label}</option>`).join('')}</select>${gradingMethodSelect(row,derived)}</td><td><select data-course-inline="courseType" data-course-id="${esc(row.id)}" aria-label="${esc(row.name)} 교과구분">${T.types.map(t=>`<option ${type===t?'selected':''}>${esc(t)}</option>`).join('')}</select></td><td>${englishSelect(row)}</td></tr>`;}).join('')}</tbody></table>${courses.length?'':'<p class="empty-state">아직 등록한 과목이 없어요.</p>'}</div>`;}
 
  function screenshotReview(term){
   if(!screenshotPreview||screenshotPreview.term!==term)return '';
@@ -398,6 +411,14 @@
     saved(`${merged.added}과목 추가 · ${merged.updated}과목 업데이트했어요.`);
    }finally{if(version===sessionVersion){transcriptBusy=false;importLoading(false);}}
   });
+  document.querySelectorAll('[data-major-row]').forEach(box=>box.addEventListener('change',()=>{
+   const previous=state.grades.find(c=>c.id===box.dataset.majorRow);if(!previous)return;
+   const linked=P?P.linkCourse(previous,a.programs):previous;
+   const assignments=Array.from(box.querySelectorAll('[data-major-choice]:checked'),input=>input.value);
+   const course=updateCourse(previous,{assignments,assignmentMode:'manual',category:'전공',courseType:linked.preMajorCourseType||T.courseType(previous)});
+   if(previous.transcriptKey)course.transcriptOverrides={...course.transcriptOverrides,courseType:true,category:true};
+   state.grades=state.grades.map(c=>c.id===course.id?course:c);saved('저장했어요.');
+  }));
   document.querySelectorAll('[data-course-inline]').forEach(control=>control.addEventListener('change',()=>{
    const previous=state.grades.find(c=>c.id===control.dataset.courseId);if(!previous)return;
    const field=control.dataset.courseInline;let course;
@@ -409,12 +430,13 @@
    else if(field==='englishTaught')course=T.setEnglishTaught(previous,control.value);
    else if(field==='gradingMethod'){if(!['','native-su','converted-su'].includes(control.value))return;course={...previous,gradingMethod:control.value||undefined};}
    else if(field==='courseType'){
-    course=updateCourse(previous,{courseType:control.value,category:T.category(control.value),preMajorRecognitionDisabled:T.category(control.value)!=='전공'});
+    course=changeType(previous,control.value,a.programs);
     if(control.value==='교양(권장과목)')course.recommendedApproval={status:'confirmed',evidence:'교양 권장과목으로 직접 선택'};else delete course.recommendedApproval;
    }else return;
-   if(P)course=P.linkCourse(course,a.programs);
+   if(P&&field!=='courseType')course=P.linkCourse(course,a.programs);
    if(previous.transcriptKey){course.transcriptOverrides={...course.transcriptOverrides,[field]:true};if(field==='grade')course.transcriptOverrides.pending=true;if(field==='courseType'){course.transcriptOverrides.category=true;course.transcriptOverrides.recommendedApproval=true;}}
-   state.grades=state.grades.map(c=>c.id===course.id?course:c);saved('저장했어요.');
+   state.grades=state.grades.map(c=>c.id===course.id?course:c);
+   saved(field==='courseType'&&majorType(control.value)&&!course.assignments?.length?'학점을 반영할 전공을 선택해 주세요.':'저장했어요.');
   }));
   on('add-semester','click',()=>{semesterFormOpen=!semesterFormOpen;render();document.getElementById('add-semester-form')?.scrollIntoView({block:'center'});});
   on('cancel-add-semester','click',()=>{semesterFormOpen=false;render();});
@@ -429,10 +451,19 @@
   const courseForm=document.getElementById('audit-course-form');
   let selectedCourse=P?P.linkCourse(state.grades.find(c=>c.id===editId)||{},a.programs):state.grades.find(c=>c.id===editId)||{},courseMatches=[],lookupSequence=0;
   const fixedCourseTerm=courseEditorTerm==='unspecified'?'':courseEditorTerm;
+  const syncMajorChoices=()=>{
+   const box=document.getElementById('course-major-choices');
+   const major=majorType(courseForm.elements.courseType.value);
+   box.hidden=box.disabled=!major;
+   if(major&&selectedCourse.assignmentMode!=='manual'){
+    const next=changeType(selectedCourse,courseForm.elements.courseType.value,a.programs);
+    box.querySelectorAll('input').forEach(input=>input.checked=next.assignments?.includes(input.value));
+   }
+  };
   const refreshAcknowledgements=()=>{
    if(!courseForm)return;
    const f=new FormData(courseForm),previous=state.grades.find(c=>c.id===editId)||{};
-   const draft={...previous,...selectedCourse,category:f.get('category'),provider:f.get('provider'),grade:f.get('grade'),assignments:a.programs.length?f.getAll('assignment'):f.get('category')==='전공'&&f.get('provider')==='earth'?['home']:[],recognizedProgramIds:f.getAll('recognizedProgram'),suApprovedProgramIds:f.getAll('suApprovedProgram'),generalToMajorApprovedProgramIds:f.getAll('generalToMajorApprovedProgram'),teachingToMajorApprovedProgramIds:f.getAll('teachingToMajorApprovedProgram'),overlapApprovals:Object.fromEntries(f.getAll('overlapPair').map(key=>[key,true]))};
+   const draft={...previous,...selectedCourse,category:f.get('category'),provider:f.get('provider'),grade:f.get('grade'),assignments:f.getAll('assignment'),recognizedProgramIds:f.getAll('recognizedProgram'),suApprovedProgramIds:f.getAll('suApprovedProgram'),generalToMajorApprovedProgramIds:f.getAll('generalToMajorApprovedProgram'),teachingToMajorApprovedProgramIds:f.getAll('teachingToMajorApprovedProgram'),overlapApprovals:Object.fromEntries(f.getAll('overlapPair').map(key=>[key,true]))};
    delete draft.overlapApproval;
    document.getElementById('course-acknowledgements').innerHTML=courseAcknowledgements(draft,a.programs);
   };
@@ -458,13 +489,13 @@
    document.getElementById('course-general-area').hidden=next.category!=='교양';
    document.getElementById('course-professor-options').innerHTML=professorSelect(next,false);
    courseForm.querySelectorAll('[name="assignment"]').forEach(input=>input.checked=next.assignments.includes(input.value));
-   syncCourseSource();refreshAcknowledgements();
+   syncCourseSource();syncMajorChoices();refreshAcknowledgements();
   };
   on('course-name-search','input',async()=>{
    const input=courseForm.elements.namedItem('name'),query=input.value,sequence=++lookupSequence,list=document.getElementById('course-search-results');
    selectedCourse={name:query,term:fixedCourseTerm,provider:'unknown',englishTaught:null,offerings:[],assignments:[],assignmentMode:'automatic'};
    courseForm.elements.code.value='';courseForm.elements.generalArea.value='';syncCourseSource();document.getElementById('course-professor-options').innerHTML=professorSelect(selectedCourse,false);
-   courseForm.querySelectorAll('[name="assignment"]').forEach(input=>input.checked=false);
+   syncMajorChoices();
    document.getElementById('course-acknowledgements').innerHTML='';
    if(!query.trim()){closeCourseSearch();return;}
    list.hidden=false;input.setAttribute('aria-expanded','true');list.textContent='수업을 찾고 있어요.';
@@ -488,7 +519,7 @@
   on('audit-course-form','change',async event=>{
    const f=new FormData(event.currentTarget);
    if(event.target.name==='assignment')selectedCourse={...selectedCourse,assignmentMode:'manual'};
-   if(event.target.name==='courseType'){courseForm.elements.category.value=T.category(f.get('courseType'));selectedCourse={...selectedCourse,preMajorRecognitionDisabled:courseForm.elements.category.value!=='전공'};}
+   if(event.target.name==='courseType'){courseForm.elements.category.value=T.category(f.get('courseType'));selectedCourse=changeType(selectedCourse,f.get('courseType'),a.programs);syncMajorChoices();}
    if(event.target.name==='offeringId'){selectedCourse=T.applyOffering(selectedCourse,f.get('offeringId'),a.programs);if(selectedCourse.assignmentMode!=='manual')courseForm.querySelectorAll('[name="assignment"]').forEach(input=>input.checked=selectedCourse.assignments?.includes(input.value));syncCourseSource();}
    if(event.target.name==='code'){
     const sequence=++lookupSequence;try{const next=await T.enrichOne({name:f.get('name'),code:f.get('code'),term:fixedCourseTerm,category:f.get('category'),assignments:[]},state.profile.year,a.programs);if(sequence===lookupSequence&&courseForm.isConnected){selectedCourse=next;syncCourseSource();document.getElementById('course-professor-options').innerHTML=professorSelect(next,false);}}catch{/* Preserve manual input. */}
@@ -500,7 +531,7 @@
    const previous=state.grades.find(c=>c.id===editId)||{},term=fixedCourseTerm||previous.term||'',name=f.get('name').trim(),key=E.identify({name,code:f.get('code')})||undefined;
    if(!name)throw new Error('과목명을 입력해 주세요.');
    if(!term)throw new Error('수강 학기를 골라 주세요.');
-   let course=updateCourse(previous,{id:editId||crypto.randomUUID(),name,ruleKey:key,code:f.get('code')?.trim()||undefined,credits:Number(f.get('credits')),grade:f.get('grade'),pending:f.get('grade')==='',courseType:f.get('courseType'),term,category:f.get('category'),provider:f.get('provider'),offeringId:f.get('offeringId')||'',generalArea:f.get('generalArea')||'',assignments:a.programs.length?f.getAll('assignment'):f.get('category')==='전공'?(f.get('provider')==='earth'?['home']:previous.assignments||[]):[],englishTaught:f.get('englishTaught')==='unknown'?null:f.get('englishTaught')==='yes',recognizedProgramIds:f.getAll('recognizedProgram'),suApprovedProgramIds:f.getAll('suApprovedProgram'),generalToMajorApprovedProgramIds:f.getAll('generalToMajorApprovedProgram'),teachingToMajorApprovedProgramIds:f.getAll('teachingToMajorApprovedProgram'),overlapApprovals:Object.fromEntries(f.getAll('overlapPair').map(key=>[key,true]))});
+   let course=updateCourse(previous,{id:editId||crypto.randomUUID(),name,ruleKey:key,code:f.get('code')?.trim()||undefined,credits:Number(f.get('credits')),grade:f.get('grade'),pending:f.get('grade')==='',courseType:f.get('courseType'),term,category:f.get('category'),provider:f.get('provider'),offeringId:f.get('offeringId')||'',generalArea:f.get('generalArea')||'',assignments:f.getAll('assignment'),englishTaught:f.get('englishTaught')==='unknown'?null:f.get('englishTaught')==='yes',recognizedProgramIds:f.getAll('recognizedProgram'),suApprovedProgramIds:f.getAll('suApprovedProgram'),generalToMajorApprovedProgramIds:f.getAll('generalToMajorApprovedProgram'),teachingToMajorApprovedProgramIds:f.getAll('teachingToMajorApprovedProgram'),overlapApprovals:Object.fromEntries(f.getAll('overlapPair').map(key=>[key,true]))});
    course=await T.enrichOne({...course,preMajorRecognitionDisabled:Boolean(selectedCourse.preMajorRecognitionDisabled),assignmentMode:selectedCourse.assignmentMode||(previous.assignments?.length?'manual':'automatic'),offeringId:f.get('offeringId')||''},state.profile.year,a.programs);
    course.courseType=f.get('courseType');
    if(previous.transcriptKey)course.transcriptOverrides={...course.transcriptOverrides,credits:true,grade:true,pending:true,courseType:true,category:true};
@@ -529,5 +560,5 @@
  }
 
  function resetSession(){sessionVersion++;root.ScreenshotImport?.cancel();screenshotPreview=null;editId=null;programEditId=null;filter='all';semesterFormOpen=false;courseEditorTerm=null;openSemesters.clear();transcriptStatus='';transcriptBusy=false;if(typeof document!=='undefined')importLoading(false);}
- root.GraduationUI={englishSelect,gradingMethodSelect,resetSession,simulation,profile,grades,bind,payload,result,defaultAudit,validateImport,yearOptions,graduationYears,refreshYearChoices,eventDefinitions,approvalYears,validateApprovalTerm,splitTerm,joinTerm,termPicker,programPickers,programSelection,programsForType,directProgramType,refreshProgramChoices,updateProgram,updateCourse,reconcileProgramCourses,programDraft,programRuleOptions,courseTemplates,courseAcknowledgements,semesterGroups};
+ root.GraduationUI={changeType,majorChoices,englishSelect,gradingMethodSelect,resetSession,simulation,profile,grades,bind,payload,result,defaultAudit,validateImport,yearOptions,graduationYears,refreshYearChoices,eventDefinitions,approvalYears,validateApprovalTerm,splitTerm,joinTerm,termPicker,programPickers,programSelection,programsForType,directProgramType,refreshProgramChoices,updateProgram,updateCourse,reconcileProgramCourses,programDraft,programRuleOptions,courseTemplates,courseAcknowledgements,semesterGroups};
 })(globalThis);

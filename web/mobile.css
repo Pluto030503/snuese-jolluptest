@@ -55,3 +55,9 @@
  .auth-card{padding:14px 20px}.auth-card .brand-cross{font-size:clamp(17px,3.8dvh,24px)}
  .auth-card h1{font-size:20px;margin-bottom:12px}.auth-card form{gap:8px}.auth-card .field{gap:5px}.auth-card .auth-install-button{margin-top:8px;padding-top:4px;padding-bottom:4px}
 }
+
+.major-choices[hidden]{display:none!important}
+.semester-grades-table .major-choices{display:grid;gap:6px;margin:10px 0 0;padding:8px 10px;min-width:0;white-space:normal}
+.semester-grades-table .major-choices legend{font-size:12px;padding:0 4px}
+.semester-grades-table .major-choices label{display:flex;align-items:center;gap:7px;margin:0;overflow-wrap:anywhere;font-size:13px}
+.semester-grades-table .major-choices input[type=checkbox]{flex:none;width:16px;height:16px;min-height:0;margin:0;padding:0}

@@ -115,7 +115,7 @@
   const owner=provider==='earth'?'home':owners.length===1?owners[0].id:crossOwner?.id||(!department&&!options.length&&!['other','unknown'].includes(provider)&&programs.some(p=>p.id===provider)?provider:null);
   const staleHome=ids.length===1&&ids[0]==='home'&&owner&&owner!=='home'&&!(course.majorApproval?.status==='confirmed'&&course.majorApproval?.evidence);
   if(course.assignmentMode==='automatic'||!ids.length||staleHome){
-   next.assignments=owner?[owner]:[];next.assignmentMode='automatic';
+   next.assignments=owner?[owner]:!programs.length&&['전공필수','전공선택'].includes(course.courseType)?['home']:[];next.assignmentMode='automatic';
   }
   return next;
  }
@@ -259,19 +259,25 @@
   }
   search(0,[]);return best;
  }
- function progress(p,rows){
+ function progress(p,rows,useSemesterTypes=false){
   const r=p.autoRule||{},groups=progressGroups(r,rows);
   const requiredIds=new Set(groups.filter(g=>!g.elective).flatMap(g=>g.chosen.map(c=>c.id)));
   const ruleClassified=r.requiredClassificationComplete!==false&&(groups.length>0||r.noRequiredCoursesConfirmed===true),explicit=rows.filter(c=>['전공필수','전공선택'].includes(c.courseType)),classified=ruleClassified||rows.length>0&&explicit.length===rows.length;
-  const required=ruleClassified?rows.filter(c=>requiredIds.has(c.id)):explicit.filter(c=>c.courseType==='전공필수'),elective=ruleClassified?rows.filter(c=>!requiredIds.has(c.id)):explicit.filter(c=>c.courseType==='전공선택');
+  // Keep catalog group checks independent of the student's credit buckets.
+  const bucket=c=>{
+   if(!ruleClassified||(useSemesterTypes&&['전공필수','전공선택'].includes(c.courseType)))return c.courseType;
+   return requiredIds.has(c.id)?'전공필수':'전공선택';
+  };
+  const required=rows.filter(c=>bucket(c)==='전공필수'),elective=rows.filter(c=>bucket(c)==='전공선택');
   const finished=ruleClassified&&groups.every(g=>!g.missing.length&&!g.creditChanges.length);
-  const requiredTarget=Number.isFinite(r.minimumRequiredCredits)?r.minimumRequiredCredits:finished?sum(required):null;
-  const electiveTarget=Number.isFinite(r.minimumElectiveCredits)?r.minimumElectiveCredits:Number.isFinite(r.minimumCredits)&&Number.isFinite(requiredTarget)?Math.max(0,r.minimumCredits-(finished?sum(required):requiredTarget)):null;
+  const ruleCredits=sum(rows.filter(c=>requiredIds.has(c.id)));
+  const requiredTarget=Number.isFinite(r.minimumRequiredCredits)?r.minimumRequiredCredits:finished?ruleCredits:null;
+  const electiveTarget=Number.isFinite(r.minimumElectiveCredits)?r.minimumElectiveCredits:Number.isFinite(r.minimumCredits)&&Number.isFinite(requiredTarget)?Math.max(0,r.minimumCredits-(finished?ruleCredits:requiredTarget)):null;
   return {id:p.id,name:p.name,required:{current:ruleClassified||explicit.length?sum(required):null,target:requiredTarget},elective:{current:ruleClassified||explicit.length?sum(elective):null,target:electiveTarget},classified,unclassifiedCredits:ruleClassified?0:sum(rows.filter(c=>!explicit.includes(c))),total:{current:sum(rows),target:r.minimumCredits},groups,requiredRows:required,electiveRows:elective,status:r.status,coverageComplete:false,variantId:r.variantId};
  }
  function checks(p,rows,activeRows,context={}){
   const r=p.autoRule;if(!r)return [];
-  const prog=progress(p,rows),out=[],prefix=`program:${p.id}:`,source=DATA.sources[r.sourceId];
+  const prog=progress(p,rows,context.useSemesterTypes),out=[],prefix=`program:${p.id}:`,source=DATA.sources[r.sourceId];
   function add(id,label,status,detail,extra={}){out.push({id:prefix+id,label:`${p.name} ${label}`,status,detail,...(source?{source:{url:source.retrieval?.officialReferenceURL||source.url}}:{}),...extra});}
   function minimum(id,label,current,target,unit='credits'){add(id,label,current>=target?'met':'deficit',`${current} / ${target}${unit==='courses'?'과목':'학점'}`,{current,target,unit,missingCredits:Math.max(0,target-current)});}
   if(r.status==='notOffered'||r.eligibleForApproval===false){add('availability','이수 가능 여부','unknown',r.message);return out;}

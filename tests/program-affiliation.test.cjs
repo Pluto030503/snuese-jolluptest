@@ -71,3 +71,30 @@ test('재업로드는 새로 복구한 자동 배분을 빈 이전 배분으로 
  assert.deepEqual(T.merge([old],[fresh]).courses[0].assignments,['aero']);
  assert.deepEqual(T.merge([{...old,assignmentMode:'manual'}],[fresh]).courses[0].assignments,[]);
 });
+
+test('나의 학기에서 바꾼 교과구분과 전공 선택이 전필·전선 합계에 반영된다',()=>{
+ global.EarthGraduation=E;require('../web/graduation-ui.js');
+ const ui=global.GraduationUI;
+ const base={id:'outside',name:'가상 수업',credits:3,grade:'A0',category:'일반선택',courseType:'일반선택',provider:'other',assignments:[]};
+ const elective=ui.changeType(base,'전공선택',[]);
+ assert.deepEqual(elective.assignments,['home']);
+ assert.equal(evaluate([elective],[]).summary.homeElective.current,3);
+ const required=ui.changeType(elective,'전공필수',[]);
+ const s=evaluate([required],[]).summary;
+ assert.deepEqual([s.homeRequired.current,s.homeElective.current,s.earnedCredits],[3,0,3]);
+ assert.equal(evaluate([ui.changeType(required,'교양',[])],[]).summary.majorCredits,0);
+ assert.match(ui.majorChoices([],['home'],'전공선택',elective),/data-major-choice value="home" checked/);
+ assert.equal(ui.majorChoices([],[],'교양',base),'');
+ assert.match(ui.majorChoices([],[],'일반선택'),/hidden disabled/);
+ assert.match(ui.majorChoices([aero],['aero'],'전공필수'),/value="aero" checked/);
+});
+test('다전공 지정과목 교과구분을 바꾸면 총점과 필수 과목 목록을 유지하면서 학점만 이동한다',()=>{
+ const row=legacy(aerospace[0],0,{courseType:'전공선택',assignmentMode:'manual',assignments:['aero']});
+ const result=evaluate([row]),p=progress(result);
+ assert.deepEqual([p.required.current,p.elective.current,p.total.current],[0,3,3]);
+ assert.equal(gpa(result),4);
+ const required=progress(evaluate([{...row,courseType:'전공필수'}]));
+ assert.deepEqual([required.required.current,required.elective.current],[3,0]);
+ assert.deepEqual(p.groups.map(g=>g.missing),required.groups.map(g=>g.missing));
+ assert.equal(evaluate([{...row,assignments:[]}]).summary.programGpas.find(p=>p.id==='aero').earnedCredits,0);
+});
