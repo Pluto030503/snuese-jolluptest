@@ -61,3 +61,9 @@
 .semester-grades-table .major-choices legend{font-size:12px;padding:0 4px}
 .semester-grades-table .major-choices label{display:flex;min-width:0;min-height:28px;align-items:center;gap:7px;margin:0;overflow-wrap:anywhere;font-size:13px}
 .semester-grades-table .major-choices input[type=checkbox]{flex:none;width:16px;height:16px;min-height:0;margin:0;padding:0}
+@media(max-width:760px){
+ .semester-grades-table td:first-child:has(.major-choices){display:contents}
+ .semester-grades-table td:first-child:has(.major-choices)>*{grid-column:1/-1}
+ .semester-grades-table td:first-child:has(.major-choices)>.course-row-actions{margin-top:-8px}
+ .semester-grades-table td:first-child>.major-choices{order:1;margin:0}
+}
