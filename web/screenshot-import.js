@@ -18,13 +18,17 @@
   }
   return rows.sort((a,b)=>a.y-b.y).map(r=>r.words.sort((a,b)=>a.bbox.x0-b.bbox.x0).map(w=>w.text).join(' '));
  }
+ function readSummary(text){
+  const summary={credits:Number(text.match(/취득\s*학점\s*[:：]?\s*(\d+(?:\.\d+)?)/)?.[1]),gpa:Number(text.match(/평점\s*평균\s*[:：]?\s*(\d(?:\.\d+)?)/)?.[1])};
+  return summary;
+ }
  function parse(data,term,{partial=false}={}){
   if(!/^20\d{2}-(1|2|summer|winter)$/.test(term))throw new Error('성적을 넣을 학기를 먼저 선택해 주세요.');
   const lines=layoutLines(data).map(clean).map(line=>line.replace(/^[|丨!\s]+/,'').replace(/^(전[\s]*[필선]|교[\s]*[양직]|일[\s]*선)\s*[([]?\s*(\d+(?:\.\d+)?)\s*학\s*[접점]/,'$1 ($2학점'));
   for(let i=0;i<lines.length-1;i++)if(/^(교\s*양|전\s*필|전\s*선|교\s*직|일\s*선)$/.test(lines[i])&&/^[(（]?\s*\d+(?:\.\d+)?\s*학/.test(lines[i+1]))lines.splice(i,2,lines[i]+' '+lines[i+1]);
   const text=lines.join('\n'),courses=[],seen=new Set();
   const expected=Number(text.match(/건\s*수\s*[:：]?\s*(\d+)/)?.[1])||null;
-  const summary={credits:Number(text.match(/취득\s*학점\s*[:：]?\s*(\d+(?:\.\d+)?)/)?.[1]),gpa:Number(text.match(/평점\s*평균\s*[:：]?\s*(\d(?:\.\d+)?)/)?.[1])};
+  const summary=readSummary(text);
   const starts=/^(교\s*양|전\s*필|전\s*선|교\s*직|일\s*선|일반\s*선택)\s*[(（]?\s*(\d+(?:\.\d+)?)\s*학\s*점\s*[)）]?\s*/;
   for(let i=0;i<lines.length;i++){
    let line=lines[i],prefix=line.match(starts);if(!prefix)continue;
@@ -36,7 +40,9 @@
     fragments.push(lines[j]);
    }
    line=fragments.join(' ');
-   const body=line.replace(starts,''),rawCode=body.match(/([A-Z]?\d{2,4})\s*[.,]\s*([\dA-Z&]{3,8})\s*[.,]\s*(\d{3})/i),codeLike=body.match(/(?:^|\s)([A-Z0-9]{2,5})\s*[.,]\s*([A-Z0-9&]{2,8})\s*[.,]\s*(\d{3})(?=\s|$)/i),codeToken=rawCode||codeLike,code=rawCode&&/^\d{3,6}[A-Z]?$/i.test(rawCode[2])?rawCode:null;
+   const body=line.replace(starts,'')
+    .replace(/[\[|](\d{4}\s*[.,]\s*\d{6})/g,'L$1')
+    .replace(/([.,]\s*[\dA-Z]{3,7}\s*[.,]\s*)(\d)\s*(\d)\s*(\d)(?!\d)/gi,'$1$2$3$4'),rawCode=body.match(/([A-Z]?\d{2,4})\s*[.,]\s*([\dA-Z&]{3,8})\s*[.,]\s*(\d{3})/i),codeLike=body.match(/(?:^|\s)([A-Z0-9]{2,5})\s*[.,]\s*([A-Z0-9&]{2,8})\s*[.,]\s*(\d{3})(?=\s|$)/i),codeToken=rawCode||codeLike,code=rawCode&&/^\d{3,6}[A-Z]?$/i.test(rawCode[2])?rawCode:null;
    const marks=[...body.matchAll(/(?:^|\s)([ABCD]\s*[+0Oo°-]|F|S|U|※|미확정|미입력)(?=\s|$)/gi)],last=marks.at(-1); 
    const distinctMarks=[...new Set(marks.map(m=>grade(m[1])).filter(m=>m!==null))];
    const mark=distinctMarks.length===1?distinctMarks[0]:null,type=T.normalizeType(prefix[1]),credits=Number(prefix[2]);
@@ -64,8 +70,12 @@
   const exactName=rows.filter(r=>T.norm(r.name)===T.norm(course.name));
   if(options.length&&exactName.length&&!options.some(a=>exactName.some(b=>T.norm(a.code)===T.norm(b.code))))return {...course,code:'',ocrCatalogMatched:false,ocrIdentityConflict:true};
   if(options.length&&exactName.length)options=options.filter(r=>T.norm(r.name)===T.norm(course.name));
+  // A different catalog numbering scheme can mean the wrong term was
+  // selected. Keep the printed identifier for review in that case.
+  if(!options.length&&course.code&&exactName.length&&exactName.every(r=>r.code.split('.')[0]!==course.code.split('.')[0])&&course._ocrCodes?.length)
+   return {...course,ocrCatalogMatched:false,ocrIdentityConflict:true};
   if(!options.length){
-   const name=T.norm(course.name),exact=rows.filter(r=>T.norm(r.name)===name);
+   const name=T.norm(course.name),exact=exactName;
    if(exact.length)options=exact;
    else if(name.length>=6){
     // OCR commonly drops a terminal course-number (e.g. "...실험" for "...실험 2")
@@ -117,6 +127,55 @@
   for(let i=1;i<rules.length;i++){const top=rules[i-1]+3,bottom=rules[i]-2,h=bottom-top;if(h>=height*.018&&h<=height*.45)bands.push({top,height:h});}
   return bands.length>=2&&bands.length<=24?bands:[];
  }
+ // The SNU app uses red ink only in the grade column. Require the
+ // printed count as an independent check before skipping full-page passes.
+ function gradeRows(data,width,bands){
+  return bands.filter(({top,height})=>{
+   let ink=0;
+   for(let y=top;y<top+height;y++)for(let x=Math.floor(width*.79);x<width*.96;x++){
+    const i=(y*width+x)*4;
+    if(data[i]>150&&data[i]-Math.max(data[i+1],data[i+2])>65)ink++;
+   }
+   return ink>Math.max(6,width*width*.00005);
+  });
+ }
+ async function readColumns(worker,canvas,crop,rows,term,catalog,progress,stopped){
+  const w=canvas.width;
+  async function region(left,right,top,height,mode,letters=''){
+   if(stopped())throw new Error('이미지 분석을 중단했어요.');
+   crop.width=Math.round(w*(right-left));crop.height=height;
+   crop.getContext('2d').drawImage(canvas,-Math.round(w*left),-top);
+   await worker.setParameters({tessedit_pageseg_mode:mode,tessedit_char_whitelist:letters});
+   return (await worker.recognize(crop)).data.text.trim();
+  }
+  const header=await region(.02,.98,0,rows[0].top,'11');
+  const count=Number(header.match(/건\s*수\s*[:：]?\s*(\d+)/)?.[1]);
+  if(count!==rows.length)return null;
+  const courses=[],seen=new Set();
+  for(const {top,height} of rows){
+   progress('과목과 성적을 확인하고 있어요. '+(courses.length+1)+'/'+count);
+   const pad=Math.floor(height*.04);
+   const text=await region(.045,.765,top+pad,height-2*pad,'6');
+   let course;
+   try{
+    const parsed=parse({text},term);
+    if(parsed.courses.length!==1)return null;
+    course=matchCatalog(parsed.courses[0],catalog);
+   }catch{return null;}
+   if(!course.ocrCatalogMatched||!course.code||seen.has(course.code))return null;
+   seen.add(course.code);
+   const marks=new Set();
+   for(const mode of ['7','8']){
+    const raw=await region(.814,.928,top+pad,height-2*pad,mode,'ABCDFSU0+-85O');
+    const candidate=grade(raw);
+    if(candidate)marks.add(candidate);
+   }
+   const mark=marks.size===1?[...marks][0]:null;
+   courses.push({...course,grade:mark||'',pending:!mark,ocrGradeUnclear:!mark});
+  }
+  const summary=readSummary(header);
+  return {courses,expected:count,summary};
+ }
  function library(){
   if(root.Tesseract)return Promise.resolve(root.Tesseract);
   if(!libraryPromise)libraryPromise=new Promise((resolve,reject)=>{const script=document.createElement('script');script.src=new URL('vendor/tesseract/tesseract.min.js',base).href;script.onload=()=>resolve(root.Tesseract);script.onerror=()=>{script.remove();libraryPromise=null;reject(new Error('이미지 인식 도구를 불러오지 못했어요. 연결을 확인하고 다시 시도해 주세요.'));};document.head.append(script);});
@@ -133,20 +192,29 @@
   async function analyze(){
    onProgress('이미지를 읽고 있어요.');bitmap=await createImageBitmap(file);if(cancelled){bitmap.close();bitmap=null;throw new Error('이미지 분석을 중단했어요.');}
    if(bitmap.width*bitmap.height>24000000||bitmap.width<200||bitmap.height<200)throw new Error('이미지 크기를 확인해 주세요. 2,400만 화소 이하의 스크린샷을 골라 주세요.');
-   const scale=Math.min(2,2200/bitmap.width,7000/bitmap.height,Math.sqrt(12000000/(bitmap.width*bitmap.height)));canvas=document.createElement('canvas');canvas.width=Math.round(bitmap.width*scale);canvas.height=Math.round(bitmap.height*scale);
+   const scale=Math.min(2,1320/bitmap.width,7000/bitmap.height,Math.sqrt(12000000/(bitmap.width*bitmap.height)));canvas=document.createElement('canvas');canvas.width=Math.round(bitmap.width*scale);canvas.height=Math.round(bitmap.height*scale);
    const ctx=canvas.getContext('2d',{willReadFrequently:true});ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(bitmap,0,0,canvas.width,canvas.height);
    bitmap.close();bitmap=null;
    // Convert text colors to luminance without sending pixels anywhere.
    const pixels=ctx.getImageData(0,0,canvas.width,canvas.height);
+   const rules=tableBands(pixels.data,canvas.width,canvas.height);
+   const coloredRows=gradeRows(pixels.data,canvas.width,rules);
    for(let i=0;i<pixels.data.length;i+=4){const v=.299*pixels.data[i]+.587*pixels.data[i+1]+.114*pixels.data[i+2];pixels.data[i]=pixels.data[i+1]=pixels.data[i+2]=v;}
    let brightness=0,samples=0;for(let i=0;i<pixels.data.length;i+=64){brightness+=pixels.data[i];samples++;}
    if(brightness/Math.max(1,samples)<115)for(let i=0;i<pixels.data.length;i+=4)pixels.data[i]=pixels.data[i+1]=pixels.data[i+2]=255-pixels.data[i];
-   const bands=tableBands(pixels.data,canvas.width,canvas.height);
+   const bands=rules.length?rules:tableBands(pixels.data,canvas.width,canvas.height);
    ctx.putImageData(pixels,0,0);pixels.data.fill(0);
    const api=await library();if(cancelled)throw new Error('이미지 분석을 중단했어요.');
    onProgress('글자를 읽을 준비를 하고 있어요. 처음에는 조금 걸릴 수 있어요.');
    creation=api.createWorker('kor+eng',1,{workerPath:new URL('vendor/tesseract/safe-worker.js',base).href,corePath:new URL('vendor/tesseract/',base).href,langPath:new URL('vendor/tesseract/',base).href,workerBlobURL:false,cacheMethod:'none',gzip:true,logger:message=>{if(message.status==='recognizing text')onProgress(`성적을 읽고 있어요. ${Math.round((message.progress||0)*100)}%`);},errorHandler:()=>{}});
    worker=await creation;if(cancelled){await worker.terminate();throw new Error('이미지 분석을 중단했어요.');}
+   if(coloredRows.length&&catalog.length){
+    crop=document.createElement('canvas');
+    const fast=await readColumns(worker,canvas,crop,coloredRows,term,catalog,onProgress,()=>cancelled);
+    crop.width=0;crop.height=0;crop=null;
+    if(fast)return fast;
+    await worker.setParameters({tessedit_char_whitelist:''});
+   }
    const results=[];
    for(const mode of ['11','6']){
     if(cancelled)throw new Error('이미지 분석을 중단했어요.');
@@ -182,5 +250,5 @@
   try{return await Promise.race([analyze(),cancelPromise]);}
   finally{clearTimeout(timer);cancelled=true;if(cancelActive===stop)cancelActive=null;bitmap?.close();if(canvas){canvas.width=0;canvas.height=0;}if(crop){crop.width=0;crop.height=0;}if(worker)await worker.terminate().catch(()=>{});else creation?.then(w=>w.terminate()).catch(()=>{});file=null;}
  }
- const api={parse,layoutLines,grade,matchCatalog,reconcile,tableBands,read,cancel:()=>cancelActive?.()};root.ScreenshotImport=api;if(typeof module==='object'&&module.exports)module.exports=api;
+ const api={gradeRows,parse,layoutLines,grade,matchCatalog,reconcile,tableBands,read,cancel:()=>cancelActive?.()};root.ScreenshotImport=api;if(typeof module==='object'&&module.exports)module.exports=api;
 })(globalThis);

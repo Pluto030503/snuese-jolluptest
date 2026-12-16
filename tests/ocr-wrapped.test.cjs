@@ -14,3 +14,20 @@ test('close name correction stays unique and never changes a terminal course num
  assert.equal(O.matchCatalog(c,[...rows,{...rows[0],id:'b',code:'999.222',name:'고제지구물리학 및 실험 2'}]).code,'999.222');
  const ambiguous=O.matchCatalog({...c,name:'고체지구물리학 및 실엄 2'},[...rows,{...rows[0],id:'b',code:'999.222',name:'고체지구물리학 및 실연 2'}]);assert.equal(ambiguous.ocrCatalogMatched,false);
 });
+test('app section digits can wrap inside the section without consuming the numeric title',()=>{
+ for(const split of ['0\n17','01\n7','0 1 7']){
+  const [c]=O.parse({text:'교직 (2학점) 가상 교육 2 T9999.000300.'+split+' B0'},'2024-1').courses;
+  assert.deepEqual([c.name,c.code,c.subtitle,c.grade],['가상 교육 2','T9999.000300','017','B0']);
+ }
+});
+test('grade ink must be in the grade column and in the correct band',()=>{
+ const data=new Uint8ClampedArray(100*100*4).fill(255);
+ for(const [x,y] of [[10,15],[85,55]])for(let i=0;i<10;i++)data.fill(30,4*(y*100+x+i)+1,4*(y*100+x+i)+3);
+ const rows=[{top:10,height:20},{top:50,height:30}];
+ assert.deepEqual(O.gradeRows(data,100,rows),[rows[1]]);
+});
+test('printed code survives when a different semester has a renumbered subject',()=>{
+ const [c]=O.parse({text:'교양 (3학점) 예시 2 099.123.007 AO'},'2024-1').courses;
+ const result=O.matchCatalog(c,[{name:'예시 2',code:'C10.321',section:'001'}]);
+ assert.equal(result.ocrIdentityConflict,true);assert.equal(result.code,'099.123');assert.equal(result.subtitle,'007');
+});
