@@ -98,3 +98,8 @@ test('다전공 지정과목 교과구분을 바꾸면 총점과 필수 과목 �
  assert.deepEqual(p.groups.map(g=>g.missing),required.groups.map(g=>g.missing));
  assert.equal(evaluate([{...row,assignments:[]}]).summary.programGpas.find(p=>p.id==='aero').earnedCredits,0);
 });
+test('mobile full-width grade controls exclude major checkboxes',()=>{
+ const css=fs.readFileSync(path.join(__dirname,'../web/mobile.css'),'utf8');
+ assert.doesNotMatch(css,/\.semester-grades-table\s+input\s*[,{}][^{]*?width:\s*100%\s*!important/);
+ assert.match(css,/\.major-choices input\[type=checkbox\]\{[^}]*width:16px/);
+});
