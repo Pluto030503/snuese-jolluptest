@@ -24,24 +24,24 @@ function setup(checked,accepted){
  return {file,shot,state,events,html:()=>ui.grades(state,{heading:()=>'',stat:()=>'',icon:()=>''})};
 }
 for(const type of ['file','shot']){
- test(type+' verified rows save without another click and exclusions stay inline',async()=>{
+ test(type+' verified rows save without another click and no excluded rows appear',async()=>{
   const x=setup(true,[{...row}]);
   await x[type].change({target:x[type]});
   assert.deepEqual(x.events,['save']);assert.equal(x.state.grades.length,2);
   assert.equal(x.state.grades[0].name,'기존 과목');
-  assert.match(x.html(),/&lt;제외&gt;/);assert.doesNotMatch(x.html(),/screenshot-review-form/);
+  assert.doesNotMatch(x.html(),/제외한|&lt;제외&gt;|<제외>/);assert.doesNotMatch(x.html(),/screenshot-review-form/);
  });
  test(type+' zero matches does not update any records',async()=>{
   const x=setup(true,[]),before=JSON.stringify(x.state);
   await x[type].change({target:x[type]});
   assert.deepEqual(x.events,[]);assert.equal(JSON.stringify(x.state),before);
-  assert.match(x.html(),/기존 기록은 그대로/);
+  assert.match(x.html(),/반영할 과목이 없어요/);
  });
 }
-test('local import saves a clear match and leaves uncertain grades for review',async()=>{
+test('local import saves a clear match and skips uncertain grades',async()=>{
  const x=setup(false,[{...row},{...row,id:'other',code:'999.122',grade:'',ocrGradeUnclear:true}]);
  await x.shot.change({target:x.shot});
  assert.deepEqual(x.events,['save']);assert.equal(x.state.grades.length,2);
- assert.match(x.html(),/screenshot-review-form/);
+ assert.doesNotMatch(x.html(),/screenshot-review-form/);
 });
 
