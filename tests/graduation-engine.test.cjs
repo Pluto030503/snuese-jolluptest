@@ -24,6 +24,22 @@ function complete(year=2020){
 }
 const check=(r,id)=>r.checks.find(c=>c.id===id);
 const run=x=>E.evaluate(x);
+test('교육봉사와 교육봉사활동은 번호와 이수 학점에 맞게 인정한다',()=>{
+ for(const title of ['교육봉사','교육봉사활동']){
+  const x=complete(2022);
+  x.courses=x.courses.filter(c=>!['volunteer1','volunteer2'].includes(c.ruleKey));
+  const service=(name,credits)=>custom(name,credits,{category:'교직',grade:'S'});
+  x.courses.push(service(title+'1',1));
+  assert.deepEqual(check(run(x),'practicumRequired').missingCourses,['volunteer2']);
+  x.courses.push(service(title+' 2',1));
+  assert.equal(check(run(x),'practicumRequired').status,'met');
+  x.courses.splice(-2,2,service(title,2));
+  assert.equal(check(run(x),'practicumRequired').status,'met');
+  assert.equal(check(run(x),'practicumCredits').current,4);
+  x.courses.at(-1).grade='U';
+  assert.equal(check(run(x),'practicumRequired').status,'deficit');
+ }
+});
 test('2020~2026 모든 검토 학번의 완전 입력 기준 충족',()=>{for(const year of [2020,2021,2022,2023,2024,2025,2026]){const r=run(complete(year));assert.equal(r.eligible,true,JSON.stringify({year,failed:r.checks.filter(c=>c.status!=='met')},null,2));assert.equal(r.summary.totalCredits,130);assert.equal(r.summary.majorTarget,60);}});
 test('공식 학번별 체크리스트 교양 39/41/44 및 교직소양 6/7 적용',()=>{for(const [year,ge,lit] of [[2020,39,6],[2021,41,6],[2022,41,6],[2023,41,6],[2024,41,7],[2025,44,7],[2026,44,7]]){const r=run(complete(year));assert.equal(check(r,'generalCredits').target,ge);assert.equal(check(r,'literacyCredits').target,lit);assert.equal(check(r,'foreignCredits').target,year<=2022?4:6);}});
 test('2023-06-22 공지에 따라 모든 대상 학번에서 논술 별도 필수 해제',()=>{for(let year=2020;year<=2026;year++)assert.equal(check(run(complete(year)),'majorEssay'),undefined);});

@@ -28,6 +28,8 @@
     if(c.ruleKey&&catalog.has(c.ruleKey))return c.ruleKey;
     if(c.code){const found=R.catalog.find(k=>k.code===c.code);if(found)return found.key;}
     const n=norm(c.name);
+    const volunteer=/^교육봉사(?:활동)?([12])?$/.exec(n);
+    if(volunteer)return volunteer[1]?'volunteer'+volunteer[1]:'volunteerUnnumbered';
     const found=R.catalog.find(k=>[k.name,...(k.aliases||[])].some(a=>norm(a)===n));
     if(found)return found.key;
     for(const key of ['englishFoundation','english1','english2','advancedEnglish'])if(n.startsWith(norm(catalog.get(key).name)))return key;
@@ -262,15 +264,19 @@
       const series=new Set(outsideElectives.flatMap(c=>(earthElectiveIndex.get(norm(c.code))||[]).filter(spec=>norm(spec.name)===norm(c.name)).map(spec=>spec.series)));
       add('externalElectiveSeries','타과 전공선택 계열 분산',series.size>=2?'met':'unknown',`확인된 ${series.size} / 2계열. 그 외 전공선택을 모두 타과에서 이수하면 2개 이상 계열에서 각각 1과목 이상이 필요합니다.`,{reviewItems:['그 외 전공선택을 모두 타과에서 이수할 때에는 인정목록의 2개 이상 계열에서 각각 1과목 이상을 이수해야 합니다.']});
     }
-    const theory=teaching.filter(c=>R.theoryKeys.includes(c.key)),literacy=teaching.filter(c=>c.kind==='teachingLiteracy'),practicum=teaching.filter(c=>c.kind==='teachingPracticum');
+    const theory=teaching.filter(c=>R.theoryKeys.includes(c.key)),literacy=teaching.filter(c=>c.kind==='teachingLiteracy'),practicum=teaching.filter(c=>c.kind==='teachingPracticum'||c.key==='volunteerUnnumbered');
     minimum('theoryCredits','교직이론 학점',sum(theory),12,'',{source:{file:R.source.file,page:page('teaching')}});
     minimum('theoryCount','교직이론 과목 수',theory.length,6,'6과목 이상',{unit:'courses'});
     required('theoryIntro','교육학개론 필수',['introEducation'],theory);
     minimum('literacyCredits','교직소양 학점',sum(literacy),cohort.literacyCredits);
     required('literacyRequired','교직소양 필수과목',['specialEducation','teachingPractice','schoolViolence',...(profile.year>=2024?['digitalEducation']:[])],literacy);
     minimum('practicumCredits','교육실습 학점',sum(practicum),4);
-    required('practicumRequired','교육봉사·학교현장실습',['volunteer1','volunteer2','schoolPracticum'],practicum);
-    const volunteers=practicum.filter(c=>['volunteer1','volunteer2'].includes(c.key)),schools=practicum.filter(c=>c.key==='schoolPracticum');
+    const volunteerKeys=['volunteer1','volunteer2'];
+    const volunteers=practicum.filter(c=>volunteerKeys.includes(c.key)||c.key==='volunteerUnnumbered'),schools=practicum.filter(c=>c.key==='schoolPracticum');
+    // Unnumbered service credits cover missing one-credit parts without duplicating earned credits.
+    const serviceCredits=Math.floor(sum(volunteers.filter(c=>c.key==='volunteerUnnumbered')));
+    const remaining=volunteerKeys.filter(key=>!has(volunteers,key)).slice(serviceCredits);
+    required('practicumRequired','교육봉사·학교현장실습',[...remaining,'schoolPracticum'],practicum);
     if(volunteers.length&&schools.length){const unknown=[...volunteers,...schools].some(c=>termIndex(c.term)===null);const conflict=volunteers.some(c=>schools.some(s=>s.term===c.term&&termIndex(c.term)!==null));add('practicumTerm','교육봉사·학교현장실습 동시수강 금지',conflict?'deficit':unknown?'unknown':'met','동일 학기 이수 불가. 학기 정보가 없으면 확인 필요입니다.');}
     const trips=home.filter(c=>/^fieldTrip[123]$/.test(c.key));
     if(trips.length>1){const conflict=trips.some((c,i)=>trips.slice(i+1).some(s=>s.term===c.term&&termIndex(c.term)!==null));add('tripTerms','야외답사 1·2·3 동시수강 금지',conflict?'deficit':trips.some(c=>termIndex(c.term)===null)?'unknown':'met','야외답사 과목끼리 같은 학기에 이수할 수 없습니다.');}
