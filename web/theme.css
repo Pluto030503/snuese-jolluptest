@@ -54,3 +54,9 @@ body,.workspace{background:var(--canvas);color:var(--text)}.sidebar{background:#
 .verify-dialog h2{font-size:18px}.verify-dialog h3{font-size:16px;margin:16px 0 8px}
 .verify-dialog p{font-size:14px;line-height:1.7;margin:10px 0;overflow-wrap:anywhere}
 .verify-dialog button{margin:10px 8px 0 0;min-height:44px}
+
+.semester-entry{position:relative;min-width:0;--semester-inset:24px;--semester-header:66px}
+.semester-entry .semester-card>summary{box-sizing:border-box;min-height:var(--semester-header);padding-right:calc(var(--semester-inset) + 60px)}
+.semester-entry .semester-delete{position:absolute;right:calc(var(--semester-inset) - 8px);top:calc((var(--semester-header) - 44px)/2);min-width:48px;height:44px;padding:0 8px;font-size:13px;color:var(--muted)}
+.semester-entry .semester-delete:hover,.semester-entry .semester-delete:focus-visible{color:var(--text);text-decoration:underline}
+@media(max-width:760px){.semester-entry{--semester-inset:16px;--semester-header:58px}}

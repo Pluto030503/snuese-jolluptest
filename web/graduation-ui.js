@@ -7,6 +7,7 @@
  let editId=null,programEditId=null,filter='all',entryYearContext=2020;
  let semesterFormOpen=false,courseEditorTerm=null;
  const openSemesters=new Set();
+ let removedSemester=null;
  let transcriptStatus='',transcriptBusy=false,professorLookupSequence=0,screenshotPreview=null,sessionVersion=0;
  function importLoading(active,label='성적을 불러오는 중'){const el=document.getElementById('transcript-loading');if(el){el.setAttribute('aria-label',label);if(active){el.oncancel=e=>e.preventDefault();if(!el.open)el.showModal();}else if(el.open)el.close();}const main=document.getElementById('main');if(active)main?.setAttribute('aria-busy','true');else main?.removeAttribute('aria-busy');if(!active&&!transcriptBusy)document.getElementById('transcript-upload')?.removeAttribute('disabled');}
  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -252,7 +253,8 @@
    <button type="button" class="secondary-button" id="verify-close">닫기</button>
   </dialog>
   <section class="panel transcript-upload"><div class="panel-head"><h2>성적증명서 불러오기 <span class="transcript-optional">(선택)</span></h2></div><div class="panel-body"><label class="transcript-dropzone"><span>성적증명서 PDF 업로드</span><input id="transcript-upload" type="file" accept=".pdf,application/pdf" ${transcriptBusy?'disabled':''}></label><p id="transcript-status" role="status" aria-live="polite">${esc(transcriptStatus)}</p></div></section>`+
- `<div class="semester-list">${groups.map(group=>{const semester=E.evaluate({profile:state.profile,courses:group.courses,programs:audit(state).programs,overlapPolicy:audit(state).overlapPolicy}).summary;return `<details class="panel audit-details semester-card" data-semester="${esc(group.term)}" ${openSemesters.has(group.term)||courseEditorTerm===group.term?'open':''}><summary>${esc(group.label)}</summary><div class="semester-content"><div class="semester-summary"><div class="semester-summary-card"><span>취득학점</span><strong>${esc(semester.earnedCredits??0)}<small>학점</small></strong></div><div class="semester-summary-card"><span>평점평균</span><strong>${Number.isFinite(semester.overallGpa)?E.formatGpa(semester.overallGpa):'—'}<small>/ 4.3</small></strong></div></div><div class="semester-toolbar"><span>${group.courses.length}과목</span>${group.term==='unspecified'?'':'<div class="semester-import-actions"><button type="button" class="secondary-button" data-add-semester-course="'+esc(group.term)+'">과목 추가</button><button type="button" class="secondary-button" data-import-screenshot="'+esc(group.term)+'">스크린샷 불러오기</button><input type="file" data-screenshot-input="'+esc(group.term)+'" accept="image/png,image/jpeg,image/webp" hidden></div>'}</div>${screenshotReview(group.term)}${courseEditorTerm===group.term?semesterCourseForm(state,group.term):''}${semesterTable(group.courses,audit(state).programs,state.profile)}</div></details>`;}).join('')||'<section class="panel"><p class="empty-state">학기를 추가해 주세요.</p></section>'}</div>`+
+ `<div class="semester-list">${groups.map(group=>{const semester=E.evaluate({profile:state.profile,courses:group.courses,programs:audit(state).programs,overlapPolicy:audit(state).overlapPolicy}).summary;return `<div class="semester-entry"><details class="panel audit-details semester-card" data-semester="${esc(group.term)}" ${openSemesters.has(group.term)||courseEditorTerm===group.term?'open':''}><summary>${esc(group.label)}</summary><div class="semester-content"><div class="semester-summary"><div class="semester-summary-card"><span>취득학점</span><strong>${esc(semester.earnedCredits??0)}<small>학점</small></strong></div><div class="semester-summary-card"><span>평점평균</span><strong>${Number.isFinite(semester.overallGpa)?E.formatGpa(semester.overallGpa):'—'}<small>/ 4.3</small></strong></div></div><div class="semester-toolbar"><span>${group.courses.length}과목</span>${group.term==='unspecified'?'':'<div class="semester-import-actions"><button type="button" class="secondary-button" data-add-semester-course="'+esc(group.term)+'">과목 추가</button><button type="button" class="secondary-button" data-import-screenshot="'+esc(group.term)+'">스크린샷 불러오기</button><input type="file" data-screenshot-input="'+esc(group.term)+'" accept="image/png,image/jpeg,image/webp" hidden></div>'}</div>${screenshotReview(group.term)}${courseEditorTerm===group.term?semesterCourseForm(state,group.term):''}${semesterTable(group.courses,audit(state).programs,state.profile)}</div></details><button type="button" class="text-button semester-delete" data-delete-semester="${esc(group.term)}" aria-label="${esc(group.label)} 삭제">삭제</button></div>`;}).join('')||'<section class="panel"><p class="empty-state">학기를 추가해 주세요.</p></section>'}</div>`+
+ (removedSemester&&removedSemester.state===state?`<div class="semester-undo"><button type="button" class="text-button" id="undo-semester">${esc(removedSemester.label)} 삭제 되돌리기</button></div>`:'')+
  (audit(state).lastDeletedCourse?'<div class="semester-undo"><button type="button" class="text-button" id="audit-undo-course">과목 삭제 되돌리기</button></div>':'');
  }
  function programIdentity(p){return P?.lookup(p)?.id||[p.college,p.department,p.major||p.name].map(x=>P?P.norm(x):String(x||'')).join('|');}
@@ -481,6 +483,31 @@
    a.semesters=[...(Array.isArray(a.semesters)?a.semesters:[]),term];
    semesterFormOpen=false;openSemesters.add(term);saved('학기를 추가했어요.');
   });
+  document.querySelectorAll('[data-delete-semester]').forEach(button=>button.addEventListener('click',()=>{
+   if(transcriptBusy)return;
+   const term=button.dataset.deleteSemester,group=semesterGroups(state).find(g=>g.term===term);
+   if(!group)return;
+   const count=group.courses.length;
+   if(!root.confirm(count?group.label+'에 등록한 '+count+'과목과 성적을 모두 삭제할까요?':group.label+'을 삭제할까요?'))return;
+   removedSemester={state,term,label:group.label,courses:group.courses};
+   state.grades=state.grades.filter(c=>courseSemester(c.term)!==term);
+   a.semesters=semesterGroups(state).map(g=>g.term).filter(t=>t!==term&&t!=='unspecified');
+   if(a.lastDeletedCourse&&courseSemester(a.lastDeletedCourse.term)===term)delete a.lastDeletedCourse;
+   if(courseEditorTerm===term){editId=null;courseEditorTerm=null;}
+   if(screenshotPreview?.term===term)screenshotPreview=null;
+   openSemesters.delete(term);transcriptStatus='';
+   saved('삭제했어요.');
+  }));
+  on('undo-semester','click',()=>{
+   if(transcriptBusy||removedSemester?.state!==state)return;
+   const {term,courses}=removedSemester;
+   if(state.grades.some(c=>courseSemester(c.term)===term||courses.some(old=>old.id&&old.id===c.id))){
+    notify('새로 입력한 과목이 있어 되돌릴 수 없어요.');return;
+   }
+   if(term!=='unspecified')a.semesters=[...new Set([...(a.semesters||[]),term])];
+   state.grades.push(...courses);openSemesters.add(term);removedSemester=null;
+   saved('삭제 전으로 되돌렸어요.');
+  });
   document.querySelectorAll('[data-semester]').forEach(details=>details.addEventListener('toggle',()=>{if(details.isConnected){if(details.open)openSemesters.add(details.dataset.semester);else openSemesters.delete(details.dataset.semester);}}));
   document.querySelectorAll('[data-add-semester-course]').forEach(button=>button.addEventListener('click',()=>{editId=null;courseEditorTerm=button.dataset.addSemesterCourse;openSemesters.add(courseEditorTerm);render();document.getElementById('audit-course-form')?.scrollIntoView({block:'center'});}));
   const courseForm=document.getElementById('audit-course-form');
@@ -594,6 +621,6 @@
   return data;
  }
 
- function resetSession(){sessionVersion++;root.GradeVerify?.cancel();root.ScreenshotImport?.cancel();screenshotPreview=null;editId=null;programEditId=null;filter='all';semesterFormOpen=false;courseEditorTerm=null;openSemesters.clear();transcriptStatus='';transcriptBusy=false;if(typeof document!=='undefined')importLoading(false);}
+ function resetSession(){removedSemester=null;sessionVersion++;root.GradeVerify?.cancel();root.ScreenshotImport?.cancel();screenshotPreview=null;editId=null;programEditId=null;filter='all';semesterFormOpen=false;courseEditorTerm=null;openSemesters.clear();transcriptStatus='';transcriptBusy=false;if(typeof document!=='undefined')importLoading(false);}
  root.GraduationUI={changeType,majorChoices,englishSelect,gradingMethodSelect,resetSession,simulation,profile,grades,bind,payload,result,defaultAudit,validateImport,yearOptions,graduationYears,refreshYearChoices,eventDefinitions,approvalYears,validateApprovalTerm,splitTerm,joinTerm,termPicker,programPickers,programSelection,programsForType,directProgramType,refreshProgramChoices,updateProgram,updateCourse,reconcileProgramCourses,programDraft,programRuleOptions,courseTemplates,courseAcknowledgements,semesterGroups};
 })(globalThis);
