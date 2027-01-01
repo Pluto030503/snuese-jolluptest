@@ -40,3 +40,12 @@ body,.workspace{background:var(--canvas);color:var(--text)}.sidebar{background:#
 .auth-remember{display:flex;align-items:center;justify-content:flex-start;gap:9px;margin:0 0 2px;font-size:13px;color:var(--muted);cursor:pointer}.auth-remember input{width:17px;height:17px;min-height:17px;margin:0;accent-color:var(--text)}
 
 .auth-id-error{color:#b42318;margin:-7px 0 0;font-size:12px;line-height:1.6}:root[data-theme=dark] .auth-id-error{color:#ff9090}
+
+.verify-toggle{display:flex;align-items:center;gap:9px;margin-bottom:16px;font-size:14px;line-height:1.6;cursor:pointer}
+.verify-toggle input{width:18px;height:18px;flex:none;margin:0}
+.verify-dialog{padding:20px;width:min(94vw,760px);max-height:85dvh;overflow:auto;overscroll-behavior:contain;background:var(--surface);color:var(--text);border:1px solid var(--line);border-radius:16px}
+.verify-dialog::backdrop{background:rgb(0 0 0/.65)}
+.verify-dialog h2{font-size:18px}.verify-dialog h3{font-size:16px;margin:16px 0 8px}
+.verify-dialog p{font-size:14px;line-height:1.7;margin:10px 0;overflow-wrap:anywhere}
+.verify-image{overflow-x:auto;margin:6px auto}.verify-image img{display:block;max-width:740px;height:auto;margin:auto}
+.verify-dialog button{margin:10px 8px 0 0;min-height:44px}

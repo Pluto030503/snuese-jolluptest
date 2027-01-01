@@ -25,6 +25,8 @@ with ZipFile(target,'w',ZIP_DEFLATED) as archive:
     for name in ('update_database_metadata.py','audit_public_assets.py','prepare_public_site.py','maintenance_plan.py','keep_supabase_alive.py','check_all_sources.py','archived_source_links.json','update_course_catalog.py','update_notices.py','update_academic_calendar.py','update_program_catalog.py','update_department_faculty.py','prepare_department_timetable.py','update_department_timetable.py','program_details.json','check_site_sources.py','site_data_sources.json'):
         file=root/'scripts'/name
         archive.write(file,file.relative_to(root))
+    for name in ('scripts/cloudflare/worker.mjs','scripts/cloudflare/wrangler.toml','tests/grade-verify.test.cjs'):
+        archive.write(root/name,name)
     for directory in ('supabase',):
         for file in sorted((root/directory).rglob('*')):
             if file.is_file():

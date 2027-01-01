@@ -20,7 +20,7 @@
   const header=new TextDecoder().decode(await file.slice(0,1024).arrayBuffer());
   if(!header.includes('%PDF-'))throw new Error('PDF 형식의 파일을 골라 주세요.');
  }
- async function extract(file,onProgress=()=>{}){
+ async function extract(file,onProgress=()=>{},capture=null){
   await validateFile(file);
   const bytes=new Uint8Array(await file.arrayBuffer());
   const sha256=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),b=>b.toString(16).padStart(2,'0')).join('');
@@ -44,7 +44,7 @@
      if(lastY!==undefined&&Math.abs(y-lastY)>3&&!text.endsWith('\n'))text+='\n';
      text+=item.str+(item.hasEOL?'\n':' ');lastY=y;
     }
-    pages.push({page:i,text:text.trim(),items:content.items.filter(item=>typeof item.str==='string').map(item=>({str:item.str,x:item.transform?.[4],y:item.transform?.[5],width:item.width,height:item.height}))});page.cleanup();onProgress(i,pdf.numPages);
+    pages.push({page:i,text:text.trim(),items:content.items.filter(item=>typeof item.str==='string').map(item=>({str:item.str,x:item.transform?.[4],y:item.transform?.[5],width:item.width,height:item.height}))});if(capture)await capture(page,pages.at(-1).items);page.cleanup();onProgress(i,pdf.numPages);
    }
    const needsOcr=pages.some(p=>p.text.replace(/\s/g,'').length<10);
    return {schemaVersion:1,status:needsOcr?'needs_ocr':'extracted',needsOcr,parser:'pdfjs-'+pdfjs.version,sha256,pageCount:pages.length,pages,requirementCandidates:candidates(pages),rulesVerified:false,processedAt:new Date().toISOString()};

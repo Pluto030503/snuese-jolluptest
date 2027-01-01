@@ -1,0 +1,32 @@
+const test=require('node:test'),assert=require('node:assert/strict');
+require('../web/transcript.js');
+require('../web/grade-verify.js');
+const term='2025-1',row=['테스트 2','999.123','007',3,'전선'];
+const catalog=new Map([[term,[{name:row[0],code:row[1],section:row[2],credits:3}]]]);
+const decide=(l,r,prior=[])=>GradeVerify.decide('shot',l,r,null,term,catalog,prior);
+test('a rejected row never shifts subsequent marks',()=>{
+ const v=decide([null,row],['F','S']);
+ assert.equal(v.courses.length,1);assert.equal(v.courses[0].grade,'S');
+ assert.equal(v.courses[0].courseType,'전공선택');assert.equal(v.skipped.length,1);
+});
+test('conflicts and duplicate records are not accepted',()=>{
+ const prior=decide([row],['B0']).courses;
+ assert.equal(decide([row],['F'],prior).courses.length,0);
+ assert.equal(prior[0].grade,'B0');
+ assert.equal(decide([row,row],['F','F']).courses.length,0);
+ for(const [i,v] of [[0,'테스트 1'],[1,'999.124'],[2,'001'],[3,2],[4,'기타']]){
+  const copy=row.slice();copy[i]=v;assert.equal(decide([copy],['A+']).courses.length,0);
+ }
+});
+test('PDF mark must also match text layer',()=>{
+ const src=decide([row],['B0']).courses;
+ assert.equal(GradeVerify.decide('pdf',[row],['B-'],src,null,catalog,[]).courses.length,0);
+ assert.equal(GradeVerify.decide('pdf',[row],['B0'],src,null,catalog,[]).courses.length,1);
+});
+test('worker compares reordered slots and validates output',async()=>{
+ const {agree,clean,default:worker}=await import('../scripts/cloudflare/worker.mjs');
+ assert.deepEqual(agree(['A0','F','S'],['S','A0','B-'],[1,2,0]),['A0',null,'S']);
+ assert.equal(clean('O','grade'),null);assert.deepEqual(clean(row,'shot'),row);
+ const req=new Request('https://example.org/verify',{method:'POST',body:'{}',headers:{Origin:'https://pluto030503.github.io','Content-Length':'2','Content-Type':'application/json'}});
+ assert.equal((await worker.fetch(req,{})).status,401);
+});
