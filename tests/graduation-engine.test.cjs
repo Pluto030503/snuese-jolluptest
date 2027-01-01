@@ -38,7 +38,28 @@ test('F는 취득학점에서 제외하되 전공 평점 분모에 포함',()=>{
 test('S는 교양 취득학점에는 포함, GPA에서는 제외',()=>{const x=complete();x.courses.push(custom('S 교양',3,{category:'교양',grade:'S'}));const r=run(x);assert.equal(r.summary.totalCredits,133);assert.equal(r.summary.overallGpa,4);});
 test('전필·전선 S 성적은 별도 S/U 승인 없이 전공학점에 포함하고 평점에서는 제외',()=>{for(const courseType of ['전공필수','전공선택',undefined]){const x=complete();x.courses[0].grade='S';x.courses[0].courseType=courseType;const r=run(x);assert.equal(r.eligible,true);assert.equal(r.summary.majorCredits,60);assert.equal(r.summary.overallGpa,4);assert.ok(!r.checks.some(c=>c.id.startsWith('su:')));}});
 test('타과 전선 승인 누락 시 자동 인정 금지',()=>{const x=complete();const c=x.courses.find(c=>c.name==='추가 전공선택');c.provider='other';assert.equal(run(x).eligible,null);c.majorApproval=proof();assert.equal(run(x).eligible,true);});
-test('교직실무 개설학과 제한 및 실습·봉사 동시수강 검사',()=>{const x=complete();x.courses.find(c=>c.ruleKey==='teachingPractice').provider='other';x.courses.find(c=>c.ruleKey==='schoolPracticum').term='2021-1';const r=run(x);assert.equal(r.checks.find(c=>c.id.startsWith('provider:')).status,'met');assert.ok(r.checks.some(c=>c.id.startsWith('provider:')&&c.status==='deficit'));assert.equal(check(r,'practicumTerm').status,'deficit');});
+test('교직 과목은 개설 학과와 계열에 관계없이 동일하게 인정',()=>{
+ for(let year=2020;year<=2026;year++){
+  const input=complete(year),base=run(input);
+  for(const [provider,department] of [['other','국어교육과'],['scienceEducation','물리교육과'],['unknown','']]){
+   const courses=input.courses.map(row=>row.category==='교직'?{...row,provider,offeringDepartment:department}:row);
+   const result=run({...input,courses});
+   assert.equal(result.eligible,true);
+   assert.equal(result.checks.some(item=>item.id.startsWith('provider:')||item.title?.includes('개설강좌 조건')),false);
+   assert.equal(result.summary.teachingCredits,base.summary.teachingCredits);
+   assert.equal(result.summary.teachingGpa,base.summary.teachingGpa);
+   for(const id of ['theoryCredits','theoryCount','literacyRequired','practicumRequired'])assert.equal(check(result,id).status,'met');
+  }
+ }
+});
+test('교직실무 미이수 및 실습·봉사 동시수강은 계속 검사',()=>{
+ const x=complete();
+ x.courses=x.courses.filter(c=>c.ruleKey!=='teachingPractice');
+ x.courses.find(c=>c.ruleKey==='schoolPracticum').term='2021-1';
+ const r=run(x);
+ assert.equal(check(r,'literacyRequired').status,'deficit');
+ assert.equal(check(r,'practicumTerm').status,'deficit');
+});
 test('교직검사 및 응급처치는 비연속 2학기 필요',()=>{const x=complete();x.events.firstAidTerms=['2021-1','2021-2'];assert.equal(check(run(x),'firstAid').status,'deficit');x.events.firstAidTerms=['2021-1','2021-2','2022-1'];assert.equal(check(run(x),'firstAid').status,'met');x.events.firstAidTerms=['2021-여름','2022-1'];assert.equal(check(run(x),'firstAid').status,'unknown');});
 test('성인지교육은 2020학번 2회, 2021학번 이후 4회를 적용한다',()=>{
  for(const year of [2020,2021,2024,2026]){

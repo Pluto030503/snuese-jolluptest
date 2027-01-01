@@ -99,7 +99,6 @@
   if(c.manual)return c.status==='met'?'확인한 내용이 저장돼 있어요.':'이 항목은 학과에 확인이 필요해요.';
   if(c.id==='sampleData')return '예시 성적이에요. 내 성적으로 바꾸면 이수 현황을 볼 수 있어요.';
   if(c.status==='unknown'){
-   if(/^(provider:)/.test(c.id))return '이 과목을 어느 학과에서 들었는지 확인해 주세요.';
    if(/^(term:|lab:|practice:|math1|practicumTerm|tripTerms)/.test(c.id))return '과목을 들은 학기를 확인해 주세요.';
    if(c.id==='teps')return '입학할 때 받은 New TEPS 점수를 알려주세요.';
    if(/^program:.*:rules$/.test(c.id))return Array.isArray(c.reviewItems)?c.reviewItems.join('\n'):c.detail;

@@ -270,10 +270,6 @@
     required('literacyRequired','교직소양 필수과목',['specialEducation','teachingPractice','schoolViolence',...(profile.year>=2024?['digitalEducation']:[])],literacy);
     minimum('practicumCredits','교육실습 학점',sum(practicum),4);
     required('practicumRequired','교육봉사·학교현장실습',['volunteer1','volunteer2','schoolPracticum'],practicum);
-    for(const c of teaching.filter(c=>['curriculum','evaluation','educationTechnology','teachingPractice'].includes(c.key))){
-      const correct=c.key==='teachingPractice'?c.provider==='earth':['earth','scienceEducation'].includes(c.provider);
-      add(`provider:${c.id}`,`${c.name} 개설강좌 조건`,correct?'met':c.provider&&c.provider!=='unknown'?'deficit':'unknown',c.key==='teachingPractice'?'지구과학교육과 개설강좌 수강':'과학교육계열 개설강좌 수강');
-    }
     const volunteers=practicum.filter(c=>['volunteer1','volunteer2'].includes(c.key)),schools=practicum.filter(c=>c.key==='schoolPracticum');
     if(volunteers.length&&schools.length){const unknown=[...volunteers,...schools].some(c=>termIndex(c.term)===null);const conflict=volunteers.some(c=>schools.some(s=>s.term===c.term&&termIndex(c.term)!==null));add('practicumTerm','교육봉사·학교현장실습 동시수강 금지',conflict?'deficit':unknown?'unknown':'met','동일 학기 이수 불가. 학기 정보가 없으면 확인 필요입니다.');}
     const trips=home.filter(c=>/^fieldTrip[123]$/.test(c.key));
