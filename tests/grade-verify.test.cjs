@@ -30,3 +30,15 @@ test('worker compares reordered slots and validates output',async()=>{
  const req=new Request('https://example.org/verify',{method:'POST',body:'{}',headers:{Origin:'https://pluto030503.github.io','Content-Length':'2','Content-Type':'application/json'}});
  assert.equal((await worker.fetch(req,{})).status,401);
 });
+test('consent is optional, above the upload panel and independent of the details dialog',async()=>{
+ globalThis.EarthGraduation=require('../web/graduation-engine.js');
+ require('../web/academic-calendar.js');require('../web/graduation-ui.js');
+ const html=GraduationUI.grades({profile:{year:2022},grades:[],audit:{programs:[],semesters:[]}},{heading:()=>'',stat:()=>'',icon:()=>''});
+ const pos=html.indexOf('id="verify-grades"');
+ assert.ok(pos>=0&&pos<html.indexOf('class="panel transcript-upload"'));
+ assert.match(html,/id="verify-grades"><span>PDF와 스크린샷을 Cloudflare로 분석하는 것에 동의합니다\.<\/span><\/label>\s*<button[^>]+aria-controls="verify-info">자세히 보기/);
+ assert.match(html,/<dialog[^>]+id="verify-info"/);
+ global.document={getElementById:()=>({checked:false})};
+ try{for(const kind of ['pdf','shot'])assert.equal(await GradeVerify.run({kind}),null);}
+ finally{delete global.document;}
+});

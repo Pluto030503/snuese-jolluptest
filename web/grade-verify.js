@@ -143,6 +143,8 @@
   });
  }
  async function run({kind,cells,original,term,existing}){
+  const consent=document.getElementById('verify-grades');
+  if(!consent?.checked)return null;
   const n=cells.length;
   if(n<3)throw Error('한두 과목은 성적을 추측하기 쉬워 외부 검증을 하지 않아요. 검증을 끄고 기기에서 읽어 주세요.');
   if(kind==='pdf'&&(n!==original.length||cells.some((v,i)=>v.code!==original[i].code||v.year!==original[i].term.slice(0,4)||v.mark!==(original[i].grade||'※'))))throw Error(badLayout);
@@ -159,6 +161,7 @@
      await root.AccountService.refreshToken();
      signal.throwIfAborted();
      try{
+     if(!consent.isConnected||!consent.checked)throw Error('동의가 해제되어 분석을 중단했어요.');
      const r=await fetch(endpoint,{method:'POST',cache:'no-store',credentials:'omit',redirect:'error',referrerPolicy:'no-referrer',
       signal:AbortSignal.any([signal,AbortSignal.timeout(100000)]),headers:{'Content-Type':'application/json',Authorization:'Bearer '+root.AccountService.session.access_token},
       body:JSON.stringify({kind:type,order,images})});

@@ -235,7 +235,23 @@
  return H.heading('나의 학기','<button type="button" class="primary-button" id="add-semester">학기 추가</button>')+
  (semesterFormOpen?`<section class="panel semester-add-panel"><div class="panel-head"><h2>학기 추가</h2><button type="button" class="text-button" id="cancel-add-semester">취소</button></div><form id="add-semester-form" class="panel-body">${termPicker('newSemester','학기',joinTerm(String(now.year),now.semester))}<div class="simple-form-actions"><button type="submit" class="primary-button">추가</button></div></form></section>`:'')+
  `<div class="stats-grid grade-stats">${H.stat('취득학점',String(s.totalCredits),'학점','','book')}${H.stat('평점평균',s.overallGpa==null?'—':E.formatGpa(s.overallGpa),'/ 4.3','','chart','green')}</div>`+
- `<section class="panel transcript-upload"><div class="panel-head"><h2>성적증명서 불러오기 <span class="transcript-optional">(선택)</span></h2></div><div class="panel-body"><label class="verify-toggle"><input type="checkbox" id="verify-grades"> PDF·스크린샷을 Cloudflare AI로 교차 검증</label><label class="transcript-dropzone"><span>성적증명서 PDF 업로드</span><input id="transcript-upload" type="file" accept=".pdf,application/pdf" ${transcriptBusy?'disabled':''}><small>기본 설정은 기기에서만 읽어요. 검증을 켜면 전송 전에 분리된 이미지를 확인할 수 있어요.</small></label><p id="transcript-status" role="status" aria-live="polite">${esc(transcriptStatus)}</p></div></section>`+
+ `<div class="verify-consent">
+   <label class="verify-toggle"><input type="checkbox" autocomplete="off" id="verify-grades"><span>PDF와 스크린샷을 Cloudflare로 분석하는 것에 동의합니다.</span></label>
+   <button class="verify-more" id="verify-more" type="button" aria-haspopup="dialog" aria-controls="verify-info">자세히 보기</button>
+  </div>
+  <dialog class="verify-dialog verify-info" id="verify-info" aria-labelledby="verify-info-title">
+   <h2 id="verify-info-title">Cloudflare로 성적을 어떻게 읽나요?</h2>
+   <p>동의하지 않아도 PDF와 스크린샷을 불러올 수 있어요. 이때는 지금 쓰는 기기에서만 파일을 읽어요.</p>
+   <h3>어떤 정보가 전송되나요?</h3>
+   <p>체크만 해서는 아무것도 보내지 않아요. 파일을 고르면 과목 정보와 성적을 따로 잘라 각각 순서를 섞어요. 원본 파일과 과목별 성적을 연결하는 정보는 기기에 남아요.</p>
+   <p>미리보기에서 이름이나 학번이 보이면 취소해 주세요. ‘동의하고 검증’을 누르면 지학지니 검증 서버가 로그인 상태를 확인하고, 두 종류의 이미지를 따로 Cloudflare AI에 보내요.</p>
+   <h3>어떤 과목이 반영되나요?</h3>
+   <p>순서를 바꿔 두 번 읽고, 과목명과 코드, 학점을 해당 학기 수강편람과 비교해요. PDF는 문서에 적힌 성적과도 대조해요. 결과가 다르거나 확인하기 어려운 과목은 따로 표시하고 기존 기록은 그대로 둬요.</p>
+   <p>두 번 모두 같은 글자를 잘못 읽을 수도 있어요. 저장하기 전에 원본과 한 번 더 비교해 주세요.</p>
+   <p>한두 과목만 있으면 순서를 섞어도 성적을 짐작하기 쉬워요. 이때는 체크를 해제하고 기기에서 읽어 주세요.</p>
+   <button type="button" class="secondary-button" id="verify-close">닫기</button>
+  </dialog>
+  <section class="panel transcript-upload"><div class="panel-head"><h2>성적증명서 불러오기 <span class="transcript-optional">(선택)</span></h2></div><div class="panel-body"><label class="transcript-dropzone"><span>성적증명서 PDF 업로드</span><input id="transcript-upload" type="file" accept=".pdf,application/pdf" ${transcriptBusy?'disabled':''}></label><p id="transcript-status" role="status" aria-live="polite">${esc(transcriptStatus)}</p></div></section>`+
  `<div class="semester-list">${groups.map(group=>{const semester=E.evaluate({profile:state.profile,courses:group.courses,programs:audit(state).programs,overlapPolicy:audit(state).overlapPolicy}).summary;return `<details class="panel audit-details semester-card" data-semester="${esc(group.term)}" ${openSemesters.has(group.term)||courseEditorTerm===group.term?'open':''}><summary>${esc(group.label)}</summary><div class="semester-content"><div class="semester-summary"><div class="semester-summary-card"><span>취득학점</span><strong>${esc(semester.earnedCredits??0)}<small>학점</small></strong></div><div class="semester-summary-card"><span>평점평균</span><strong>${Number.isFinite(semester.overallGpa)?E.formatGpa(semester.overallGpa):'—'}<small>/ 4.3</small></strong></div></div><div class="semester-toolbar"><span>${group.courses.length}과목</span>${group.term==='unspecified'?'':'<div class="semester-import-actions"><button type="button" class="secondary-button" data-add-semester-course="'+esc(group.term)+'">과목 추가</button><button type="button" class="secondary-button" data-import-screenshot="'+esc(group.term)+'">스크린샷 불러오기</button><input type="file" data-screenshot-input="'+esc(group.term)+'" accept="image/png,image/jpeg,image/webp" hidden></div>'}</div>${screenshotReview(group.term)}${courseEditorTerm===group.term?semesterCourseForm(state,group.term):''}${semesterTable(group.courses,audit(state).programs,state.profile)}</div></details>`;}).join('')||'<section class="panel"><p class="empty-state">학기를 추가해 주세요.</p></section>'}</div>`+
  (audit(state).lastDeletedCourse?'<div class="semester-undo"><button type="button" class="text-button" id="audit-undo-course">과목 삭제 되돌리기</button></div>':'');
  }
@@ -350,6 +366,8 @@
   document.querySelectorAll('[data-remove-program]').forEach(b=>b.addEventListener('click',()=>{a.lastRemovedProgram=a.programs.find(p=>p.id===b.dataset.removeProgram);a.programs=a.programs.filter(p=>p.id!==b.dataset.removeProgram);for(const c of state.grades)if(c.assignments)c.assignments=c.assignments.filter(id=>id!==b.dataset.removeProgram);state.grades=reconcileProgramCourses(state.grades,a.lastRemovedProgram,null);if(programEditId===b.dataset.removeProgram)programEditId=null;saved('다전공을 삭제했어요.');}));
   on('clear-program-form','click',()=>{programEditId=null;render();});
   submit('audit-events-form',f=>{const changes={};for(const {key,count} of eventDefinitions(state))changes[key]=Array.from({length:Math.max(count,a.events[key]?.length||0)},(_,i)=>readTerm(f,`${key}${i}`)).filter(Boolean);a.events={...a.events,...changes};saved('저장했어요.');});
+  on('verify-more','click',()=>document.getElementById('verify-info').showModal());
+  on('verify-close','click',()=>document.getElementById('verify-info').close());
   on('transcript-upload','change',async event=>{
    let file=event.target.files[0];if(!file||transcriptBusy)return;
    transcriptBusy=true;event.target.disabled=true;
@@ -387,13 +405,13 @@
   }));
   document.querySelectorAll('[data-screenshot-input]').forEach(input=>input.addEventListener('change',async event=>{
    let file=event.target.files[0];event.target.value='';if(!file||transcriptBusy)return;
-   const term=input.dataset.screenshotInput,version=sessionVersion;transcriptBusy=true;importLoading(true,'스크린샷 성적을 읽는 중');
+   const term=input.dataset.screenshotInput,version=sessionVersion,verify=document.getElementById('verify-grades')?.checked;transcriptBusy=true;importLoading(true,'스크린샷 성적을 읽는 중');
    try{
     screenshotPreview=null;
     const catalog=await T.load(term);
     if(version!==sessionVersion)return;
     let analysis;
-    if(document.getElementById('verify-grades')?.checked){
+    if(verify&&document.getElementById('verify-grades')?.checked){
      const cells=await root.GradeVerify.screenshot(file);file=null;
      try{
       if(version!==sessionVersion)return;
