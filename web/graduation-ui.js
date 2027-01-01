@@ -237,11 +237,12 @@
  (semesterFormOpen?`<section class="panel semester-add-panel"><div class="panel-head"><h2>학기 추가</h2><button type="button" class="text-button" id="cancel-add-semester">취소</button></div><form id="add-semester-form" class="panel-body">${termPicker('newSemester','학기',joinTerm(String(now.year),now.semester))}<div class="simple-form-actions"><button type="submit" class="primary-button">추가</button></div></form></section>`:'')+
  `<div class="stats-grid grade-stats">${H.stat('취득학점',String(s.totalCredits),'학점','','book')}${H.stat('평점평균',s.overallGpa==null?'—':E.formatGpa(s.overallGpa),'/ 4.3','','chart','green')}</div>`+
  `<div class="verify-consent">
-   <label class="verify-toggle"><input type="checkbox" autocomplete="off" id="verify-grades"><span>PDF와 스크린샷을 Cloudflare로 분석하는 것에 동의합니다.</span></label>
+   <label class="verify-toggle"><input type="checkbox" autocomplete="off" id="verify-grades"${audit(state).cloudflareGradeConsent===true?' checked':''}><span>PDF와 스크린샷을 Cloudflare로 분석하는 것에 동의합니다.</span></label>
    <button class="verify-more" id="verify-more" type="button" aria-haspopup="dialog" aria-controls="verify-info">자세히 보기</button>
   </div>
   <dialog class="verify-dialog verify-info" id="verify-info" aria-labelledby="verify-info-title">
    <h2 id="verify-info-title">Cloudflare로 성적을 어떻게 읽나요?</h2>
+   <p>선택한 설정은 이 계정에 저장돼요. 다른 기기에서도 같은 설정이 적용되고, 언제든 체크를 해제할 수 있어요.</p>
    <p>동의하지 않아도 PDF와 스크린샷을 불러올 수 있어요. 이때는 지금 쓰는 기기에서만 파일을 읽어요.</p>
    <h3>어떤 정보가 전송되나요?</h3>
    <p>체크만 해서는 아무것도 보내지 않아요. 파일을 고르면 과목 정보와 성적을 따로 잘라 각각 순서를 섞어요. 원본 파일과 과목별 성적을 연결하는 정보는 기기에 남아요.</p>
@@ -368,12 +369,17 @@
   document.querySelectorAll('[data-remove-program]').forEach(b=>b.addEventListener('click',()=>{a.lastRemovedProgram=a.programs.find(p=>p.id===b.dataset.removeProgram);a.programs=a.programs.filter(p=>p.id!==b.dataset.removeProgram);for(const c of state.grades)if(c.assignments)c.assignments=c.assignments.filter(id=>id!==b.dataset.removeProgram);state.grades=reconcileProgramCourses(state.grades,a.lastRemovedProgram,null);if(programEditId===b.dataset.removeProgram)programEditId=null;saved('다전공을 삭제했어요.');}));
   on('clear-program-form','click',()=>{programEditId=null;render();});
   submit('audit-events-form',f=>{const changes={};for(const {key,count} of eventDefinitions(state))changes[key]=Array.from({length:Math.max(count,a.events[key]?.length||0)},(_,i)=>readTerm(f,`${key}${i}`)).filter(Boolean);a.events={...a.events,...changes};saved('저장했어요.');});
+  on('verify-grades','change',event=>{
+   a.cloudflareGradeConsent=event.currentTarget.checked===true;
+   if(!a.cloudflareGradeConsent)root.GradeVerify?.cancel();
+   Promise.resolve(save()).catch(error=>notify(error.message));
+  });
   on('verify-more','click',()=>document.getElementById('verify-info').showModal());
   on('verify-close','click',()=>document.getElementById('verify-info').close());
   on('transcript-upload','change',async event=>{
    let file=event.target.files[0];if(!file||transcriptBusy)return;
    importReport=null;transcriptBusy=true;event.target.disabled=true;
-   const version=sessionVersion,loading=document.getElementById('transcript-loading'),cells=[],verify=document.getElementById('verify-grades')?.checked;
+   const version=sessionVersion,loading=document.getElementById('transcript-loading'),cells=[],verify=a.cloudflareGradeConsent===true&&document.getElementById('verify-grades')?.checked;
    if(loading){loading.oncancel=event=>event.preventDefault();if(!loading.open)loading.showModal();}
    document.getElementById('main')?.setAttribute('aria-busy','true');
    const status=document.getElementById('transcript-status'),show=message=>{transcriptStatus=message;if(status?.isConnected)status.textContent=message;};
@@ -411,7 +417,7 @@
   }));
   document.querySelectorAll('[data-screenshot-input]').forEach(input=>input.addEventListener('change',async event=>{
    let file=event.target.files[0];event.target.value='';if(!file||transcriptBusy)return;
-   const term=input.dataset.screenshotInput,version=sessionVersion,verify=document.getElementById('verify-grades')?.checked;transcriptBusy=true;importLoading(true,'스크린샷 성적을 읽는 중');
+   const term=input.dataset.screenshotInput,version=sessionVersion,verify=a.cloudflareGradeConsent===true&&document.getElementById('verify-grades')?.checked;transcriptBusy=true;importLoading(true,'스크린샷 성적을 읽는 중');
    try{
     importReport=null;
     const catalog=await T.load(term);
