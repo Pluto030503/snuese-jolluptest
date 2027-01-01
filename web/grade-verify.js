@@ -38,13 +38,13 @@
  }
  // Reassemble wrapped text inside a single SNU table cell. Whitespace between
  // glyphs is preserved, but line breaks within section numbers disappear.
- function courseStrip(ctx,top,height){
-  const x=58,w=947,data=ctx.getImageData(x,top,w,height).data;
+ function courseStrip(ctx,top,height,data,sourceWidth){
+  const x=58,w=947,stride=ctx.canvas.width;
   const lines=[];
   for(let y=0;y<height;y++){
    let lo=w,hi=-1;
    for(let j=0;j<w;j++){
-    const i=(y*w+j)*4;
+    const i=((top+y)*stride+x+j)*4;
     if(data[i]<172&&data[i+1]<172&&data[i+2]<172){lo=Math.min(lo,j);hi=j;}
    }
    if(hi<0)continue;
@@ -55,7 +55,8 @@
   if(!lines.length||lines.length>5||lines.some(l=>l.end-l.start<10||l.end-l.start>70))throw Error(badLayout);
   const textWidth=lines.reduce((sum,l)=>sum+l.hi-l.lo+7,0);
   const c=canvas(1210,92),dst=c.getContext('2d');
-  const scale=Math.min(1.25,1170/textWidth,72/Math.max(...lines.map(l=>l.end-l.start+5)));
+  // Avoid magnifying blur on screenshots already enlarged to the table width.
+  const scale=Math.min(sourceWidth>=ctx.canvas.width?1.65:1.25,1170/textWidth,72/Math.max(...lines.map(l=>l.end-l.start+5)));
   let offset=18;
   for(const l of lines){
    const width=l.hi-l.lo+5,h=l.end-l.start+5;
@@ -99,11 +100,18 @@
      }
     }
     if(border<height*.75)throw Error(badLayout);
-    const left=courseStrip(ctx,top,height),right=canvas(255,max+8);
-    const rc=right.getContext('2d'),ink=ctx.getImageData(1036,top,234,height);
-    for(let j=0;j<ink.data.length;j+=4){
-     const d=ink.data;
-     if(d[j]-Math.max(d[j+1],d[j+2])<=35)d[j]=d[j+1]=d[j+2]=255;
+    const left=courseStrip(ctx,top,height,data,image.width),right=canvas(255,max+8);
+    const rc=right.getContext('2d'),ink=rc.createImageData(234,height);
+    // Reuse the layout scan and copy only the red grade glyphs.
+    const d=ink.data;
+    d.fill(255);
+    for(let y=0;y<height;y++){
+     let i=((top+y)*c.width+1036)*4;
+     for(let j=y*234*4,end=j+234*4;j<end;j+=4,i+=4){
+      if(data[i]-Math.max(data[i+1],data[i+2])>35){
+       d[j]=data[i];d[j+1]=data[i+1];d[j+2]=data[i+2];d[j+3]=data[i+3];
+      }
+     }
     }
     rc.putImageData(ink,10,Math.floor((max-height)/2)+4);
     cells.push({left,right});
@@ -215,7 +223,8 @@
       fail(error.name==='TimeoutError'?'timeout':'server');
      }finally{images.length=0;}
     }
-    for(const batch of batches(cells,side,null,kind==='shot'?5:12))await send(batch);
+    const limit=kind==='pdf'?12:side==='right'?9:5;
+    for(const batch of batches(cells,side,null,limit))await send(batch);
     // Re-read unresolved slots in another order, without replacing accepted values.
     const missing=out.flatMap((v,i)=>v||errors[i]==='disagree'?[]:[i]);
     if(missing.length&&requests<22){

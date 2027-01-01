@@ -68,7 +68,8 @@ test('no confirmation dialogs, retry failed batch, retain row pairing and dispos
  const cells=items.map((_,id)=>({left:{width:100,height:100,id},right:{width:100,height:100,id}}));
  global.fetch=async(_,o)=>{
   const {images,kind,order}=JSON.parse(o.body);
-  assert.ok(order.length<=6);
+  if(kind==='grade')assert.equal(order.length,9);
+  else assert.ok(order.length<=5);
   if(++calls===1)return Response.json({reason:'count',rows:order.map(()=>null)});
   return Response.json({rows:images[0].split('-').map(i=>kind==='grade'?Transcript.grades[i]:[items[i].name,items[i].code,'007',3,'전선'])});
  };
