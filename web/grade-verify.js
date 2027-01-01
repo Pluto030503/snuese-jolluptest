@@ -36,6 +36,34 @@
    }
   }finally{clear(c);}
  }
+ // Reassemble wrapped text inside a single SNU table cell. Whitespace between
+ // glyphs is preserved, but line breaks within section numbers disappear.
+ function courseStrip(ctx,top,height){
+  const x=58,w=947,data=ctx.getImageData(x,top,w,height).data;
+  const lines=[];
+  for(let y=0;y<height;y++){
+   let lo=w,hi=-1;
+   for(let j=0;j<w;j++){
+    const i=(y*w+j)*4;
+    if(data[i]<172&&data[i+1]<172&&data[i+2]<172){lo=Math.min(lo,j);hi=j;}
+   }
+   if(hi<0)continue;
+   let line=lines.at(-1);
+   if(!line||y-line.end>6){line={lo,hi,start:y,end:y};lines.push(line);}
+   line.lo=Math.min(line.lo,lo);line.hi=Math.max(line.hi,hi);line.end=y;
+  }
+  if(!lines.length||lines.length>5||lines.some(l=>l.end-l.start<10||l.end-l.start>70))throw Error(badLayout);
+  const textWidth=lines.reduce((sum,l)=>sum+l.hi-l.lo+7,0);
+  const c=canvas(1210,92),dst=c.getContext('2d');
+  const scale=Math.min(1.25,1170/textWidth,72/Math.max(...lines.map(l=>l.end-l.start+5)));
+  let offset=18;
+  for(const l of lines){
+   const width=l.hi-l.lo+5,h=l.end-l.start+5;
+   dst.drawImage(ctx.canvas,x+l.lo-2,top+l.start-2,width,h,offset,Math.round((92-h*scale)/2),width*scale,h*scale);
+   offset+=Math.round((width+2)*scale);
+  }
+  return c;
+ }
  async function screenshot(file){
   if(file.size>20*1024*1024||!/^image\/(png|jpeg|webp)$/.test(file.type))throw Error(badLayout);
   const image=await createImageBitmap(file),cells=[];
@@ -47,6 +75,18 @@
    const data=ctx.getImageData(0,0,c.width,c.height).data,S=root.ScreenshotImport;
    const bands=S.tableBands(data,c.width,c.height),rows=S.gradeRows(data,c.width,bands);
    if(rows.length>24||!rows.length)throw Error(badLayout);
+   // Only the uninterrupted grade table following the four summary fields.
+   const start=bands.indexOf(rows[0]);
+   if(start<4||!rows.every((r,i)=>r===bands[start+i]))throw Error(badLayout);
+   for(const b of bands.slice(start-4,start)){
+    const mid=Math.floor(b.top+b.height/2);
+    let separator=false;
+    for(let x=346;x<358;x++){
+     const j=(mid*c.width+x)*4;
+     if(data[j]>150&&data[j]<235&&data[j+2]>=data[j])separator=true;
+    }
+    if(!separator)throw Error(badLayout);
+   }
    const max=Math.max(...rows.map(r=>r.height));
    if(max>360)throw Error(badLayout);
    for(const {top,height} of rows){
@@ -59,8 +99,7 @@
      }
     }
     if(border<height*.75)throw Error(badLayout);
-    const left=canvas(990,max+8),right=canvas(255,max+8);
-    left.getContext('2d').drawImage(c,45,top,974,height,6,4,974,height);
+    const left=courseStrip(ctx,top,height),right=canvas(255,max+8);
     const rc=right.getContext('2d'),ink=ctx.getImageData(1036,top,234,height);
     for(let j=0;j<ink.data.length;j+=4){
      const d=ink.data;
@@ -81,15 +120,19 @@
   }while(derange&&a.some((x,i)=>x===i));
   return a;
  }
- function batches(cells,side){
-  const ids=shuffle(cells.length),out=[];
+ function batches(cells,side,selected=null,cap=6){
+  const source=selected||cells.map((_,i)=>i);
+  const ids=shuffle(source.length).map(i=>source[i]),out=[];
   while(ids.length){
-   const h=cells[0][side].height,limit=Math.min(12,Math.floor(3000/h));
+   const h=cells[0][side].height,limit=Math.min(cap,Math.floor(3000/h));
    const group=ids.splice(0,Math.min(limit,Math.ceil(ids.length/Math.ceil(ids.length/limit))));
    const order=shuffle(group.length,true);
    function tile(indices){
     const c=canvas(cells[0][side].width,h*group.length),ctx=c.getContext('2d');
-    indices.forEach((id,i)=>ctx.drawImage(cells[id][side],0,i*h));
+    indices.forEach((id,i)=>{
+     ctx.drawImage(cells[id][side],0,i*h);
+     ctx.fillStyle='#a0a0a0';ctx.fillRect(0,(i+1)*h-2,c.width,2);
+    });
     const image=c.toDataURL('image/png').split(',')[1];clear(c);return image;
    }
    const second=[];order.forEach((v,i)=>second[v]=group[i]);
@@ -97,12 +140,16 @@
   }
   return out;
  }
- function decide(kind,left,right,original,term,catalog,existing){
+ function decide(kind,left,right,original,term,catalog,existing,issues={}){
   const courses=[],skipped=[],seen=new Map(),candidates=[];
   for(let i=0;i<left.length;i++){
    const row=left[i],old=original?.[i],mark=right[i],t=old?.term||term;
    const label=old?t+' · '+old.name:(i+1)+'번째 행'+(row?' · '+row[0]:'');
-   if(!row||!mark){skipped.push(label+' — 두 판독이 다르거나 검증에 실패했어요.');continue;}
+   if(!row||!mark){
+    const column=!row?'과목 정보':'성적',reason=(!row?issues.left:issues.right)?.[i];
+    const message={count:'행 수가 맞지 않아요.',format:'글자를 읽지 못했어요.',disagree:'두 번 읽은 값이 달라요.',timeout:'응답 시간이 초과됐어요.',server:'서버에서 응답을 받지 못했어요.'};
+    skipped.push(label+' — '+column+' · '+(message[reason]||'확인하지 못했어요.'));continue;
+   }
    const [name,code,sub,credits,type]=row,courseType=T.normalizeType(type);
    const grade=mark==='※'?'':mark;
    if(!T.grades.includes(grade)&&mark!=='※'||!['교양','전필','전선','교직','일선'].includes(type)||
@@ -125,15 +172,11 @@
   }
   return {courses,skipped};
  }
- function dialog(title,note,images,lines,ok,signal){
+ function dialog(title,note,lines,ok,signal){
   return new Promise(resolve=>{
    const el=document.createElement('dialog');el.className='verify-dialog';el.setAttribute('aria-label',title);
    function add(tag,text){const node=document.createElement(tag);node.textContent=text;el.append(node);return node;}
    add('h2',title);add('p',note);
-   for(const [caption,list] of images){
-    add('h3',caption);
-    for(const b of list){const pane=add('div','');pane.className='verify-image';const img=document.createElement('img');pane.append(img);img.alt=caption;img.src='data:image/png;base64,'+b.images[0];}
-   }
    for(const line of lines)add('p',line);
    const stop=()=>el.close();
    const cancel=add('button',ok?'취소':'닫기');cancel.className='secondary-button';cancel.onclick=stop;
@@ -149,41 +192,73 @@
   if(n<3)throw Error('한두 과목은 성적을 추측하기 쉬워 외부 검증을 하지 않아요. 검증을 끄고 기기에서 읽어 주세요.');
   if(kind==='pdf'&&(n!==original.length||cells.some((v,i)=>v.code!==original[i].code||v.year!==original[i].term.slice(0,4)||v.mark!==(original[i].grade||'※'))))throw Error(badLayout);
   const control=new AbortController(),{signal}=control;active=control;
-  const left=batches(cells,'left'),right=batches(cells,'right');dispose(cells);
   try{
-   if(!await dialog('보낼 이미지 확인','이미지를 좌우로 밀어 확인하고 이름이나 학번이 보이면 취소하세요. 지학지니 검증 서버에서 로그인 상태를 확인하고, 아래 두 열을 따로 Cloudflare AI에 보냅니다. 각 열은 순서를 바꿔 한 번 더 읽어요. 학기와 두 열의 연결 정보는 기기에 남아요. PDF의 잘린 과목 코드는 문서 안의 글자로 표시해요.',[['과목 정보',left],['성적',right]],[],'동의하고 검증',signal))return null;
    const catalog=new Map();
-   for(const t of new Set(original?.map(c=>c.term)||[term])){signal.throwIfAborted();catalog.set(t,await T.load(t).catch(()=>[]));}
-   async function column(groups,type){
-    const out=Array(n).fill(null);
-    for(const {group,order,images} of groups){
+   for(const t of new Set(original?.map(c=>c.term)||[term])){
+    signal.throwIfAborted();catalog.set(t,await T.load(t).catch(()=>[]));
+   }
+   if(![...catalog.values()].some(rows=>rows.length))throw Error('수강편람을 불러오지 못했어요. 학기를 확인하고 다시 시도해 주세요.');
+   let requests=0;
+   const issues={left:[],right:[]};
+   async function column(side,type){
+    const out=Array(n).fill(null),errors=issues[side];
+    async function send(batch){
      signal.throwIfAborted();
      await root.AccountService.refreshToken();
      signal.throwIfAborted();
-     try{
      if(!consent.isConnected||!consent.checked)throw Error('동의가 해제되어 분석을 중단했어요.');
-     const r=await fetch(endpoint,{method:'POST',cache:'no-store',credentials:'omit',redirect:'error',referrerPolicy:'no-referrer',
-      signal:AbortSignal.any([signal,AbortSignal.timeout(100000)]),headers:{'Content-Type':'application/json',Authorization:'Bearer '+root.AccountService.session.access_token},
-      body:JSON.stringify({kind:type,order,images})});
-     if(r.status===503)continue;
-     if(!r.ok)throw Error('외부 검증을 완료하지 못했어요. 잠시 뒤 다시 시도하거나 검증을 끄고 기기에서 읽어 주세요.');
-     const {rows}=await r.json();
-     if(Array.isArray(rows)&&rows.length===group.length)group.forEach((id,i)=>out[id]=rows[i]);
-     }catch(error){if(signal.aborted||error.name!=='TimeoutError')throw error;}
+     const {group,order,images}=batch;
+     const fail=reason=>group.forEach(id=>errors[id]=reason);
+     requests++;
+     try{
+      const r=await fetch(endpoint,{method:'POST',cache:'no-store',credentials:'omit',redirect:'error',referrerPolicy:'no-referrer',
+       signal:AbortSignal.any([signal,AbortSignal.timeout(100000)]),headers:{'Content-Type':'application/json',Authorization:'Bearer '+root.AccountService.session.access_token},
+       body:JSON.stringify({kind:type,order,images})});
+      if(r.status===429)throw Error('분석 요청이 많아요. 1분 뒤 다시 시도해 주세요.');
+      if(r.status===401)throw Error('로그인 상태를 확인하고 다시 시도해 주세요.');
+      if(!r.ok)return fail('server');
+      const {rows,issues:details,reason}=await r.json();
+      if(!Array.isArray(rows)||rows.length!==group.length)return fail('count');
+      group.forEach((id,i)=>{
+       out[id]=rows[i];
+       errors[id]=rows[i]?null:reason||details?.[i]||'format';
+      });
+     }catch(error){
+      if(signal.aborted||!['TimeoutError','TypeError','SyntaxError'].includes(error.name))throw error;
+      fail(error.name==='TimeoutError'?'timeout':'server');
+     }finally{images.length=0;}
+    }
+    for(const batch of batches(cells,side,null,kind==='shot'?5:12))await send(batch);
+    // Re-read unresolved slots in another order, without replacing accepted values.
+    const missing=out.flatMap((v,i)=>v||errors[i]==='disagree'?[]:[i]);
+    if(missing.length&&requests<22){
+     const retry=missing.slice();
+     for(const id of shuffle(n)){
+      if(retry.length>=3)break;
+      if(!retry.includes(id))retry.push(id);
+     }
+     const accepted=out.slice(),previousErrors=errors.slice();
+     for(const batch of batches(cells,side,retry,kind==='shot'?3:6)){
+      if(requests>=22)break;
+      await send(batch);
+     }
+     accepted.forEach((v,i)=>{if(v||previousErrors[i]==='disagree'){out[i]=v;errors[i]=previousErrors[i];}});
     }
     return out;
    }
-   const a=await column(left,kind);
-   const b=a.some(Boolean)?await column(right,'grade'):Array(n).fill(null);
+   const a=await column('left',kind);
+   const b=a.some(Boolean)?await column('right','grade'):Array(n).fill(null);
    signal.throwIfAborted();
-   const result=decide(kind,a,b,original,term,catalog,existing);
+   dispose(cells);
+   const result=decide(kind,a,b,original,term,catalog,existing,issues);
    const count=result.courses.length;
-   if(!await dialog('일치 '+count+'과목 · 제외 '+result.skipped.length+'과목','제외한 과목은 기존 기록을 유지해요. 같은 오독이 반복될 수 있으니 원본과 비교해 주세요.',[],
+   if(!await dialog('일치 '+count+'과목 · 제외 '+result.skipped.length+'과목','제외한 과목은 기존 기록을 유지해요. 같은 오독이 반복될 수 있으니 원본과 비교해 주세요.',
     [...result.skipped,...result.courses.map(c=>'✓ '+c.term+' · '+c.name+' · '+c.credits+'학점 · '+(c.grade||'미확정'))],
     count?(kind==='pdf'?'일치한 과목만 반영':'일치한 과목 확인'):null,signal))return null;
    return result;
-  }finally{if(active===control)active=null;left.length=right.length=0;}
+  }finally{if(active===control)active=null;dispose(cells);}
  }
  root.GradeVerify={run,screenshot,pdfPage,dispose,decide,batches,cancel:()=>active?.abort()};
 })(globalThis);
+
 

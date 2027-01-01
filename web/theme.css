@@ -53,5 +53,4 @@ body,.workspace{background:var(--canvas);color:var(--text)}.sidebar{background:#
 .verify-dialog::backdrop{background:rgb(0 0 0/.65)}
 .verify-dialog h2{font-size:18px}.verify-dialog h3{font-size:16px;margin:16px 0 8px}
 .verify-dialog p{font-size:14px;line-height:1.7;margin:10px 0;overflow-wrap:anywhere}
-.verify-image{overflow-x:auto;margin:6px auto}.verify-image img{display:block;max-width:740px;height:auto;margin:auto}
 .verify-dialog button{margin:10px 8px 0 0;min-height:44px}
