@@ -172,19 +172,6 @@
   }
   return {courses,skipped};
  }
- function dialog(title,note,lines,ok,signal){
-  return new Promise(resolve=>{
-   const el=document.createElement('dialog');el.className='verify-dialog';el.setAttribute('aria-label',title);
-   function add(tag,text){const node=document.createElement(tag);node.textContent=text;el.append(node);return node;}
-   add('h2',title);add('p',note);
-   for(const line of lines)add('p',line);
-   const stop=()=>el.close();
-   const cancel=add('button',ok?'취소':'닫기');cancel.className='secondary-button';cancel.onclick=stop;
-   if(ok){const next=add('button',ok);next.className='primary-button';next.onclick=()=>el.close('yes');}
-   el.onclose=()=>{signal.removeEventListener('abort',stop);el.remove();resolve(el.returnValue==='yes'&&!signal.aborted);};
-   document.body.append(el);el.showModal();signal.addEventListener('abort',stop,{once:true});
-  });
- }
  async function run({kind,cells,original,term,existing}){
   const consent=document.getElementById('verify-grades');
   if(!consent?.checked)return null;
@@ -250,12 +237,7 @@
    const b=a.some(Boolean)?await column('right','grade'):Array(n).fill(null);
    signal.throwIfAborted();
    dispose(cells);
-   const result=decide(kind,a,b,original,term,catalog,existing,issues);
-   const count=result.courses.length;
-   if(!await dialog('일치 '+count+'과목 · 제외 '+result.skipped.length+'과목','제외한 과목은 기존 기록을 유지해요. 같은 오독이 반복될 수 있으니 원본과 비교해 주세요.',
-    [...result.skipped,...result.courses.map(c=>'✓ '+c.term+' · '+c.name+' · '+c.credits+'학점 · '+(c.grade||'미확정'))],
-    count?(kind==='pdf'?'일치한 과목만 반영':'일치한 과목 확인'):null,signal))return null;
-   return result;
+   return decide(kind,a,b,original,term,catalog,existing,issues);
   }finally{if(active===control)active=null;dispose(cells);}
  }
  root.GradeVerify={run,screenshot,pdfPage,dispose,decide,batches,cancel:()=>active?.abort()};

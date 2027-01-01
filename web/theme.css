@@ -53,6 +53,9 @@ body,.workspace{background:var(--canvas);color:var(--text)}.sidebar{background:#
 .verify-dialog::backdrop{background:rgb(0 0 0/.65)}
 .verify-dialog h2{font-size:18px}.verify-dialog h3{font-size:16px;margin:16px 0 8px}
 .verify-dialog p{font-size:14px;line-height:1.7;margin:10px 0;overflow-wrap:anywhere}
+.import-report{font-size:14px;line-height:1.7;color:var(--muted);margin:12px 0;overflow-wrap:anywhere}
+.import-report summary{cursor:pointer;color:var(--text)}
+.import-report ul{margin:8px 0;padding-left:20px}
 .verify-dialog button{margin:10px 8px 0 0;min-height:44px}
 
 .semester-entry{position:relative;min-width:0;--semester-inset:24px;--semester-header:66px}

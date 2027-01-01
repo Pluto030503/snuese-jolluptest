@@ -52,7 +52,7 @@ test('repeated section numbers are removed only if both readings agree',async()=
  const rows=Array.from({length:9},()=>clean(full,'shot'));
  assert.deepEqual(agree(rows,Array(9).fill(row),[1,2,3,4,5,6,7,8,0]),Array(9).fill(row));
 });
-test('no preflight dialog, retry failed batch, retain row pairing and dispose images',async t=>{
+test('no confirmation dialogs, retry failed batch, retain row pairing and dispose images',async t=>{
  const original={document:global.document,fetch:global.fetch,load:Transcript.load,account:global.AccountService};
  t.after(()=>{global.document=original.document;global.fetch=original.fetch;Transcript.load=original.load;global.AccountService=original.account;});
  const consent={checked:true,isConnected:true};
@@ -73,6 +73,6 @@ test('no preflight dialog, retry failed batch, retain row pairing and dispose im
   return Response.json({rows:images[0].split('-').map(i=>kind==='grade'?Transcript.grades[i]:[items[i].name,items[i].code,'007',3,'전선'])});
  };
  const result=await GradeVerify.run({kind:'shot',term,cells,existing:[]});
- assert.equal(dialogs,1);assert.equal(cells.length,0);
+ assert.equal(dialogs,0);assert.equal(cells.length,0);
  assert.deepEqual(result.courses.map(c=>c.grade),Transcript.grades.slice(0,9));
 });
