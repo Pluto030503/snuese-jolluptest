@@ -451,7 +451,7 @@
      state.grades=T.merge(state.grades,courses).courses;state.isSampleData=false;
      a.semesters=[...new Set([...(a.semesters||[]),term])];
     }
-    importReport={term,count:courses.length};
+    importReport=courses.length?null:{term,count:0};
     openSemesters.add(term);editId=null;courseEditorTerm=null;transcriptBusy=false;
     if(courses.length)saved();else render();
    }catch(error){if(version===sessionVersion){transcriptBusy=false;render();notify(error.message||'스크린샷을 읽지 못했어요.');}}

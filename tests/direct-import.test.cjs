@@ -30,6 +30,8 @@ for(const type of ['file','shot']){
   await x[type].change({target:x[type]});
   assert.deepEqual(x.events,['save']);assert.equal(x.state.grades.length,2);
   assert.equal(x.state.grades[0].name,'기존 과목');
+  if(type==='shot')assert.doesNotMatch(x.html(),/class="import-report"|과목을 반영했어요/);
+  else assert.match(x.html(),/1과목을 반영했어요/);
   assert.doesNotMatch(x.html(),/제외한|&lt;제외&gt;|<제외>/);assert.doesNotMatch(x.html(),/screenshot-review-form/);
  });
  test(type+' zero matches does not update any records',async()=>{
