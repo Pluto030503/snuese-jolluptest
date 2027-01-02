@@ -545,15 +545,17 @@
    courseForm.elements.languageDisplay.value=selectedCourse.englishTaught===true?'영어':selectedCourse.englishTaught===false?'한국어':'';
   };
   const closeCourseSearch=()=>{const list=document.getElementById('course-search-results');if(list)list.hidden=true;courseForm?.elements.namedItem('name').setAttribute('aria-expanded','false');};
+  let pressedChoice=null;
   const chooseCatalogCourse=async index=>{
    const row=courseMatches[index];if(!row||!courseForm)return;
    const sequence=++lookupSequence;closeCourseSearch();
    const type=T.normalizeType(row.category);
+   courseForm.elements.namedItem('name').value=row.name;courseForm.elements.code.value=row.code;
+   if(Number.isFinite(row.credits))courseForm.elements.credits.value=row.credits;
+   courseForm.elements.courseType.value=type;courseForm.elements.category.value=T.category(type);
    const next=await T.enrichOne({name:row.name,code:row.code,term:fixedCourseTerm,category:T.category(type),courseType:type,assignments:[]},state.profile.year,a.programs);
    if(sequence!==lookupSequence||!courseForm.isConnected)return;
    selectedCourse=next;
-   courseForm.elements.namedItem('name').value=row.name;courseForm.elements.code.value=row.code;
-   if(Number.isFinite(row.credits))courseForm.elements.credits.value=row.credits;
    courseForm.elements.courseType.value=next.courseType||type;courseForm.elements.category.value=next.category;
    courseForm.elements.generalArea.value=next.generalArea||'';
    document.getElementById('course-general-area').hidden=next.category!=='교양';
@@ -562,7 +564,10 @@
    syncCourseSource();syncMajorChoices();refreshAcknowledgements();
   };
   on('course-name-search','input',async()=>{
-   const input=courseForm.elements.namedItem('name'),query=input.value,sequence=++lookupSequence,list=document.getElementById('course-search-results');
+   const input=courseForm.elements.namedItem('name'),query=input.value,list=document.getElementById('course-search-results');
+   // Keep the pressed option mounted while the Korean IME commits the final syllable.
+   if(pressedChoice)return;
+   const sequence=++lookupSequence;
    selectedCourse={name:query,term:fixedCourseTerm,provider:'unknown',englishTaught:null,offerings:[],assignments:[],assignmentMode:'automatic'};
    courseForm.elements.code.value='';courseForm.elements.generalArea.value='';syncCourseSource();document.getElementById('course-professor-options').innerHTML=professorSelect(selectedCourse,false);
    syncMajorChoices();
@@ -573,10 +578,32 @@
     const rows=await T.load(fixedCourseTerm);if(sequence!==lookupSequence||!courseForm.isConnected)return;
     courseMatches=T.search(rows,query);
     list.innerHTML=courseMatches.length?courseMatches.map((row,index)=>`<button type="button" role="option" aria-selected="false" data-course-choice="${index}"><span>${esc(row.name)}</span><small>${esc(row.code)}</small></button>`).join(''):'<p>해당 학기에 일치하는 과목이 없어요.</p>';
-    list.querySelectorAll('[data-course-choice]').forEach(button=>{button.addEventListener('pointerdown',event=>event.preventDefault());button.addEventListener('click',()=>chooseCatalogCourse(Number(button.dataset.courseChoice)).catch(error=>notify(error.message)));});
    }catch{if(sequence===lookupSequence&&courseForm.isConnected)list.textContent='수강편람을 불러오지 못했어요. 잠시 후 다시 입력해 주세요.';}
   });
+  const pickChoice=button=>chooseCatalogCourse(Number(button.dataset.courseChoice)).catch(error=>notify(error.message));
+  on('course-search-results','pointerdown',event=>{
+   const button=event.target.closest('[data-course-choice]');
+   if(!button||event.button!==0||!event.isPrimary)return;
+   pressedChoice={button,id:event.pointerId,x:event.clientX,y:event.clientY};
+   button.setPointerCapture(event.pointerId);
+   event.preventDefault();
+  });
+  on('course-search-results','pointerup',event=>{
+   const pressed=pressedChoice;
+   if(!pressed||pressed.id!==event.pointerId)return;
+   pressedChoice=null;
+   if(event.pointerType==='touch'&&Math.hypot(event.clientX-pressed.x,event.clientY-pressed.y)>12)return;
+   if(pressed.button.contains(document.elementFromPoint(event.clientX,event.clientY)))pickChoice(pressed.button);
+  });
+  for(const type of ['pointercancel','lostpointercapture'])on('course-search-results',type,event=>{
+   if(pressedChoice?.id===event.pointerId)pressedChoice=null;
+  });
+  on('course-search-results','click',event=>{
+   const button=event.target.closest('[data-course-choice]');
+   if(button&&!event.currentTarget.hidden&&event.detail===0)pickChoice(button);
+  });
   on('course-name-search','keydown',event=>{
+   if(event.isComposing||event.keyCode===229)return;
    const list=document.getElementById('course-search-results');if(event.key==='Escape'){closeCourseSearch();return;}
    if(!list?.hidden&&['Enter','ArrowDown'].includes(event.key)&&list.querySelector('button')){event.preventDefault();if(event.key==='Enter')chooseCatalogCourse(0).catch(error=>notify(error.message));else list.querySelector('button').focus();}
   });
@@ -585,7 +612,7 @@
    if(event.key==='Escape'){closeCourseSearch();courseForm.elements.namedItem('name').focus();}
    if(['ArrowDown','ArrowUp'].includes(event.key)&&index>=0){event.preventDefault();buttons[(index+(event.key==='ArrowDown'?1:buttons.length-1))%buttons.length].focus();}
   });
-  courseForm?.querySelector('.course-autocomplete').addEventListener('focusout',()=>{queueMicrotask(()=>{if(courseForm.isConnected&&!courseForm.querySelector('.course-autocomplete').contains(document.activeElement))closeCourseSearch();});});
+  courseForm?.querySelector('.course-autocomplete').addEventListener('focusout',()=>{queueMicrotask(()=>{if(!pressedChoice&&courseForm.isConnected&&!courseForm.querySelector('.course-autocomplete').contains(document.activeElement))closeCourseSearch();});});
   on('audit-course-form','change',async event=>{
    const f=new FormData(event.currentTarget);
    if(event.target.name==='assignment')selectedCourse={...selectedCourse,assignmentMode:'manual'};
